@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>冰鹅族音游 · 谱面编辑器（osu!mania 风格）</title>
 <style>
   :root {
@@ -29,7 +30,43 @@
   }
   #trimbar label { color: var(--dim); }
   #wrap { position: relative; }
-  canvas { display: block; cursor: crosshair; }
+  canvas { display: block; cursor: crosshair; touch-action: none; }
+  @media (max-width: 860px) {
+    body { font-size: 12px; }
+    #bar, #trimbar { gap: 5px; padding: 5px 6px; }
+    #bar input[type=text] { width: 96px; }
+    #bar input[type=number] { width: 56px; }
+    button { padding: 6px 8px; font-size: 12px; }
+    #status { font-size: 11px; max-width: 60vw; }
+    #uiToggle {
+    display: none; position: fixed; right: 8px; top: 8px; z-index: 30;
+    padding: 6px 10px; font-size: 12px;
+  }
+  @media (max-width: 860px) {
+    #uiToggle { display: block; }
+    body.ui-collapsed #bar, body.ui-collapsed #trimbar { display: none; }
+  }
+  #mobilePad { display: flex !important; }
+  }
+  #uiToggle {
+    display: none; position: fixed; right: 8px; top: 8px; z-index: 30;
+    padding: 6px 10px; font-size: 12px;
+  }
+  @media (max-width: 860px) {
+    #uiToggle { display: block; }
+    body.ui-collapsed #bar, body.ui-collapsed #trimbar { display: none; }
+  }
+  #mobilePad {
+    display: none; gap: 6px; padding: 6px; background: #12181f;
+    border-top: 1px solid #2a3240; position: fixed; left: 0; right: 0; bottom: 0; z-index: 15;
+  }
+  #mobilePad button {
+    flex: 1; padding: 14px 0; font-size: 16px; font-weight: bold; border-radius: 6px;
+  }
+  #mobilePad button[data-lane="0"] { color: #4fc3f7; border-color: #2b5a72; }
+  #mobilePad button[data-lane="1"] { color: #63f0a8; border-color: #2b6a52; }
+  #mobilePad button[data-lane="2"] { color: #ffd75e; border-color: #6a5f2b; }
+  #mobilePad button[data-lane="3"] { color: #ff6fa5; border-color: #6a2b46; }
   #hint { display: none; }
   #status { position: absolute; right: 10px; top: 68px; color: var(--accent);
             background: rgba(11,14,19,.85); padding: 3px 8px; border-radius: 4px;
@@ -59,6 +96,8 @@
 </head>
 <body>
 
+<button id="uiToggle">☰ 设置</button>
+
 <div id="bar">
   <label>音频</label><input type="file" id="file" accept="audio/*">
   <label>曲名</label><input type="text" id="name" value="我的曲子">
@@ -87,6 +126,9 @@
   <button id="export" class="primary">导出</button>
   <button id="example">示例</button>
   <button id="clear" class="danger">清空</button>
+  <button id="delMode">删除模式：关</button>
+  <button id="zoomOut">－</button><button id="zoomIn">＋</button>
+  <button id="copyChart">复制谱面</button>
   <button id="helpBtn">? 帮助</button>
   <label>缩放</label><input type="range" id="zoom" min="0.5" max="6" value="1" step="0.1">
 </div>
@@ -162,7 +204,19 @@
   </ul>
   <p>所以裁完可以直接接着制谱，不用退出重来。</p>
 
-  <h3>⑥ 导出与安装</h3>
+  <h3>⑥ 手机上怎么用</h3>
+  <ul>
+    <li>把 html 传到手机（微信/QQ/网盘都行），用<b>浏览器打开</b></li>
+    <li>右上角「☰ 设置」可收起/展开工具栏；收起后是全屏打谱</li>
+    <li>底部一排大按钮 <b>D F J K</b>：点一下就在该轨放音符；▶ 是播放/暂停</li>
+    <li>没有右键？点「删除模式：关」切换成删除模式，再点音符就删掉</li>
+    <li>缩放用「－ / ＋」按钮</li>
+    <li>改长音长度 / 连击次数：先点中音符，再拖它的<b>尾部手柄</b></li>
+    <li>导出：点「导出」下载文件；如果手机不弹出下载，
+        点「复制谱面」把文本复制出来，存成 <code>曲名.chart.txt</code> 即可</li>
+  </ul>
+
+  <h3>⑦ 导出与安装</h3>
   <p>点「导出」得到 <code>曲名.chart.txt</code>（纯文本，可以手动改）。把它和同名音频
      放进 <code>&lt;模组目录&gt;\Sounds\RhythmSongs\</code>，重启游戏，
      在「游戏机 → 音游 → 开始 → 选择曲目」里就能玩到。</p>
@@ -184,6 +238,13 @@
   <canvas id="cv"></canvas>
   <div id="hint">左键放音符 · 右键删除 · 上下拖动改时间 · 空格播放 · D F J K（或 1-4）放音 · Q W E 切普通/长音/连击 · 顶部波形条可点击/拖动跳转 · 滚轮翻 · Ctrl+滚轮缩放</div>
   <div id="status"></div>
+</div>
+<div id="mobilePad">
+  <button data-lane="0">D</button>
+  <button data-lane="1">F</button>
+  <button data-lane="2">J</button>
+  <button data-lane="3">K</button>
+  <button id="padPlay">▶</button>
 </div>
 <audio id="audio"></audio>
 
@@ -207,6 +268,7 @@
   let focusTime = 0;          // 判定线对应的时间（未来在上方）
   let autoScroll = true;
   let taps = [], calibrating = false;
+  let mode = "place";
   let cw = 0, ch = 0;
 
   function el(id) { return document.getElementById(id); }
@@ -219,7 +281,12 @@
     const wrap = document.getElementById("wrap");
     const dpr = window.devicePixelRatio || 1;
     cw = wrap.clientWidth;
-    ch = window.innerHeight - document.getElementById("bar").offsetHeight;
+    const barH = document.getElementById("bar").offsetHeight;
+    const trim = document.getElementById("trimbar");
+    const trimH = (trim && trim.offsetHeight) || 0;
+    const padEl = document.getElementById("mobilePad");
+    const padH = (padEl && getComputedStyle(padEl).display !== "none") ? padEl.offsetHeight : 0;
+    ch = Math.max(240, window.innerHeight - barH - trimH - padH);
     cv.style.width = cw + "px";
     cv.style.height = ch + "px";
     cv.width = Math.floor(cw * dpr);
@@ -545,12 +612,16 @@
       selInfo = n.type === 1 ? "长音 " + n.param.toFixed(2) + "s"
         : n.type === 2 ? "连击 " + n.param + " 次" : "普通";
     }
-    ctx.fillText("音符 " + notes.length + "　选中 " + selInfo
-      + "　视野 " + pps().toFixed(0) + "px/s", 158, ch - 9);
+    if (cw < 560) {
+      ctx.fillText("音符 " + notes.length, 158, ch - 9);
+    } else {
+      ctx.fillText("音符 " + notes.length + "　选中 " + selInfo
+        + "　视野 " + pps().toFixed(0) + "px/s", 158, ch - 9);
+    }
 
     ctx.fillStyle = "#9fb2c8";
     ctx.fillText((audio.currentTime || 0).toFixed(2) + " / " + (duration || 0).toFixed(2) + " s",
-      cw - 140, ch - 9);
+      Math.max(158, cw - 132), ch - 9);
   }
 
   // ---------- 交互 ----------
@@ -563,7 +634,7 @@
     focusTime = t;
   }
 
-  cv.addEventListener("mousedown", function (e) {
+  cv.addEventListener("pointerdown", function (e) {
     const rect = cv.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
@@ -594,8 +665,8 @@
     }
 
     const hit = findNoteAt(t, lane, 10 / pps());
-    if (e.button === 2 || e.ctrlKey) {
-      if (hit >= 0) { notes.splice(hit, 1); selected = -1; }
+    if (mode === "delete" || e.button === 2 || e.ctrlKey) {
+      if (hit >= 0) { notes.splice(hit, 1); selected = -1; setStatus("已删除 1 个音符"); }
       return;
     }
     if (hit >= 0) {
@@ -604,17 +675,12 @@
       autoScroll = false;
       return;
     }
-    const type = parseInt(el("ntype").value, 10) || 0;
-    let param = 0;
-    if (type === 1) param = Math.max(0.2, num("hparam"));
-    if (type === 2) param = Math.max(2, Math.round(num("rparam")));
-    notes.push({ t: snapTime(t), lane: lane, type: type, param: param });
-    notes.sort(function (a, b) { return a.t - b.t; });
-    selected = -1;
+    addNoteAt(t, lane);
   });
 
-  cv.addEventListener("mousemove", function (e) {
+  cv.addEventListener("pointermove", function (e) {
     if (!dragging) return;
+    if (e.buttons === 0 && e.pointerType !== "touch") return;
     const rect = cv.getBoundingClientRect();
     if (dragging.seek) { seekFromX(e.clientX - rect.left); return; }
     const n = notes[dragging.index];
@@ -632,7 +698,7 @@
     n.t = Math.max(0, snapTime(t));
   });
 
-  window.addEventListener("mouseup", function () {
+  window.addEventListener("pointerup", function () {
     if (dragging && !dragging.seek && dragging.index != null) {
       notes.sort(function (a, b) { return a.t - b.t; });
       selected = notes.indexOf(notes[dragging.index]) >= 0 ? dragging.index : -1;
@@ -653,6 +719,16 @@
       : Math.max(0, focusTime);
     }
   }, { passive: false });
+
+  function addNoteAt(t, lane) {
+    const type = parseInt(el("ntype").value, 10) || 0;
+    let param = 0;
+    if (type === 1) param = Math.max(0.2, num("hparam"));
+    if (type === 2) param = Math.max(2, Math.round(num("rparam")));
+    notes.push({ t: snapTime(t), lane: lane, type: type, param: param });
+    notes.sort(function (a, b) { return a.t - b.t; });
+    selected = -1;
+  }
 
   function findNoteAt(t, lane, tol) {
     let best = -1, bestD = tol;
@@ -882,6 +958,68 @@
       setStatus("替换音频失败：" + err.message);
     }
   });
+
+  // ---------- 移动端与辅助按钮 ----------
+  el("uiToggle").addEventListener("click", function () {
+    document.body.classList.toggle("ui-collapsed");
+    el("uiToggle").textContent = document.body.classList.contains("ui-collapsed") ? "☰ 显示设置" : "☰ 设置";
+    setTimeout(canvasSize, 0);
+  });
+
+  el("delMode").addEventListener("click", function () {
+    mode = mode === "delete" ? "place" : "delete";
+    el("delMode").textContent = "删除模式：" + (mode === "delete" ? "开" : "关");
+    el("delMode").style.borderColor = mode === "delete" ? "#ff6f8a" : "";
+    el("delMode").style.color = mode === "delete" ? "#ff9db0" : "";
+    setStatus(mode === "delete" ? "删除模式：点音符即删除" : "放置模式");
+  });
+  el("zoomIn").addEventListener("click", function () {
+    const z = el("zoom");
+    z.value = Math.max(0.5, Math.min(6, parseFloat(z.value) + 0.3));
+  });
+  el("zoomOut").addEventListener("click", function () {
+    const z = el("zoom");
+    z.value = Math.max(0.5, Math.min(6, parseFloat(z.value) - 0.3));
+  });
+
+  function chartText() {
+    const payload = notes.slice().sort(function (a, b) { return a.t - b.t; })
+      .map(function (n) { return fmt(n.t) + ":" + n.lane + ":" + (n.type || 0) + ":" + (n.param || 0); })
+      .join(";");
+    return "# 冰鹅族音游谱面（编辑器导出）\n" +
+      "name=" + el("name").value + "\n" +
+      "bpm=" + num("bpm") + "\n" +
+      "offset=" + (num("offset") / 1000).toFixed(3) + "\n" +
+      "duration=" + (duration || 0).toFixed(2) + "\n" +
+      "notes=" + payload + "\n";
+  }
+
+  el("copyChart").addEventListener("click", function () {
+    const text = chartText();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        setStatus("谱面文本已复制，粘贴到 曲名.chart.txt 即可（手机常用）");
+      }, function () {
+        setStatus("复制失败，请用「导出」");
+      });
+    } else {
+      setStatus("此浏览器不支持复制，请用「导出」");
+    }
+  });
+
+  // 手机底部轨道按键
+  const pad = document.getElementById("mobilePad");
+  if (pad) {
+    pad.addEventListener("click", function (e) {
+      const t = e.target;
+      if (!t || t.tagName !== "BUTTON") return;
+      if (t.id === "padPlay") { togglePlay(); return; }
+      const lane = parseInt(t.getAttribute("data-lane"), 10);
+      if (isNaN(lane)) return;
+      addNoteAt(audio.currentTime || 0, lane);
+      setStatus("已在 " + LANE_NAMES[lane] + " 轨放音符（第 " + notes.length + " 个）");
+    });
+  }
 
   // ---------- 帮助 ----------
   const helpPanel = document.getElementById("helpPanel");
