@@ -29,8 +29,11 @@ notes 每段：时间:轨道:类型:参数
 
 三、自动生成谱面
 ------------------------------------------------------------
-模组目录下 Tools\rhythm_chart_tool.py 可以自动分析音频出初稿：
+开发者工作区的 Tools\rhythm_chart_tool.py（不随模组发布） 可以自动分析音频出初稿：
   python rhythm_chart_tool.py "你的歌.mp3" --start 0 --duration 90 --name 我的曲子
+
+内存紧张时加 --mono（导出单声道 22kHz，内存占用约降到 1/4）：
+  python rhythm_chart_tool.py "你的歌.mp3" --duration 90 --name 我的曲子 --mono
 
 生成的谱面是初稿，建议按 BPM 网格手调后再用。
 
