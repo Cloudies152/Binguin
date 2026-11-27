@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using RimWorld;
 using UnityEngine;
 using Verse;
 
@@ -38,6 +39,7 @@ namespace Binguin.Feature.Arcade
         private bool started;
         private float cameraX;
         private float runTimer;
+        private float levelTime;
 
         public override string Key
         {
@@ -85,6 +87,7 @@ namespace Binguin.Feature.Arcade
             started = false;
             cameraX = 0f;
             runTimer = 0f;
+            levelTime = 0f;
             GameOver = false;
             Rewarded = false;
             held.Clear();
@@ -145,6 +148,10 @@ namespace Binguin.Feature.Arcade
                 return;
             }
             runTimer += dt;
+            if (!finished)
+            {
+                levelTime += dt;
+            }
 
             if (!started)
             {
@@ -353,6 +360,11 @@ namespace Binguin.Feature.Arcade
                     progress.PlatformerMaxLevel = LevelIndex;
                 }
                 progress.PlatformerRuns++;
+                progress.ReportTime(LevelIndex, levelTime);
+                float best = progress.GetBestTime(LevelIndex);
+                Messages.Message("Binguin_Arcade_Platformer_TimeMsg".Translate(
+                    LevelIndex.ToString(), levelTime.ToString("0.0"), best.ToString("0.0")),
+                    MessageTypeDefOf.NeutralEvent, false);
             }
             if (LevelIndex >= PlatformerLevel.MaxLevel)
             {
@@ -452,7 +464,7 @@ namespace Binguin.Feature.Arcade
             Text.Font = GameFont.Small;
             GUI.color = new Color(0.9f, 0.95f, 1f);
             Widgets.Label(new Rect(area.x + 8f, area.y + 6f,
-                300f, 20f), "Binguin_Arcade_Platformer_Hud".Translate(LevelIndex.ToString(), hearts.ToString(), coinsThisLevel.ToString()));
+                300f, 20f), "Binguin_Arcade_Platformer_Hud".Translate(LevelIndex.ToString(), hearts.ToString(), coinsThisLevel.ToString(), levelTime.ToString("0.0")));
             GUI.color = Color.white;
 
             if (GameOver)

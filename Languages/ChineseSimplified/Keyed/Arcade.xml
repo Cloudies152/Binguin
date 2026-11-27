@@ -32,8 +32,11 @@
 
   <Binguin_Arcade_Platformer_Name>横版闯关</Binguin_Arcade_Platformer_Name>
   <Binguin_Arcade_Platformer_Desc>A/D 或 ←/→ 移动，空格 / W / ↑ 跳跃。共 10 关，通关进度自动保存。</Binguin_Arcade_Platformer_Desc>
-  <Binguin_Arcade_Platformer_Hud>第 {0} 关　生命 {1}　金币 {2}</Binguin_Arcade_Platformer_Hud>
+  <Binguin_Arcade_Platformer_Hud>第 {0} 关　生命 {1}　金币 {2}　用时 {3}s</Binguin_Arcade_Platformer_Hud>
   <Binguin_Arcade_Platformer_Cleared>全部通关！</Binguin_Arcade_Platformer_Cleared>
   <Binguin_Arcade_Platformer_Progress>进度：第 {0} 关 / 共 10 关（最高 {1}）</Binguin_Arcade_Platformer_Progress>
+
+  <Binguin_Arcade_Platformer_TimeMsg>第 {0} 关通过，用时 {1} 秒（本关最佳 {2} 秒）</Binguin_Arcade_Platformer_TimeMsg>
+  <Binguin_Arcade_Points>街机积分：{0}</Binguin_Arcade_Points>
 
 </LanguageData>

@@ -37,8 +37,15 @@ namespace Binguin.Feature.Arcade
                 "Binguin_Arcade_Choose".Translate());
             GUI.color = Color.white;
 
+            GameComponent_BinguinArcadeProgress progressTop = GameComponent_BinguinArcadeProgress.Instance;
+            int points = progressTop == null ? 0 : progressTop.ArcadePoints;
+            GUI.color = new Color(0.95f, 0.86f, 0.45f);
+            Widgets.Label(new Rect(inRect.x, inRect.y + 48f, inRect.width, 20f),
+                "Binguin_Arcade_Points".Translate(points.ToString()));
+            GUI.color = Color.white;
+
             IList<string> keys = ArcadeGames.Keys;
-            float y = inRect.y + 58f;
+            float y = inRect.y + 74f;
             for (int i = 0; i < keys.Count; i++)
             {
                 string key = keys[i];

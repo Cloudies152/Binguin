@@ -56,6 +56,7 @@ namespace Binguin.Feature.Arcade
             }
             game.Rewarded = true;
             bool newBest = ArcadeGames.ReportScore(game.Key, game.Score);
+            ArcadeGames.AwardPoints(game.Key, game.Score);
             ArcadeGames.TryGiveReward(game.Key, game.Score);
             if (newBest)
             {

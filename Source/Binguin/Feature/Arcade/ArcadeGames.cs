@@ -102,6 +102,18 @@ namespace Binguin.Feature.Arcade
             return false;
         }
 
+        /// <summary>把一局得分折算成街机积分（写进存档）</summary>
+        public static int AwardPoints(string key, int score)
+        {
+            GameComponent_BinguinArcadeProgress progress = GameComponent_BinguinArcadeProgress.Instance;
+            if (progress == null || score <= 0)
+            {
+                return 0;
+            }
+            progress.ArcadePoints += score;
+            return score;
+        }
+
         /// <summary>该小游戏的奖励分数线</summary>
         public static int RewardThreshold(string key)
         {
