@@ -153,6 +153,49 @@ namespace Binguin.Feature.Arcade
                 isDebug: false);
         }
 
+        /// <summary>没写 level 时按音符密度估算</summary>
+        private static int EstimateLevel(string noteData, float duration)
+        {
+            if (noteData.NullOrEmpty())
+            {
+                return 1;
+            }
+            int count = 0;
+            int specials = 0;
+            float lastTime = 0f;
+            string[] parts = noteData.Split(';');
+            for (int i = 0; i < parts.Length; i++)
+            {
+                string p = parts[i].Trim();
+                if (p.Length == 0)
+                {
+                    continue;
+                }
+                count++;
+                string[] f = p.Split(':');
+                if (f.Length >= 3 && f[2] != "0")
+                {
+                    specials++;
+                }
+                float t;
+                if (f.Length >= 1 && float.TryParse(f[0], out t) && t > lastTime)
+                {
+                    lastTime = t;
+                }
+            }
+            if (count == 0)
+            {
+                return 1;
+            }
+            if (duration <= 0f)
+            {
+                duration = lastTime + 1f;
+            }
+            float nps = count / duration;
+            float ratio = specials / (float)count;
+            return Mathf.Clamp(Mathf.RoundToInt(nps * 2f + ratio * 3f), 1, 15);
+        }
+
         private static RhythmChartDef ParseChart(string path, string defName, string baseName, string audioPath)
         {
             string[] lines;
@@ -172,6 +215,7 @@ namespace Binguin.Feature.Arcade
             float offset = 0f;
             float duration = 0f;
             string noteData = "";
+            int level = 0;
 
             for (int i = 0; i < lines.Length; i++)
             {
@@ -207,6 +251,10 @@ namespace Binguin.Feature.Arcade
                 {
                     noteData = val;
                 }
+                else if (key == "level")
+                {
+                    int.TryParse(val, out level);
+                }
             }
             if (noteData.NullOrEmpty())
             {
@@ -222,6 +270,7 @@ namespace Binguin.Feature.Arcade
             def.offset = offset;
             def.duration = duration;
             def.noteData = noteData;
+            def.level = Mathf.Clamp(level > 0 ? level : EstimateLevel(noteData, duration), 1, 15);
             def.Parse();
             return def;
         }

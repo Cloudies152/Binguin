@@ -27,6 +27,15 @@ namespace Binguin.Feature.Arcade
             get { return new Vector2(560f, 460f); }
         }
 
+        private static Color LevelColor(int level)
+        {
+            if (level <= 3) return new Color(0.35f, 0.75f, 0.45f);
+            if (level <= 6) return new Color(0.35f, 0.65f, 0.85f);
+            if (level <= 9) return new Color(0.85f, 0.72f, 0.30f);
+            if (level <= 12) return new Color(0.88f, 0.48f, 0.28f);
+            return new Color(0.85f, 0.28f, 0.40f);
+        }
+
         public override void DoWindowContents(Rect inRect)
         {
             Text.Font = GameFont.Medium;
@@ -49,9 +58,18 @@ namespace Binguin.Feature.Arcade
                 RhythmChartDef def = charts[i];
                 Rect row = new Rect(0f, y, view.width, rowH - 6f);
                 Widgets.DrawBoxSolid(row, new Color(0.13f, 0.16f, 0.21f, 0.85f));
-                Widgets.Label(new Rect(row.x + 10f, row.y + 6f, row.width - 140f, 22f), def.label);
+                Widgets.Label(new Rect(row.x + 60f, row.y + 6f, row.width - 200f, 22f), def.label);
+                // 等级徽章
+                Rect lv = new Rect(row.x + 8f, row.y + 8f, 46f, 20f);
+                Widgets.DrawBoxSolid(lv, LevelColor(def.level));
+                Text.Anchor = TextAnchor.MiddleCenter;
+                Text.Font = GameFont.Tiny;
+                GUI.color = Color.white;
+                Widgets.Label(lv, "Lv." + def.level);
+                Text.Anchor = TextAnchor.UpperLeft;
+                Text.Font = GameFont.Small;
                 GUI.color = new Color(0.7f, 0.78f, 0.88f);
-                Widgets.Label(new Rect(row.x + 10f, row.y + 28f, row.width - 140f, 20f),
+                Widgets.Label(new Rect(row.x + 60f, row.y + 28f, row.width - 200f, 20f),
                     "Binguin_Arcade_SongInfo".Translate(
                         def.duration.ToString("0.0"), def.Notes.Count.ToString()));
                 GUI.color = Color.white;

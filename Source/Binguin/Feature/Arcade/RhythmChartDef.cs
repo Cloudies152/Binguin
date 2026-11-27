@@ -33,6 +33,8 @@ namespace Binguin.Feature.Arcade
         public float bpm = 120f;
         public float offset;
         public float duration = 60f;
+        /// <summary>难度等级 1~15</summary>
+        public int level = 1;
         public string noteData;
 
         private List<RhythmNote> notes;
