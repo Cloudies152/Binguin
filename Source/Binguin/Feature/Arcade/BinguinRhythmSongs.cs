@@ -123,8 +123,9 @@ namespace Binguin.Feature.Arcade
                 string fileName = Path.GetFileName(full);
                 string baseName = fileName.Substring(0, fileName.Length - ".chart.txt".Length);
                 string audioPath = "RhythmSongs/" + baseName;
-                AudioClip clip = ContentFinder<AudioClip>.Get(audioPath, false);
-                if (clip == null)
+                // 只检查文件存在，不在这里加载 AudioClip（避免把所有曲子一次性读进内存）
+                string audioFile = FindAudioFile(baseName);
+                if (audioFile.NullOrEmpty())
                 {
                     skipped++;
                     continue;
@@ -141,10 +142,7 @@ namespace Binguin.Feature.Arcade
                     skipped++;
                     continue;
                 }
-                if (def.duration <= 0f)
-                {
-                    def.duration = clip.length;
-                }
+                // duration 留空则由播放时用 clip.length 补
                 DefDatabase<RhythmChartDef>.Add(def);
                 UserCharts.Add(def);
                 LoadedNames.Add(def.label);
@@ -226,6 +224,24 @@ namespace Binguin.Feature.Arcade
             def.noteData = noteData;
             def.Parse();
             return def;
+        }
+
+        private static string FindAudioFile(string baseName)
+        {
+            if (FolderPath.NullOrEmpty())
+            {
+                return "";
+            }
+            string[] exts = { ".mp3", ".ogg", ".wav" };
+            for (int i = 0; i < exts.Length; i++)
+            {
+                string p = Path.Combine(FolderPath, baseName + exts[i]);
+                if (File.Exists(p))
+                {
+                    return p;
+                }
+            }
+            return "";
         }
 
         public static void OpenFolder()

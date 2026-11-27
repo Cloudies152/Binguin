@@ -138,6 +138,10 @@ namespace Binguin.Feature.Arcade
             }
             audioObject = new GameObject("BinguinRhythmAudio");
             Object.DontDestroyOnLoad(audioObject);
+            if (chart.duration <= 0f)
+            {
+                chart.duration = clip.length;
+            }
             audio = audioObject.AddComponent<AudioSource>();
             audio.clip = clip;
             audio.volume = Volume;
