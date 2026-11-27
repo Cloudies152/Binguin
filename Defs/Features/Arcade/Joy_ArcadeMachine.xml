@@ -5,7 +5,7 @@
   照抄原版望远镜（Telescope）的组合：
     JobDef        driverClass = JobDriver_WatchBuilding（站着看/玩）
     JoyGiverDef   giverClass = JoyGiver_InteractBuildingInteractionCell（走到互动点）
-  JoyKind 用 Gaming_Dexterity：街机属于反应类娱乐，和象棋/扑克（Gaming_Cerebral）区分开。
+  JoyKind 用 Binguin_ElectronicFun：街机属于反应类娱乐，和象棋/扑克（Gaming_Cerebral）区分开。
 -->
 <Defs>
 
@@ -17,7 +17,7 @@
     <joyMaxParticipants>1</joyMaxParticipants>
     <joySkill>Intellectual</joySkill>
     <joyXpPerTick>0.0015</joyXpPerTick>
-    <joyKind>Gaming_Dexterity</joyKind>
+    <joyKind>Binguin_ElectronicFun</joyKind>
     <taleOnCompletion>PlayedGame</taleOnCompletion>
     <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
   </JobDef>
@@ -30,7 +30,7 @@
       <li>Binguin_ArcadeMachine</li>
     </thingDefs>
     <jobDef>Binguin_PlayArcade</jobDef>
-    <joyKind>Gaming_Dexterity</joyKind>
+    <joyKind>Binguin_ElectronicFun</joyKind>
     <requiredCapacities>
       <li>Sight</li>
       <li>Manipulation</li>

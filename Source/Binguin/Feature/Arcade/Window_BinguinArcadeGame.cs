@@ -113,6 +113,10 @@ namespace Binguin.Feature.Arcade
                 game.KeyDown(e.keyCode);
                 e.Use();
             }
+            else if (e != null && e.type == EventType.KeyUp)
+            {
+                game.KeyUp(e.keyCode);
+            }
 
             // ---- 结束提示 ----
             if (game.GameOver)

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  冰鹅族自定义娱乐类型：电子娱乐
+  用于：冰鹅游戏机、以后的音游机
+  单独成类的原因：原版 JoyKind 带耐受度，同类型反复玩收益递减。
+  挂在 Gaming_Dexterity 下会和马蹄铁/台球互相稀释，所以独立一类。
+-->
+<Defs>
+
+  <JoyKindDef>
+    <defName>Binguin_ElectronicFun</defName>
+    <label>电子娱乐</label>
+  </JoyKindDef>
+
+</Defs>

@@ -39,6 +39,11 @@ namespace Binguin.Feature.Arcade
         {
         }
 
+        /// <summary>键盘松开</summary>
+        public virtual void KeyUp(KeyCode key)
+        {
+        }
+
         /// <summary>鼠标按下，local 为相对 area 左上角的坐标</summary>
         public virtual void MouseDown(Vector2 local, Rect area)
         {

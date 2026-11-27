@@ -52,8 +52,19 @@ namespace Binguin.Feature.Arcade
                 Widgets.Label(new Rect(row.x + 10f, row.y + 32f, row.width - 150f, 20f),
                     ArcadeGames.DescOf(key));
                 GUI.color = new Color(0.68f, 0.88f, 1f);
-                Widgets.Label(new Rect(row.x + 10f, row.y + 54f, row.width - 150f, 20f),
-                    "Binguin_Arcade_Best".Translate(ArcadeGames.GetBest(key).ToString()));
+                string sub;
+                if (key == "platformer")
+                {
+                    GameComponent_BinguinArcadeProgress progress = GameComponent_BinguinArcadeProgress.Instance;
+                    int lv = progress == null ? 1 : progress.PlatformerLevel;
+                    int mx = progress == null ? 1 : progress.PlatformerMaxLevel;
+                    sub = "Binguin_Arcade_Platformer_Progress".Translate(lv.ToString(), mx.ToString());
+                }
+                else
+                {
+                    sub = "Binguin_Arcade_Best".Translate(ArcadeGames.GetBest(key).ToString());
+                }
+                Widgets.Label(new Rect(row.x + 10f, row.y + 54f, row.width - 150f, 20f), sub);
                 GUI.color = Color.white;
 
                 if (Widgets.ButtonText(new Rect(row.xMax - 120f, row.y + 24f, 106f, 34f),

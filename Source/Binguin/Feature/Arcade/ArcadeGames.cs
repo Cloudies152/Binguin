@@ -12,7 +12,7 @@ namespace Binguin.Feature.Arcade
     {
         public const string ThoughtDefName = "Binguin_PlayedArcade";
 
-        private static readonly string[] keys = { "snake", "breakout", "2048" };
+        private static readonly string[] keys = { "snake", "breakout", "2048", "platformer" };
         private static readonly Dictionary<string, int> best = new Dictionary<string, int>();
 
         public static IList<string> Keys
@@ -30,6 +30,9 @@ namespace Binguin.Feature.Arcade
                     break;
                 case "breakout":
                     game = new Minigame_Breakout();
+                    break;
+                case "platformer":
+                    game = new Minigame_Platformer();
                     break;
                 default:
                     game = new Minigame_2048();
@@ -57,6 +60,8 @@ namespace Binguin.Feature.Arcade
                     return "Binguin_Arcade_Snake_Name";
                 case "breakout":
                     return "Binguin_Arcade_Breakout_Name";
+                case "platformer":
+                    return "Binguin_Arcade_Platformer_Name";
                 default:
                     return "Binguin_Arcade_2048_Name";
             }
@@ -70,6 +75,8 @@ namespace Binguin.Feature.Arcade
                     return "Binguin_Arcade_Snake_Desc";
                 case "breakout":
                     return "Binguin_Arcade_Breakout_Desc";
+                case "platformer":
+                    return "Binguin_Arcade_Platformer_Desc";
                 default:
                     return "Binguin_Arcade_2048_Desc";
             }
@@ -104,6 +111,8 @@ namespace Binguin.Feature.Arcade
                     return 15;
                 case "breakout":
                     return 80;
+                case "platformer":
+                    return 300;
                 default:
                     return 300;
             }

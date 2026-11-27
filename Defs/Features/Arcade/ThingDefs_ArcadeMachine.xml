@@ -8,7 +8,7 @@
   设计：
     · 1x1，需通电 200W，消耗钢铁 90 + 工业组件 3
     · JoyGainFactor 1.3（比电视 1.2 略高，作为"更带劲"的娱乐）
-    · JoyKind = Gaming_Dexterity（街机偏反应类，不是棋类）
+    · JoyKind = Binguin_ElectronicFun（街机偏反应类，不是棋类）
     · 互动点在机身正面（南侧），小人站着玩
   后续预留：玩家亲自玩小游戏的窗口（二期）
 -->
@@ -40,7 +40,7 @@
       <li>BuildingsJoy</li>
     </thingCategories>
     <building>
-      <joyKind>Gaming_Dexterity</joyKind>
+      <joyKind>Binguin_ElectronicFun</joyKind>
     </building>
     <statBases>
       <WorkToBuild>8000</WorkToBuild>
