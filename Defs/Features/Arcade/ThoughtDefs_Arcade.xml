@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  街机小游戏奖励：玩出分数后给殖民地一位小人一段好心情记忆。
+  由 ArcadeGames.TryGiveReward 触发（每局最多一次）。
+-->
+<Defs>
+
+  <ThoughtDef>
+    <defName>Binguin_PlayedArcade</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>在街机上赢了一把</label>
+        <description>在冰鹅游戏机上打出高分，虽然屏幕只有巴掌大，但手感确实不错。</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

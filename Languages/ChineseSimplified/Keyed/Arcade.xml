@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <Binguin_Arcade_Play>玩游戏机</Binguin_Arcade_Play>
+  <Binguin_Arcade_PlayDesc>打开冰鹅游戏机，玩一局小游戏。</Binguin_Arcade_PlayDesc>
+  <Binguin_Arcade_NoPower>没有通电</Binguin_Arcade_NoPower>
+
+  <Binguin_Arcade_Title>冰鹅游戏机</Binguin_Arcade_Title>
+  <Binguin_Arcade_Choose>选择一个小游戏：</Binguin_Arcade_Choose>
+  <Binguin_Arcade_Best>最高分：{0}</Binguin_Arcade_Best>
+  <Binguin_Arcade_Start>开始</Binguin_Arcade_Start>
+
+  <Binguin_Arcade_ScoreLine>得分 {0}  ·  最高 {1}</Binguin_Arcade_ScoreLine>
+  <Binguin_Arcade_GameOver>游戏结束　{0} 分</Binguin_Arcade_GameOver>
+  <Binguin_Arcade_NewBest>新纪录：{0} 分！</Binguin_Arcade_NewBest>
+  <Binguin_Arcade_Restart>重新开始</Binguin_Arcade_Restart>
+  <Binguin_Arcade_Back>返回菜单</Binguin_Arcade_Back>
+  <Binguin_Arcade_Close>关闭</Binguin_Arcade_Close>
+
+  <Binguin_Arcade_Snake_Name>贪吃蛇</Binguin_Arcade_Snake_Name>
+  <Binguin_Arcade_Snake_Desc>方向键 / WASD 控制，吃红点变长，别撞墙也别咬到自己。</Binguin_Arcade_Snake_Desc>
+  <Binguin_Arcade_Snake_Hint>按方向键开始</Binguin_Arcade_Snake_Hint>
+
+  <Binguin_Arcade_Breakout_Name>打砖块</Binguin_Arcade_Breakout_Name>
+  <Binguin_Arcade_Breakout_Desc>鼠标左右移动挡板（或 A/D），把砖块全部打掉。共 3 条命。</Binguin_Arcade_Breakout_Desc>
+
+  <Binguin_Arcade_Lives>生命 x {0}</Binguin_Arcade_Lives>
+
+  <Binguin_Arcade_2048_Name>2048</Binguin_Arcade_2048_Name>
+  <Binguin_Arcade_2048_Desc>方向键滑动数字，相同数字合并，合出 2048。</Binguin_Arcade_2048_Desc>
+
+</LanguageData>

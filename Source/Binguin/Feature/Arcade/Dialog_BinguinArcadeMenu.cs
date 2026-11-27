@@ -1,0 +1,71 @@
+using System.Collections.Generic;
+using UnityEngine;
+using Verse;
+
+namespace Binguin.Feature.Arcade
+{
+    /// <summary>
+    /// 游戏机主菜单：列出可用的小游戏，显示最高分，点击开始。
+    /// </summary>
+    public class Dialog_BinguinArcadeMenu : Window
+    {
+        private readonly Building_BinguinArcadeMachine building;
+
+        public Dialog_BinguinArcadeMenu(Building_BinguinArcadeMachine building)
+        {
+            this.building = building;
+            doCloseButton = true;
+            doCloseX = true;
+            absorbInputAroundWindow = true;
+            forcePause = true;
+            closeOnClickedOutside = false;
+        }
+
+        public override Vector2 InitialSize
+        {
+            get { return new Vector2(520f, 420f); }
+        }
+
+        public override void DoWindowContents(Rect inRect)
+        {
+            Text.Font = GameFont.Medium;
+            Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width, 32f), "Binguin_Arcade_Title".Translate());
+            Text.Font = GameFont.Small;
+
+            GUI.color = new Color(0.78f, 0.85f, 0.95f);
+            Widgets.Label(new Rect(inRect.x, inRect.y + 30f, inRect.width, 20f),
+                "Binguin_Arcade_Choose".Translate());
+            GUI.color = Color.white;
+
+            IList<string> keys = ArcadeGames.Keys;
+            float y = inRect.y + 58f;
+            for (int i = 0; i < keys.Count; i++)
+            {
+                string key = keys[i];
+                Rect row = new Rect(inRect.x, y, inRect.width, 82f);
+                Widgets.DrawBoxSolid(row, new Color(0.13f, 0.16f, 0.21f, 0.85f));
+
+                Text.Font = GameFont.Small;
+                Widgets.Label(new Rect(row.x + 10f, row.y + 8f, row.width - 150f, 22f),
+                    ArcadeGames.NameOf(key));
+                GUI.color = new Color(0.72f, 0.78f, 0.86f);
+                Widgets.Label(new Rect(row.x + 10f, row.y + 32f, row.width - 150f, 20f),
+                    ArcadeGames.DescOf(key));
+                GUI.color = new Color(0.68f, 0.88f, 1f);
+                Widgets.Label(new Rect(row.x + 10f, row.y + 54f, row.width - 150f, 20f),
+                    "Binguin_Arcade_Best".Translate(ArcadeGames.GetBest(key).ToString()));
+                GUI.color = Color.white;
+
+                if (Widgets.ButtonText(new Rect(row.xMax - 120f, row.y + 24f, 106f, 34f),
+                        "Binguin_Arcade_Start".Translate()))
+                {
+                    ArcadeMinigame game = ArcadeGames.Create(key);
+                    Find.WindowStack.Add(new Window_BinguinArcadeGame(building, game));
+                    Close(true);
+                    return;
+                }
+                y += 90f;
+            }
+        }
+    }
+}

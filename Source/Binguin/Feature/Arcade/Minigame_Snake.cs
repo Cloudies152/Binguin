@@ -1,0 +1,199 @@
+using System.Collections.Generic;
+using UnityEngine;
+using Verse;
+
+namespace Binguin.Feature.Arcade
+{
+    /// <summary>
+    /// 贪吃蛇。
+    /// 方向键 / WASD 控制，撞墙或撞自己结束。分数 = 蛇长 - 3。
+    /// </summary>
+    public class Minigame_Snake : ArcadeMinigame
+    {
+        private const int Cols = 24;
+        private const int Rows = 16;
+        private const float StepSeconds = 0.12f;
+
+        private readonly List<IntVec3> body = new List<IntVec3>();
+        private IntVec3 dir;
+        private IntVec3 pendingDir;
+        private IntVec3 food;
+        private float timer;
+        private float step;
+        private bool started;
+
+        public override string Key
+        {
+            get { return "snake"; }
+        }
+
+        public override string NameKey
+        {
+            get { return "Binguin_Arcade_Snake_Name"; }
+        }
+
+        public override string DescKey
+        {
+            get { return "Binguin_Arcade_Snake_Desc"; }
+        }
+
+        public override void Begin()
+        {
+            body.Clear();
+            body.Add(new IntVec3(Cols / 2, 0, Rows / 2));
+            body.Add(new IntVec3(Cols / 2 - 1, 0, Rows / 2));
+            body.Add(new IntVec3(Cols / 2 - 2, 0, Rows / 2));
+            dir = new IntVec3(1, 0, 0);
+            pendingDir = dir;
+            timer = 0f;
+            step = StepSeconds;
+            Score = 0;
+            GameOver = false;
+            Rewarded = false;
+            started = false;
+            SpawnFood();
+        }
+
+        private void SpawnFood()
+        {
+            for (int i = 0; i < 500; i++)
+            {
+                IntVec3 c = new IntVec3(Rand.Range(0, Cols), 0, Rand.Range(0, Rows));
+                if (!Occupied(c))
+                {
+                    food = c;
+                    return;
+                }
+            }
+            food = new IntVec3(0, 0, 0);
+        }
+
+        private bool Occupied(IntVec3 c)
+        {
+            for (int i = 0; i < body.Count; i++)
+            {
+                if (body[i].x == c.x && body[i].z == c.z)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        public override void KeyDown(KeyCode key)
+        {
+            IntVec3 d = IntVec3.Invalid;
+            if (key == KeyCode.LeftArrow || key == KeyCode.A)
+            {
+                d = new IntVec3(-1, 0, 0);
+            }
+            else if (key == KeyCode.RightArrow || key == KeyCode.D)
+            {
+                d = new IntVec3(1, 0, 0);
+            }
+            else if (key == KeyCode.UpArrow || key == KeyCode.W)
+            {
+                d = new IntVec3(0, 0, 1);
+            }
+            else if (key == KeyCode.DownArrow || key == KeyCode.S)
+            {
+                d = new IntVec3(0, 0, -1);
+            }
+            if (!d.IsValid)
+            {
+                return;
+            }
+            // 不能直接反向
+            if (body.Count > 1 && d.x == -dir.x && d.z == -dir.z)
+            {
+                return;
+            }
+            pendingDir = d;
+            started = true;
+        }
+
+        public override void Update(float dt, Rect area)
+        {
+            if (GameOver || !started)
+            {
+                return;
+            }
+            timer += dt;
+            while (timer >= step && !GameOver)
+            {
+                timer -= step;
+                Tick();
+            }
+        }
+
+        private void Tick()
+        {
+            dir = pendingDir;
+            IntVec3 head = body[0] + dir;
+            if (head.x < 0 || head.x >= Cols || head.z < 0 || head.z >= Rows)
+            {
+                GameOver = true;
+                return;
+            }
+            if (Occupied(head))
+            {
+                GameOver = true;
+                return;
+            }
+            body.Insert(0, head);
+            if (head.x == food.x && head.z == food.z)
+            {
+                Score = body.Count - 3;
+                SpawnFood();
+                if (step > 0.05f)
+                {
+                    step -= 0.004f;
+                }
+            }
+            else
+            {
+                body.RemoveAt(body.Count - 1);
+            }
+        }
+
+        public override void Draw(Rect area)
+        {
+            Fill(area, new Color(0.06f, 0.08f, 0.12f));
+            float cw = area.width / Cols;
+            float ch = area.height / Rows;
+
+            // 网格
+            Color grid = new Color(0.12f, 0.16f, 0.22f);
+            for (int x = 1; x < Cols; x++)
+            {
+                Fill(new Rect(area.x + x * cw, area.y, 1f, area.height), grid);
+            }
+            for (int z = 1; z < Rows; z++)
+            {
+                Fill(new Rect(area.x, area.y + z * ch, area.width, 1f), grid);
+            }
+
+            // 食物
+            Fill(new Rect(area.x + food.x * cw + 1f, area.y + (Rows - 1 - food.z) * ch + 1f, cw - 2f, ch - 2f),
+                new Color(0.95f, 0.35f, 0.40f));
+
+            // 蛇
+            for (int i = 0; i < body.Count; i++)
+            {
+                float shade = 1f - Mathf.Min(0.55f, i * 0.02f);
+                Color c = i == 0
+                    ? new Color(0.55f, 0.95f, 1f)
+                    : new Color(0.30f * shade, 0.85f * shade, 0.95f * shade);
+                Fill(new Rect(area.x + body[i].x * cw + 1f, area.y + (Rows - 1 - body[i].z) * ch + 1f,
+                    cw - 2f, ch - 2f), c);
+            }
+
+            if (!started)
+            {
+                Text.Font = GameFont.Small;
+                Widgets.Label(new Rect(area.x, area.y + area.height * 0.45f, area.width, 24f),
+                    "  " + "Binguin_Arcade_Snake_Hint".Translate());
+            }
+        }
+    }
+}

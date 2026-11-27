@@ -16,6 +16,7 @@
 
   <ThingDef ParentName="BuildingBase">
     <defName>Binguin_ArcadeMachine</defName>
+    <thingClass>Binguin.Feature.Arcade.Building_BinguinArcadeMachine, Binguin</thingClass>
     <label>冰鹅游戏机</label>
     <description>冰鹅族工匠用寒铁边角料拼出来的街机，屏幕上跑着几段用极光逻辑写成的像素小游戏。操作说明早就丢了，但冰鹅族人靠乱按也能玩得很开心。</description>
     <graphicData>
