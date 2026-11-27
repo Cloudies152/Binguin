@@ -149,6 +149,8 @@
   <ol>
     <li>第二行「裁剪音频」：把播放头拖到想保留的<b>起点</b>，点「用播放头」</li>
     <li>拖到<b>终点</b>，再点「用播放头」（或直接改数字）</li>
+    <li>裁剪点和音符共用<b>吸附</b>：勾着「吸附」时会自动对齐拍线；
+        把「节拍」切到 <code>1/1</code> 就是按<b>整小节</b>裁，切到 <code>1/4</code> 是按拍裁</li>
     <li>勾上「导出后替换音频并平移谱面」</li>
     <li>点「导出裁剪音频（WAV）」</li>
   </ol>
@@ -813,13 +815,21 @@
     return { blob: encodeWavMono(out, outSr), seconds: n / outSr };
   }
 
+  function snapPoint(t) {
+    // 和音符用同一套吸附：勾了「吸附」就按当前节拍网格取整
+    const v = el("snap").checked ? snapTime(t) : t;
+    return Math.max(0, Math.round(v * 1000) / 1000);
+  }
+
   el("setStartBtn").addEventListener("click", function () {
-    el("trimStart").value = (audio.currentTime || 0).toFixed(1);
-    setStatus("起点 = " + el("trimStart").value + " 秒");
+    const v = snapPoint(audio.currentTime || 0);
+    el("trimStart").value = v.toFixed(2);
+    setStatus("起点 = " + v.toFixed(2) + " 秒" + (el("snap").checked ? "（已吸附到拍线）" : ""));
   });
   el("setEndBtn").addEventListener("click", function () {
-    el("trimEnd").value = (audio.currentTime || 0).toFixed(1);
-    setStatus("终点 = " + el("trimEnd").value + " 秒");
+    const v = snapPoint(audio.currentTime || 0);
+    el("trimEnd").value = v.toFixed(2);
+    setStatus("终点 = " + v.toFixed(2) + " 秒" + (el("snap").checked ? "（已吸附到拍线）" : ""));
   });
   el("wholeBtn").addEventListener("click", function () {
     el("trimStart").value = "0";
