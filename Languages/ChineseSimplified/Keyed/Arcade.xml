@@ -53,4 +53,9 @@
   <Binguin_Arcade_Offset>判定偏移 {0} ms</Binguin_Arcade_Offset>
   <Binguin_Arcade_Speed>下落速度 {0}x</Binguin_Arcade_Speed>
 
+  <Binguin_Arcade_Difficulty>难度：{0}</Binguin_Arcade_Difficulty>
+  <Binguin_Arcade_Diff_Easy>简单</Binguin_Arcade_Diff_Easy>
+  <Binguin_Arcade_Diff_Normal>普通</Binguin_Arcade_Diff_Normal>
+  <Binguin_Arcade_Diff_Hard>困难</Binguin_Arcade_Diff_Hard>
+
 </LanguageData>

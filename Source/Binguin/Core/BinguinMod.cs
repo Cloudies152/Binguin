@@ -59,6 +59,9 @@ namespace Binguin.Core
         /// <summary>音游下落速度倍率</summary>
         public float rhythmSpeed = 1f;
 
+        /// <summary>音游难度：0=简单 1=普通 2=困难</summary>
+        public int rhythmDifficulty = 1;
+
         public override void ExposeData()
         {
             base.ExposeData();
@@ -70,6 +73,7 @@ namespace Binguin.Core
             Scribe_Values.Look<KeyCode>(ref rhythmKey3, "rhythmKey3", KeyCode.K, false);
             Scribe_Values.Look<float>(ref rhythmOffset, "rhythmOffset", 0f, false);
             Scribe_Values.Look<float>(ref rhythmSpeed, "rhythmSpeed", 1f, false);
+            Scribe_Values.Look<int>(ref rhythmDifficulty, "rhythmDifficulty", 1, false);
         }
     }
 

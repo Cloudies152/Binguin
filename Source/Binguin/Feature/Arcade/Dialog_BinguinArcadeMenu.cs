@@ -74,6 +74,21 @@ namespace Binguin.Feature.Arcade
                 Widgets.Label(new Rect(row.x + 10f, row.y + 54f, row.width - 150f, 20f), sub);
                 GUI.color = Color.white;
 
+                if (key == "rhythm")
+                {
+                    Binguin.Core.BinguinSettings st = Binguin.Core.BinguinMod.Settings;
+                    int diff = st == null ? 1 : st.rhythmDifficulty;
+                    string diffKey = diff <= 0 ? "Binguin_Arcade_Diff_Easy"
+                        : diff >= 2 ? "Binguin_Arcade_Diff_Hard" : "Binguin_Arcade_Diff_Normal";
+                    if (Widgets.ButtonText(new Rect(row.xMax - 246f, row.y + 24f, 118f, 34f),
+                            "Binguin_Arcade_Difficulty".Translate(diffKey.Translate().ToString())))
+                    {
+                        if (st != null)
+                        {
+                            st.rhythmDifficulty = (st.rhythmDifficulty + 1) % 3;
+                        }
+                    }
+                }
                 if (Widgets.ButtonText(new Rect(row.xMax - 120f, row.y + 24f, 106f, 34f),
                         "Binguin_Arcade_Start".Translate()))
                 {

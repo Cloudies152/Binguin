@@ -15,7 +15,7 @@ namespace Binguin.Feature.Arcade
     /// </summary>
     public class Minigame_Rhythm : ArcadeMinigame
     {
-        public const string ChartDefName = "Binguin_RhythmChart_Boss";
+        public const string ChartDefName = "Binguin_RhythmChart_Boss_Normal";
 
         private const float PerfectWindow = 0.045f;
         private const float GreatWindow = 0.090f;
@@ -54,6 +54,19 @@ namespace Binguin.Feature.Arcade
             get { return "Binguin_Arcade_Rhythm_Desc"; }
         }
 
+        private static string ChartNameFor(int difficulty)
+        {
+            if (difficulty <= 0)
+            {
+                return "Binguin_RhythmChart_Boss_Easy";
+            }
+            if (difficulty >= 2)
+            {
+                return "Binguin_RhythmChart_Boss_Hard";
+            }
+            return "Binguin_RhythmChart_Boss_Normal";
+        }
+
         private static Binguin.Core.BinguinSettings Settings
         {
             get { return Binguin.Core.BinguinMod.Settings; }
@@ -80,11 +93,13 @@ namespace Binguin.Feature.Arcade
             GameOver = false;
             Rewarded = false;
 
-            chart = DefDatabase<RhythmChartDef>.GetNamedSilentFail(ChartDefName);
+            int difficulty = Settings == null ? 1 : Settings.rhythmDifficulty;
+            string chartName = ChartNameFor(difficulty);
+            chart = DefDatabase<RhythmChartDef>.GetNamedSilentFail(chartName);
             if (chart == null)
             {
                 Binguin.Helper.BinguinLogUtility.Log(
-                    "找不到音游谱面 " + ChartDefName, severity: 2, isDebug: false);
+                    "找不到音游谱面 " + chartName, severity: 2, isDebug: false);
                 GameOver = true;
                 return;
             }
