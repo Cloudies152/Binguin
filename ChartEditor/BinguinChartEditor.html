@@ -77,6 +77,7 @@
   const LANE_NAMES = ["D", "F", "J", "K"];
   const LANE_COLORS = ["#4fc3f7", "#63f0a8", "#ffd75e", "#ff6fa5"];
   const SEEK_H = 62;          // 顶部波形/进度条高度
+  const ROLL_EDIT_INTERVAL = 0.16;  // 编辑器里连击音符每次占的时间（拖拽换算用）
   const BOTTOM_H = 26;
 
   const audio = document.getElementById("audio");
@@ -119,6 +120,12 @@
   function pps() { return ((playBottom() - playTop() - 64) / 9) * (parseFloat(el("zoom").value) || 1); }
   function t2y(t) { return receptorY() - (t - focusTime) * pps(); }
   function y2t(y) { return focusTime + (receptorY() - y) / pps(); }
+
+  function noteEndTime(n) {
+    if (n.type === 1) return n.t + Math.max(0.05, n.param);
+    if (n.type === 2) return n.t + Math.max(2, n.param) * ROLL_EDIT_INTERVAL;
+    return n.t;
+  }
 
   function beatLen() { return 60 / Math.max(30, num("bpm")); }
   function gridStep() { return beatLen() * 4 / (parseFloat(el("grid").value) || 4); }
@@ -168,7 +175,9 @@
   function draw() {
     canvasSize();
     if (autoScroll && duration > 0) focusTime = audio.currentTime;
-    focusTime = Math.max(0, Math.min(focusTime, Math.max(0, duration)));
+    focusTime = duration > 0
+      ? Math.max(0, Math.min(focusTime, duration))
+      : Math.max(0, focusTime);
 
     ctx.fillStyle = "#0b0e13";
     ctx.fillRect(0, 0, cw, ch);
@@ -305,22 +314,23 @@
       const color = LANE_COLORS[n.lane];
       const alpha = y > ry ? Math.max(0, 1 - (y - ry) / (bottom - ry)) : 1;
 
-      if (n.type === 1) {
-        const yTail = t2y(n.t + Math.max(0.05, n.param));
-        const t0 = Math.min(y, yTail), h = Math.max(5, Math.abs(y - yTail));
-        ctx.globalAlpha = 0.55 * alpha;
+      if (n.type === 1 || n.type === 2) {
+        // 长音符 / 连击音符：画成一条从头部延伸到尾部的长条
+        const yTail = t2y(noteEndTime(n));
+        const t0 = Math.min(y, yTail), h = Math.max(6, Math.abs(y - yTail));
+        ctx.globalAlpha = 0.50 * alpha;
         ctx.fillStyle = color;
         ctx.fillRect(x + w * 0.30, t0, w * 0.40, h);
         ctx.globalAlpha = alpha;
+        // 头部
         ctx.fillRect(x + w * 0.22, y - 5, w * 0.56, 10);
+        // 尾部
         ctx.fillRect(x + w * 0.22, yTail - 3, w * 0.56, 6);
-      } else if (n.type === 2) {
-        ctx.globalAlpha = alpha;
-        ctx.fillStyle = color;
-        ctx.fillRect(x + w * 0.18, y - 10, w * 0.64, 20);
-        ctx.fillStyle = "#0b0e13";
-        ctx.font = "bold 11px Consolas, monospace";
-        ctx.fillText(String(n.param || 5), x + w * 0.46, y + 4);
+        if (n.type === 2) {
+          ctx.fillStyle = "#0b0e13";
+          ctx.font = "bold 11px Consolas, monospace";
+          ctx.fillText("x" + Math.max(2, n.param), x + w * 0.44, y + 4);
+        }
       } else {
         ctx.globalAlpha = alpha;
         ctx.fillStyle = color;
@@ -333,7 +343,17 @@
       if (i === selected) {
         ctx.strokeStyle = "#fff";
         ctx.lineWidth = 2;
-        ctx.strokeRect(x + 3, y - 13, w - 6, 26);
+        const yTail = t2y(noteEndTime(n));
+        const top = Math.min(y, yTail) - 14;
+        const hh = Math.abs(y - yTail) + 28;
+        ctx.strokeRect(x + 3, top, w - 6, hh);
+        // 尾部拖拽手柄
+        if (n.type === 1 || n.type === 2) {
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(x + w / 2 - 8, yTail - 4, 16, 8);
+          ctx.fillStyle = "#4fc3f7";
+          ctx.fillRect(x + w / 2 - 6, yTail - 2, 12, 4);
+        }
       }
     }
     ctx.restore();
@@ -368,7 +388,13 @@
 
     ctx.fillStyle = "#7d8ba0";
     ctx.font = "11px Consolas, monospace";
-    ctx.fillText("音符 " + notes.length + "　选中 " + (selected >= 0 ? selected + 1 : "-")
+    let selInfo = "-";
+    if (selected >= 0 && notes[selected]) {
+      const n = notes[selected];
+      selInfo = n.type === 1 ? "长音 " + n.param.toFixed(2) + "s"
+        : n.type === 2 ? "连击 " + n.param + " 次" : "普通";
+    }
+    ctx.fillText("音符 " + notes.length + "　选中 " + selInfo
       + "　视野 " + pps().toFixed(0) + "px/s", 158, ch - 9);
 
     ctx.fillStyle = "#9fb2c8";
@@ -396,13 +422,26 @@
       dragging = { seek: true };
       return;
     }
-    if (!duration) return;
     if (y < playTop() || y > playBottom()) return;
 
     const lane = Math.floor((x - playX0()) / laneW());
     if (lane < 0 || lane > 3) return;
 
     const t = y2t(y);
+
+    // 先判断是否抓住了已选音符的尾部手柄（拉长 / 改连击次数）
+    if (selected >= 0 && (notes[selected].type === 1 || notes[selected].type === 2)) {
+      const sn = notes[selected];
+      if (sn.lane === lane) {
+        const hy = t2y(noteEndTime(sn));
+        if (Math.abs(y - hy) <= 12) {
+          dragging = { index: selected, resize: true };
+          autoScroll = false;
+          return;
+        }
+      }
+    }
+
     const hit = findNoteAt(t, lane, 10 / pps());
     if (e.button === 2 || e.ctrlKey) {
       if (hit >= 0) { notes.splice(hit, 1); selected = -1; }
@@ -428,15 +467,26 @@
     const rect = cv.getBoundingClientRect();
     if (dragging.seek) { seekFromX(e.clientX - rect.left); return; }
     const n = notes[dragging.index];
-    if (n) n.t = Math.max(0, snapTime(y2t(e.clientY - rect.top)));
+    if (!n) return;
+    const t = y2t(e.clientY - rect.top);
+    if (dragging.resize) {
+      if (n.type === 1) {
+        n.param = Math.max(0.1, Math.round((snapTime(t) - n.t) * 100) / 100);
+      } else if (n.type === 2) {
+        const count = Math.round((t - n.t) / ROLL_EDIT_INTERVAL);
+        n.param = Math.max(2, Math.min(20, count));
+      }
+      return;
+    }
+    n.t = Math.max(0, snapTime(t));
   });
 
   window.addEventListener("mouseup", function () {
-    if (dragging && !dragging.seek) {
+    if (dragging && !dragging.seek && dragging.index != null) {
       notes.sort(function (a, b) { return a.t - b.t; });
+      selected = notes.indexOf(notes[dragging.index]) >= 0 ? dragging.index : -1;
     }
     dragging = null;
-    selected = -1;
   });
 
   cv.addEventListener("wheel", function (e) {
@@ -447,7 +497,9 @@
     } else {
       autoScroll = false;
       focusTime += (e.deltaY < 0 ? 1 : -1) * (120 / pps());
-      focusTime = Math.max(0, Math.min(focusTime, Math.max(0, duration)));
+      focusTime = duration > 0
+      ? Math.max(0, Math.min(focusTime, duration))
+      : Math.max(0, focusTime);
     }
   }, { passive: false });
 
@@ -478,7 +530,6 @@
     if (lane < 0 && e.key >= "1" && e.key <= "4") lane = parseInt(e.key, 10) - 1;
     if (lane >= 0) {
       e.preventDefault();
-      if (!duration) return;
       const type = parseInt(el("ntype").value, 10) || 0;
       let param = 0;
       if (type === 1) param = Math.max(0.2, num("hparam"));
@@ -487,7 +538,20 @@
       notes.sort(function (a, b) { return a.t - b.t; });
       return;
     }
-    if (e.key === "Delete" && selected >= 0) {
+    if (selected >= 0 && (e.key === "-" || e.key === "_" || e.key === "=" || e.key === "+"
+        || e.key === "[" || e.key === "]")) {
+      const n = notes[selected];
+      const up = (e.key === "=" || e.key === "+" || e.key === "]");
+      if (n.type === 1) {
+        n.param = Math.max(0.1, Math.round((n.param + (up ? 0.1 : -0.1)) * 100) / 100);
+      } else if (n.type === 2) {
+        n.param = Math.max(2, Math.min(20, n.param + (up ? 1 : -1)));
+      }
+      setStatus("已调整：" + (n.type === 1 ? "长音 " + n.param.toFixed(2) + " 秒"
+        : n.type === 2 ? "连击 " + n.param + " 次" : "普通音符"));
+      return;
+    }
+    if ((e.key === "Delete" || e.key === "Backspace") && selected >= 0) {
       notes.splice(selected, 1);
       selected = -1;
     }
@@ -636,6 +700,15 @@
   });
 
   window.addEventListener("resize", function () { if (buffer) buildPeaks(); });
+
+  // 调试钩子（也方便玩家在控制台查坐标）
+  window.__editor = {
+    notes: function () { return notes; },
+    focus: function () { return focusTime; },
+    t2y: t2y, y2t: y2t, pps: pps,
+    laneX: laneX, laneW: laneW,
+    selected: function () { return selected; }
+  };
 
   requestAnimationFrame(draw);
   setStatus("先选择一个音频文件，然后开始放音符");

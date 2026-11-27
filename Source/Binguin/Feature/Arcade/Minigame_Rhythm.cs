@@ -23,7 +23,8 @@ namespace Binguin.Feature.Arcade
         private const float MissWindow = 0.180f;
         private const float ApproachSeconds = 1.9f;
         private const float Volume = 0.85f;
-        private const float RollInterval = 0.13f;
+        private const float RollInterval = 0.25f;   // 每次连击给的窗口（放宽，玩家不用拼手速）
+        private const float RollMinWindow = 1.10f;  // 连击音符最短总窗口
 
         private readonly List<RhythmNote> notes = new List<RhythmNote>();
         private readonly string chartOverride;
@@ -307,7 +308,7 @@ namespace Binguin.Feature.Arcade
                 n.Active = true;
                 n.RollNeed = Mathf.Max(2, Mathf.RoundToInt(n.Param));
                 n.RollGot = 1;
-                n.EndTime = n.Time + n.RollNeed * RollInterval + 0.20f;
+                n.EndTime = n.Time + Mathf.Max(RollMinWindow, n.RollNeed * RollInterval);
             }
         }
 
