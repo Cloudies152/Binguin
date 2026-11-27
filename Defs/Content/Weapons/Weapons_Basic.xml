@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <!--
   冰鹅族基础武器（2026-08-19 用户定稿 v2）：
   ★ v2 修复（用户反馈）：
@@ -294,7 +294,7 @@
       <damageDef>Binguin_IceBulletDamage</damageDef>
       <damageAmountBase>24</damageAmountBase>
       <stoppingPower>3</stoppingPower>
-      <armorPenetrationBase>0.16</armorPenetrationBase>
+      <armorPenetrationBase>0.32</armorPenetrationBase>
       <speed>55</speed>
     </projectile>
   </ThingDef>
@@ -416,7 +416,7 @@
     <label>冰鹅杠杆步枪弹</label>
     <projectile>
       <damageDef>Bullet</damageDef>
-      <damageAmountBase>23</damageAmountBase>
+      <damageAmountBase>20</damageAmountBase>
       <stoppingPower>1.5</stoppingPower>
       <armorPenetrationBase>0.25</armorPenetrationBase>
       <speed>70</speed>

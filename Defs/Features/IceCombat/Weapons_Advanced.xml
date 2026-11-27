@@ -194,8 +194,8 @@
     </graphicData>
     <projectile>
       <damageDef>Binguin_IceBulletDamage</damageDef>
-      <damageAmountBase>15</damageAmountBase>
-      <armorPenetrationBase>0.33</armorPenetrationBase>
+      <damageAmountBase>13</damageAmountBase>
+      <armorPenetrationBase>0.28</armorPenetrationBase>
       <stoppingPower>0.5</stoppingPower>
       <speed>70</speed>
     </projectile>
@@ -337,7 +337,7 @@
     </graphicData>
     <projectile>
       <damageDef>Binguin_IceBulletDamage</damageDef>
-      <damageAmountBase>20</damageAmountBase>
+      <damageAmountBase>18</damageAmountBase>
       <armorPenetrationBase>0.50</armorPenetrationBase>
       <stoppingPower>2</stoppingPower>
       <speed>100</speed>
