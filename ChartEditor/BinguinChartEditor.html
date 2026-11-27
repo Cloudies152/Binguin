@@ -29,6 +29,27 @@
   #status { position: absolute; right: 10px; top: 68px; color: var(--accent);
             background: rgba(11,14,19,.85); padding: 3px 8px; border-radius: 4px;
             pointer-events: none; font-size: 12px; }
+  #helpBtn { font-weight: bold; }
+  #helpPanel {
+    display: none; position: absolute; left: 50%; top: 46%;
+    transform: translate(-50%, -50%);
+    width: min(760px, 92vw); max-height: 78vh; overflow: auto;
+    background: #141a22; border: 1px solid #33415a; border-radius: 8px;
+    box-shadow: 0 12px 48px rgba(0,0,0,.65); padding: 16px 20px; z-index: 20;
+    font-size: 13px; line-height: 1.75;
+  }
+  #helpPanel h2 { margin: 0 0 6px; font-size: 16px; color: #4fc3f7; }
+  #helpPanel h3 { margin: 14px 0 4px; font-size: 13px; color: #9ecbff; }
+  #helpPanel code { background: #1d2430; padding: 1px 5px; border-radius: 3px; color: #ffd75e; }
+  #helpPanel .close {
+    position: sticky; top: 0; float: right; background: #1d2430;
+    border: 1px solid #33415a; color: #dbe3ef; border-radius: 4px;
+    padding: 2px 10px; cursor: pointer;
+  }
+  #helpPanel table { border-collapse: collapse; width: 100%; margin: 4px 0 8px; }
+  #helpPanel td, #helpPanel th { border: 1px solid #2a3240; padding: 3px 8px; text-align: left; }
+  #helpPanel th { background: #1b222c; color: #9ecbff; }
+  #helpCaption { color: #8794a8; margin-bottom: 8px; }
 </style>
 </head>
 <body>
@@ -56,11 +77,74 @@
   <button id="play" class="primary">▶ 播放</button>
   <button id="detect">测 BPM</button>
   <button id="calib">对音</button>
+  <button id="alignBtn">对齐播放头</button>
   <button id="import">导入</button>
   <button id="export" class="primary">导出</button>
   <button id="example">示例</button>
   <button id="clear" class="danger">清空</button>
+  <button id="helpBtn">? 帮助</button>
   <label>缩放</label><input type="range" id="zoom" min="0.5" max="6" value="1" step="0.1">
+</div>
+
+<div id="helpPanel">
+  <button class="close" id="helpClose">关闭 ✕</button>
+  <h2>冰鹅族音游 · 谱面编辑器</h2>
+  <div id="helpCaption">浏览器里直接制谱，导出 .chart.txt 给游戏用。</div>
+
+  <h3>① 快速上手</h3>
+  <table>
+    <tr><th>步骤</th><th>做什么</th></tr>
+    <tr><td>1</td><td>点顶部「音频」选歌（mp3 / ogg / wav）</td></tr>
+    <tr><td>2</td><td>点「测 BPM」自动测速；不准就手动改</td></tr>
+    <tr><td>3</td><td>点「对音」，把网格对到歌的拍子上（见下面②）</td></tr>
+    <tr><td>4</td><td>空格播放，边听边按 <code>D F J K</code> 放音符</td></tr>
+    <tr><td>5</td><td>点「导出」，得到 <code>曲名.chart.txt</code></td></tr>
+    <tr><td>6</td><td>音频和谱面一起放进 <code>Sounds/RhythmSongs/</code>，重启游戏</td></tr>
+  </table>
+
+  <h3>② 对音怎么做（重点）</h3>
+  <p><b>方法 A：按空格校准（推荐）</b></p>
+  <ol>
+    <li>点「对音」按钮，它变成<b>「结束对音」</b>，音乐开始播</li>
+    <li>跟着歌的<b>鼓点/重拍</b>按 <code>空格</code>，至少 8 次</li>
+    <li>状态栏会显示「已记录 N 次」</li>
+    <li>再点一次「结束对音」——编辑器会算出你平均快了/慢了多少，
+        自动写进「偏移(ms)」</li>
+  </ol>
+  <p><b>方法 B：手动对齐播放头</b></p>
+  <ol>
+    <li>点顶部波形条，把播放头拖到<b>第一个强拍</b>上</li>
+    <li>点「对齐播放头」——网格线会立刻穿过播放头</li>
+  </ol>
+  <p>对好的标志：<b>歌曲的鼓点和横向拍线重合</b>，此时放的音符会正好落在拍上。</p>
+
+  <h3>③ 快捷键</h3>
+  <table>
+    <tr><th>按键</th><th>作用</th></tr>
+    <tr><td><code>Q</code> / <code>W</code> / <code>E</code></td><td>切换类型：普通 / 长音符 / 连击音符（选中音符时一并转换）</td></tr>
+    <tr><td><code>D F J K</code> 或 <code>1 2 3 4</code></td><td>在对应轨道放一个音符（对准播放头）</td></tr>
+    <tr><td>左键 / 右键</td><td>放置 / 删除</td></tr>
+    <tr><td>上下拖动音符</td><td>改时间</td></tr>
+    <tr><td>拖动尾部白色手柄</td><td>长音符改长度、连击音符改次数</td></tr>
+    <tr><td><code>[</code> <code>]</code> 或 <code>-</code> <code>+</code></td><td>微调选中音符（长音 ±0.1s / 连击 ±1 次）</td></tr>
+    <tr><td><code>Delete</code></td><td>删除选中</td></tr>
+    <tr><td><code>空格</code></td><td>播放 / 暂停</td></tr>
+    <tr><td>滚轮 / Ctrl+滚轮</td><td>翻时间轴 / 缩放</td></tr>
+  </table>
+
+  <h3>④ 三种音符</h3>
+  <table>
+    <tr><th>类型</th><th>游戏里怎么打</th></tr>
+    <tr><td>普通</td><td>音符到判定线时按一下</td></tr>
+    <tr><td>长音符</td><td>按住不放，直到长条末尾过去；提前松手算失误</td></tr>
+    <tr><td>连击音符</td><td>连续敲击，条上写 <code>x5</code> 就是按 5 次；窗口 = max(1.1 秒, 次数×0.25 秒)</td></tr>
+  </table>
+
+  <h3>⑤ 导出与安装</h3>
+  <p>点「导出」得到 <code>曲名.chart.txt</code>（纯文本，可以手动改）。把它和同名音频
+     放进 <code>&lt;模组目录&gt;\Sounds\RhythmSongs\</code>，重启游戏，
+     在「游戏机 → 音游 → 开始 → 选择曲目」里就能玩到。</p>
+  <p>音频必须重启游戏才认；只改谱面的话，Mod 选项里点「重新扫描曲库」即可。</p>
 </div>
 
 <div id="wrap">
@@ -515,12 +599,13 @@
   }
 
   window.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { toggleHelp(false); return; }
     if (e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
     if (e.code === "Space") {
       e.preventDefault();
       if (calibrating) {
         taps.push(audio.currentTime);
-        setStatus("已记录 " + taps.length + " 次");
+        setStatus("已记录 " + taps.length + " 次敲击" + (taps.length >= 8 ? "（够了，可以点「结束对音」）" : "（至少 8 次）"));
       } else {
         togglePlay();
       }
@@ -616,16 +701,35 @@
     setStatus("BPM ≈ " + bpm.toFixed(1));
   });
 
+  // ---------- 帮助 ----------
+  const helpPanel = document.getElementById("helpPanel");
+  function toggleHelp(show) {
+    helpPanel.style.display = show ? "block" : "none";
+  }
+  el("helpBtn").addEventListener("click", function () { toggleHelp(helpPanel.style.display !== "block"); });
+  el("helpClose").addEventListener("click", function () { toggleHelp(false); });
+
+  // 手动对齐：让网格线穿过播放头
+  el("alignBtn").addEventListener("click", function () {
+    const beat = beatLen();
+    const t = audio.currentTime || 0;
+    const off = ((t % beat) + beat) % beat;
+    el("offset").value = Math.round(off * 1000);
+    setStatus("已对齐播放头：偏移 " + el("offset").value + " ms（网格线现在穿过播放头）");
+  });
+
   // ---------- 对音 ----------
   el("calib").addEventListener("click", function () {
     if (!duration) { setStatus("先载入音频"); return; }
     if (!calibrating) {
       calibrating = true; taps = [];
+      el("calib").textContent = "结束对音";
       if (audio.paused) { audio.play(); autoScroll = true; }
-      setStatus("对音中：跟着节拍按空格");
+      setStatus("对音中：跟着鼓点按空格（≥8 次），再点「结束对音」");
       return;
     }
     calibrating = false;
+    el("calib").textContent = "对音";
     if (taps.length < 4) { setStatus("有效敲击太少"); return; }
     const beat = beatLen(), off = num("offset") / 1000;
     const deltas = taps.map(function (t) {
