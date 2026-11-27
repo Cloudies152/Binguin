@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  冰鹅游戏机（娱乐建筑）
+  ============================================================
+  蓝本参考原版 Buildings_Joy.xml：
+    · 望远镜 Telescope  → BuildingBase + hasInteractionCell + JoyGiver_InteractBuildingInteractionCell
+    · 电视   TubeTelevision → CompProperties_Power + CompProperties_Flickable
+  设计：
+    · 1x1，需通电 200W，消耗钢铁 90 + 工业组件 3
+    · JoyGainFactor 1.3（比电视 1.2 略高，作为"更带劲"的娱乐）
+    · JoyKind = Gaming_Dexterity（街机偏反应类，不是棋类）
+    · 互动点在机身正面（南侧），小人站着玩
+  后续预留：玩家亲自玩小游戏的窗口（二期）
+-->
+<Defs>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>Binguin_ArcadeMachine</defName>
+    <label>冰鹅游戏机</label>
+    <description>冰鹅族工匠用寒铁边角料拼出来的街机，屏幕上跑着几段用极光逻辑写成的像素小游戏。操作说明早就丢了，但冰鹅族人靠乱按也能玩得很开心。</description>
+    <graphicData>
+      <texPath>Things/Building/Joy/Binguin/ArcadeMachine</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1,1)</drawSize>
+      <shadowData>
+        <volume>(0.5, 0.3, 0.4)</volume>
+      </shadowData>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <rotatable>true</rotatable>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <fillPercent>0.35</fillPercent>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <passability>PassThroughOnly</passability>
+    <pathCost>40</pathCost>
+    <thingCategories>
+      <li>BuildingsJoy</li>
+    </thingCategories>
+    <building>
+      <joyKind>Gaming_Dexterity</joyKind>
+    </building>
+    <statBases>
+      <WorkToBuild>8000</WorkToBuild>
+      <MaxHitPoints>120</MaxHitPoints>
+      <Mass>22</Mass>
+      <Flammability>0.6</Flammability>
+      <MarketValue>550</MarketValue>
+      <JoyGainFactor>1.3</JoyGainFactor>
+    </statBases>
+    <costList>
+      <Steel>90</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <shortCircuitInRain>true</shortCircuitInRain>
+        <basePowerConsumption>200</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable"/>
+    </comps>
+    <placeWorkers>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+    <designationCategory>BinguinBuilding</designationCategory>
+    <researchPrerequisites>
+      <li>Binguin_ResearchMachining</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>4</constructionSkillPrerequisite>
+    <constructEffect>ConstructMetal</constructEffect>
+    <uiOrder>200</uiOrder>
+  </ThingDef>
+
+</Defs>
