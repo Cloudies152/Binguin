@@ -26,6 +26,7 @@ namespace Binguin.Feature.Arcade
         private const float RollInterval = 0.13f;
 
         private readonly List<RhythmNote> notes = new List<RhythmNote>();
+        private readonly string chartOverride;
         private readonly HashSet<KeyCode> held = new HashSet<KeyCode>();
         private RhythmChartDef chart;
         private GameObject audioObject;
@@ -38,6 +39,15 @@ namespace Binguin.Feature.Arcade
         private int maxCombo;
         private int judged;
         private float weightSum;
+
+        public Minigame_Rhythm()
+        {
+        }
+
+        public Minigame_Rhythm(string chartDefName)
+        {
+            chartOverride = chartDefName;
+        }
 
         public override string Key
         {
@@ -94,7 +104,7 @@ namespace Binguin.Feature.Arcade
             Rewarded = false;
 
             int difficulty = Settings == null ? 1 : Settings.rhythmDifficulty;
-            string chartName = ChartNameFor(difficulty);
+            string chartName = chartOverride.NullOrEmpty() ? ChartNameFor(difficulty) : chartOverride;
             chart = DefDatabase<RhythmChartDef>.GetNamedSilentFail(chartName);
             if (chart == null)
             {

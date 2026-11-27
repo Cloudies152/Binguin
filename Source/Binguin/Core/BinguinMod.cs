@@ -14,6 +14,7 @@ using RimWorld;
 
 using Binguin.Helper;
 using Binguin.Feature.Band;
+using Binguin.Feature.Arcade;
 
 namespace Binguin.Core
 {
@@ -195,6 +196,20 @@ namespace Binguin.Core
             Rect spdRect = ls.GetRect(26f);
             Settings.rhythmSpeed = Widgets.HorizontalSlider(spdRect, Settings.rhythmSpeed, 0.6f, 2.4f, false,
                 "Binguin_Arcade_Speed".Translate(Settings.rhythmSpeed.ToString("0.0")));
+
+            ls.GapLine();
+            ls.Gap(6f);
+            ls.Label("Binguin_Arcade_SongFolder".Translate().ToString());
+            if (ls.ButtonText("Binguin_Arcade_OpenSongFolder".Translate().ToString()))
+            {
+                BinguinRhythmSongs.OpenFolder();
+            }
+            if (ls.ButtonText("Binguin_Arcade_RescanSongs".Translate().ToString()))
+            {
+                BinguinRhythmSongs.Rescan();
+            }
+            ls.Label("Binguin_Arcade_SongStatus".Translate().ToString() + BinguinRhythmSongs.LastResult);
+            ls.Label("Binguin_Arcade_SongFolderPath".Translate().ToString() + BinguinRhythmSongs.FolderPath);
 
             ls.End();
 

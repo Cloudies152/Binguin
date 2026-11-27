@@ -58,4 +58,13 @@
   <Binguin_Arcade_Diff_Normal>普通</Binguin_Arcade_Diff_Normal>
   <Binguin_Arcade_Diff_Hard>困难</Binguin_Arcade_Diff_Hard>
 
+  <Binguin_Arcade_SongPicker>选择曲目</Binguin_Arcade_SongPicker>
+  <Binguin_Arcade_SongPickerHint>内置 Boss 战三档难度 + 你自己放进曲库的曲子</Binguin_Arcade_SongPickerHint>
+  <Binguin_Arcade_SongInfo>时长 {0} 秒　音符 {1} 个</Binguin_Arcade_SongInfo>
+  <Binguin_Arcade_SongFolder>音游曲库（Sounds\RhythmSongs）</Binguin_Arcade_SongFolder>
+  <Binguin_Arcade_OpenSongFolder>打开曲库文件夹</Binguin_Arcade_OpenSongFolder>
+  <Binguin_Arcade_RescanSongs>重新扫描曲库</Binguin_Arcade_RescanSongs>
+  <Binguin_Arcade_SongStatus>状态：</Binguin_Arcade_SongStatus>
+  <Binguin_Arcade_SongFolderPath>路径：</Binguin_Arcade_SongFolderPath>
+
 </LanguageData>

@@ -1,0 +1,267 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Reflection;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace Binguin.Feature.Arcade
+{
+    /// <summary>
+    /// 玩家自定义音游曲库。
+    /// 目录：&lt;模组目录&gt;\Sounds\RhythmSongs\
+    /// 每个曲目 = 音频文件（.mp3/.ogg/.wav）+ 同名谱面文件（.chart.txt）
+    ///
+    /// 谱面文件格式（纯文本，key=value，一行一条）：
+    ///   name=我的曲子
+    ///   bpm=150
+    ///   offset=0.0
+    ///   notes=1.234:0:0:0;1.500:2:0:0;2.000:1:1:0.8
+    ///
+    /// notes 每段为 time:lane:type:param
+    ///   lane 0=D 1=F 2=J 3=K
+    ///   type 0=普通 1=长音符(param=秒) 2=连击音符(param=次数)
+    ///
+    /// 注意：1.7 的 ContentFinder 资源索引在启动时建立，运行中新放进来的文件必须重启游戏才认。
+    /// </summary>
+    [StaticConstructorOnStartup]
+    public static class BinguinRhythmSongs
+    {
+        public static readonly List<string> LoadedNames = new List<string>();
+        public static string FolderPath = "";
+        public static string LastResult = "";
+
+        public static readonly List<RhythmChartDef> UserCharts = new List<RhythmChartDef>();
+
+        static BinguinRhythmSongs()
+        {
+            try
+            {
+                Scan();
+            }
+            catch (Exception e)
+            {
+                LastResult = "扫描失败：" + e.Message;
+                Binguin.Helper.BinguinLogUtility.Log("音游曲库扫描失败：" + e,
+                    severity: 1, isDebug: false);
+            }
+        }
+
+        public static string ResolveFolder()
+        {
+            try
+            {
+                string asmPath = Assembly.GetExecutingAssembly().Location;
+                if (asmPath.NullOrEmpty())
+                {
+                    return "";
+                }
+                string asmDir = Path.GetDirectoryName(asmPath);
+                if (asmDir.NullOrEmpty())
+                {
+                    return "";
+                }
+                string modRoot = Path.GetDirectoryName(asmDir);
+                if (modRoot.NullOrEmpty())
+                {
+                    return "";
+                }
+                return Path.Combine(Path.Combine(modRoot, "Sounds"), "RhythmSongs");
+            }
+            catch (Exception)
+            {
+                return "";
+            }
+        }
+
+        public static void Rescan()
+        {
+            Scan();
+        }
+
+        private static string Sanitize(string name)
+        {
+            char[] chars = name.ToCharArray();
+            for (int i = 0; i < chars.Length; i++)
+            {
+                char c = chars[i];
+                bool ok = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9');
+                if (!ok)
+                {
+                    chars[i] = '_';
+                }
+            }
+            return new string(chars);
+        }
+
+        private static void Scan()
+        {
+            LoadedNames.Clear();
+            UserCharts.Clear();
+            FolderPath = ResolveFolder();
+            if (FolderPath.NullOrEmpty() || !Directory.Exists(FolderPath))
+            {
+                LastResult = "目录不存在：" + FolderPath;
+                return;
+            }
+            string[] files;
+            try
+            {
+                files = Directory.GetFiles(FolderPath, "*.chart.txt");
+            }
+            catch (Exception e)
+            {
+                LastResult = "读取目录失败：" + e.Message;
+                return;
+            }
+            int added = 0;
+            int skipped = 0;
+            for (int i = 0; i < files.Length; i++)
+            {
+                string full = files[i];
+                string fileName = Path.GetFileName(full);
+                string baseName = fileName.Substring(0, fileName.Length - ".chart.txt".Length);
+                string audioPath = "RhythmSongs/" + baseName;
+                AudioClip clip = ContentFinder<AudioClip>.Get(audioPath, false);
+                if (clip == null)
+                {
+                    skipped++;
+                    continue;
+                }
+                string defName = "Binguin_UserRhythm_" + Sanitize(baseName);
+                if (DefDatabase<RhythmChartDef>.GetNamedSilentFail(defName) != null)
+                {
+                    skipped++;
+                    continue;
+                }
+                RhythmChartDef def = ParseChart(full, defName, baseName, audioPath);
+                if (def == null)
+                {
+                    skipped++;
+                    continue;
+                }
+                if (def.duration <= 0f)
+                {
+                    def.duration = clip.length;
+                }
+                DefDatabase<RhythmChartDef>.Add(def);
+                UserCharts.Add(def);
+                LoadedNames.Add(def.label);
+                added++;
+            }
+            LastResult = "已载入 " + added + " 首，跳过 " + skipped + " 首";
+            Binguin.Helper.BinguinLogUtility.Log("音游曲库：" + LastResult + "（" + FolderPath + "）",
+                isDebug: false);
+        }
+
+        private static RhythmChartDef ParseChart(string path, string defName, string baseName, string audioPath)
+        {
+            string[] lines;
+            try
+            {
+                lines = File.ReadAllLines(path);
+            }
+            catch (Exception e)
+            {
+                Binguin.Helper.BinguinLogUtility.Log("读取谱面失败 " + path + "：" + e.Message,
+                    severity: 1, isDebug: false);
+                return null;
+            }
+
+            string name = baseName;
+            float bpm = 120f;
+            float offset = 0f;
+            float duration = 0f;
+            string noteData = "";
+
+            for (int i = 0; i < lines.Length; i++)
+            {
+                string line = lines[i].Trim();
+                if (line.Length == 0 || line[0] == '#')
+                {
+                    continue;
+                }
+                int eq = line.IndexOf('=');
+                if (eq <= 0)
+                {
+                    continue;
+                }
+                string key = line.Substring(0, eq).Trim().ToLowerInvariant();
+                string val = line.Substring(eq + 1).Trim();
+                if (key == "name")
+                {
+                    name = val;
+                }
+                else if (key == "bpm")
+                {
+                    float.TryParse(val, out bpm);
+                }
+                else if (key == "offset")
+                {
+                    float.TryParse(val, out offset);
+                }
+                else if (key == "duration")
+                {
+                    float.TryParse(val, out duration);
+                }
+                else if (key == "notes")
+                {
+                    noteData = val;
+                }
+            }
+            if (noteData.NullOrEmpty())
+            {
+                Binguin.Helper.BinguinLogUtility.Log("谱面缺少 notes：" + path, severity: 1, isDebug: false);
+                return null;
+            }
+
+            RhythmChartDef def = new RhythmChartDef();
+            def.defName = defName;
+            def.label = name;
+            def.audioPath = audioPath;
+            def.bpm = bpm;
+            def.offset = offset;
+            def.duration = duration;
+            def.noteData = noteData;
+            def.Parse();
+            return def;
+        }
+
+        public static void OpenFolder()
+        {
+            string folder = ResolveFolder();
+            if (folder.NullOrEmpty())
+            {
+                return;
+            }
+            try
+            {
+                if (!Directory.Exists(folder))
+                {
+                    Directory.CreateDirectory(folder);
+                }
+                System.Diagnostics.Process.Start("explorer.exe", "\"" + folder + "\"");
+            }
+            catch (Exception e)
+            {
+                Binguin.Helper.BinguinLogUtility.Log("打开曲库目录失败：" + e.Message, severity: 1, isDebug: false);
+            }
+        }
+
+        /// <summary>所有可用谱面（内置 Boss 三档 + 玩家自定义）</summary>
+        public static List<RhythmChartDef> AllCharts()
+        {
+            List<RhythmChartDef> list = new List<RhythmChartDef>();
+            foreach (RhythmChartDef def in DefDatabase<RhythmChartDef>.AllDefsListForReading)
+            {
+                list.Add(def);
+            }
+            list.Sort(delegate(RhythmChartDef a, RhythmChartDef b)
+            {
+                return string.Compare(a.label, b.label, StringComparison.Ordinal);
+            });
+            return list;
+        }
+    }
+}
