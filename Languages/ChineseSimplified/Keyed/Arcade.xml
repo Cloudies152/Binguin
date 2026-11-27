@@ -40,7 +40,7 @@
   <Binguin_Arcade_Points>街机积分：{0}</Binguin_Arcade_Points>
 
   <Binguin_Arcade_Rhythm_Name>音游</Binguin_Arcade_Rhythm_Name>
-  <Binguin_Arcade_Rhythm_Desc>D / F / J / K 击打落下的音符（可在 Mod 选项改键）。曲目：冰鹅族 Boss 战。</Binguin_Arcade_Rhythm_Desc>
+  <Binguin_Arcade_Rhythm_Desc>D / F / J / K 击打落下的音符（可在 Mod 选项改键）。长条要按住，带数字的音符要连击。曲目：冰鹅族 Boss 战。</Binguin_Arcade_Rhythm_Desc>
   <Binguin_Arcade_Rhythm_Hud>分数 {0}　连击 {1}　准确率 {2}%</Binguin_Arcade_Rhythm_Hud>
   <Binguin_Arcade_Rhythm_Result>演奏结束　{0} 分　准确率 {1}%　最大连击 {2}</Binguin_Arcade_Rhythm_Result>
   <Binguin_Arcade_Rhythm_Missing>谱面或音频缺失</Binguin_Arcade_Rhythm_Missing>

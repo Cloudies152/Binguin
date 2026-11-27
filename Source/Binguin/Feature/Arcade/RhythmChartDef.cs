@@ -8,8 +8,19 @@ namespace Binguin.Feature.Arcade
     {
         public float Time;
         public int Lane;
-        public bool Hit;
-        public int Grade;   // 0=未判定 1=Perfect 2=Great 3=Good 4=Miss
+        /// <summary>0=普通 1=长音符 2=连击音符</summary>
+        public int Type;
+        /// <summary>长音符=持续秒数；连击音符=需要敲击次数</summary>
+        public float Param;
+
+        public bool Hit;        // 头部已判定
+        public int Grade;       // 0=未判定 1=Perfect 2=Great 3=Good 4=Miss
+
+        // 长音符 / 连击音符的进行中状态
+        public bool Active;
+        public float EndTime;
+        public int RollNeed;
+        public int RollGot;
     }
 
     /// <summary>
@@ -53,18 +64,18 @@ namespace Binguin.Feature.Arcade
                 {
                     continue;
                 }
-                int colon = p.IndexOf(':');
-                if (colon <= 0)
+                string[] f = p.Split(':');
+                if (f.Length < 2)
                 {
                     continue;
                 }
                 float t;
                 int lane;
-                if (!float.TryParse(p.Substring(0, colon), out t))
+                if (!float.TryParse(f[0], out t))
                 {
                     continue;
                 }
-                if (!int.TryParse(p.Substring(colon + 1), out lane))
+                if (!int.TryParse(f[1], out lane))
                 {
                     continue;
                 }
@@ -72,9 +83,21 @@ namespace Binguin.Feature.Arcade
                 {
                     continue;
                 }
+                int type = 0;
+                float param = 0f;
+                if (f.Length >= 3)
+                {
+                    int.TryParse(f[2], out type);
+                }
+                if (f.Length >= 4)
+                {
+                    float.TryParse(f[3], out param);
+                }
                 RhythmNote n = new RhythmNote();
                 n.Time = t;
                 n.Lane = lane;
+                n.Type = type;
+                n.Param = param;
                 notes.Add(n);
             }
             notes.Sort(delegate(RhythmNote a, RhythmNote b) { return a.Time.CompareTo(b.Time); });
