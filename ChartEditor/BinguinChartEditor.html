@@ -363,12 +363,28 @@
       }
     }
 
-    // 判定线
+    // 判定线：先画轨道判定块，再叠发光与主线（保证主线在最上层）
     const ry = receptorY();
-    ctx.fillStyle = "rgba(79,195,247,0.18)";
-    ctx.fillRect(x0, ry - 3, w * 4, 6);
+    for (let i = 0; i < 4; i++) {
+      ctx.fillStyle = LANE_COLORS[i];
+      ctx.globalAlpha = 0.32;
+      ctx.fillRect(laneX(i) + w * 0.06, ry - 9, w * 0.88, 18);
+      ctx.globalAlpha = 1;
+    }
+    // 发光带
+    const glow = ctx.createLinearGradient(0, ry - 22, 0, ry + 22);
+    glow.addColorStop(0, "rgba(79,195,247,0)");
+    glow.addColorStop(0.34, "rgba(79,195,247,0.22)");
+    glow.addColorStop(0.5, "rgba(120,220,255,0.55)");
+    glow.addColorStop(0.66, "rgba(79,195,247,0.22)");
+    glow.addColorStop(1, "rgba(79,195,247,0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(x0, ry - 22, w * 4, 44);
+    // 主线（加粗到 8px）+ 高光核心
     ctx.fillStyle = "#4fc3f7";
-    ctx.fillRect(x0, ry - 1, w * 4, 2);
+    ctx.fillRect(x0, ry - 4, w * 4, 8);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(x0, ry - 1.5, w * 4, 3);
 
     // 判定线下方淡出
     const grad = ctx.createLinearGradient(0, ry, 0, bottom);

@@ -451,7 +451,18 @@ namespace Binguin.Feature.Arcade
             }
 
             float hitY = area.y + area.height * 0.84f;
-            Fill(new Rect(area.x, hitY, area.width, 2f), new Color(0.55f, 0.9f, 1f));
+            // 判定线：轨道判定块 → 外发光 → 主线 → 高光核心
+            for (int lane = 0; lane < 4; lane++)
+            {
+                Color lc = LaneColor(lane);
+                lc.a = 0.30f;
+                Fill(new Rect(area.x + lane * laneW + laneW * 0.06f, hitY - 10f,
+                    laneW * 0.88f, 20f), lc);
+            }
+            Fill(new Rect(area.x, hitY - 20f, area.width, 40f), new Color(0.30f, 0.76f, 1f, 0.10f));
+            Fill(new Rect(area.x, hitY - 11f, area.width, 22f), new Color(0.36f, 0.82f, 1f, 0.26f));
+            Fill(new Rect(area.x, hitY - 4f, area.width, 8f), new Color(0.55f, 0.90f, 1f));
+            Fill(new Rect(area.x, hitY - 1.5f, area.width, 3f), new Color(0.95f, 1f, 1f));
 
             if (chart == null || (GameOver && notes.Count == 0))
             {
