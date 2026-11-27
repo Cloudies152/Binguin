@@ -65,7 +65,7 @@
 
 <div id="wrap">
   <canvas id="cv"></canvas>
-  <div id="hint">左键放音符 · 右键删除 · 上下拖动改时间 · 空格播放 · D F J K（或 1-4）放音 · 顶部波形条可点击/拖动跳转 · 滚轮翻 · Ctrl+滚轮缩放</div>
+  <div id="hint">左键放音符 · 右键删除 · 上下拖动改时间 · 空格播放 · D F J K（或 1-4）放音 · Q W E 切普通/长音/连击 · 顶部波形条可点击/拖动跳转 · 滚轮翻 · Ctrl+滚轮缩放</div>
   <div id="status"></div>
 </div>
 <audio id="audio"></audio>
@@ -526,6 +526,28 @@
       }
       return;
     }
+    // Q / W / E：切换音符类型（普通 / 长音 / 连击），有选中音符时一并转换
+    const typeKey = { Q: 0, W: 1, E: 2 }[e.key.toUpperCase()];
+    if (typeKey !== undefined) {
+      e.preventDefault();
+      el("ntype").value = String(typeKey);
+      if (selected >= 0 && notes[selected]) {
+        const n = notes[selected];
+        n.type = typeKey;
+        if (typeKey === 1) {
+          n.param = Math.max(0.2, num("hparam"));
+        } else if (typeKey === 2) {
+          n.param = Math.max(2, Math.round(num("rparam")));
+        } else {
+          n.param = 0;
+        }
+        setStatus("选中音符改为：" + (typeKey === 0 ? "普通" : typeKey === 1 ? "长音符" : "连击音符"));
+      } else {
+        setStatus("放置类型：" + (typeKey === 0 ? "普通" : typeKey === 1 ? "长音符" : "连击音符"));
+      }
+      return;
+    }
+
     let lane = LANE_NAMES.indexOf(e.key.toUpperCase());
     if (lane < 0 && e.key >= "1" && e.key <= "4") lane = parseInt(e.key, 10) - 1;
     if (lane >= 0) {
