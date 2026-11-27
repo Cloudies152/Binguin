@@ -23,6 +23,11 @@
   button:hover { border-color: var(--accent); color: #fff; }
   button.primary { background: #1d4a63; border-color: #2e6d8f; }
   button.danger { border-color: #5a2731; color: #ff9db0; }
+  #trimbar {
+    display: flex; flex-wrap: wrap; gap: 7px; align-items: center;
+    padding: 6px 10px; background: #12181f; border-bottom: 1px solid var(--line);
+  }
+  #trimbar label { color: var(--dim); }
   #wrap { position: relative; }
   canvas { display: block; cursor: crosshair; }
   #hint { display: none; }
@@ -140,11 +145,37 @@
     <tr><td>连击音符</td><td>连续敲击，条上写 <code>x5</code> 就是按 5 次；窗口 = max(1.1 秒, 次数×0.25 秒)</td></tr>
   </table>
 
-  <h3>⑤ 导出与安装</h3>
+  <h3>⑤ 音频太长？直接在编辑器里裁</h3>
+  <ol>
+    <li>第二行「裁剪音频」：把播放头拖到想保留的<b>起点</b>，点「用播放头」</li>
+    <li>拖到<b>终点</b>，再点「用播放头」（或直接改数字）</li>
+    <li>勾上「导出后替换音频并平移谱面」</li>
+    <li>点「导出裁剪音频（WAV）」</li>
+  </ol>
+  <p>会得到两个结果：</p>
+  <ul>
+    <li>下载一个 <code>曲名_60s.wav</code>（单声道 22k，直接丢进曲库就能用）</li>
+    <li>编辑器<b>自动切换成裁剪后的音频</b>，所有音符整体前移，
+        超出范围的自动删掉，偏移也跟着换算好</li>
+  </ul>
+  <p>所以裁完可以直接接着制谱，不用退出重来。</p>
+
+  <h3>⑥ 导出与安装</h3>
   <p>点「导出」得到 <code>曲名.chart.txt</code>（纯文本，可以手动改）。把它和同名音频
      放进 <code>&lt;模组目录&gt;\Sounds\RhythmSongs\</code>，重启游戏，
      在「游戏机 → 音游 → 开始 → 选择曲目」里就能玩到。</p>
   <p>音频必须重启游戏才认；只改谱面的话，Mod 选项里点「重新扫描曲库」即可。</p>
+</div>
+
+<div id="trimbar">
+  <label style="color:#4fc3f7">裁剪音频</label>
+  <label>起点</label><input type="number" id="trimStart" value="0" step="0.1" min="0" style="width:80px">
+  <button id="setStartBtn">用播放头</button>
+  <label>终点</label><input type="number" id="trimEnd" value="0" step="0.1" min="0" style="width:80px">
+  <button id="setEndBtn">用播放头</button>
+  <button id="wholeBtn">全选</button>
+  <label><input type="checkbox" id="shiftNotes" checked>导出后替换音频并平移谱面</label>
+  <button id="trimExport" class="primary">导出裁剪音频（WAV）</button>
 </div>
 
 <div id="wrap">
@@ -232,6 +263,8 @@
       buffer = await actx.decodeAudioData(raw.slice(0));
       duration = buffer.duration;
       buildPeaks();
+      el("trimStart").value = "0";
+      el("trimEnd").value = duration.toFixed(1);
       focusTime = 0;
       autoScroll = true;
       setStatus("已载入：" + f.name + "（" + duration.toFixed(1) + " 秒）");
@@ -321,6 +354,22 @@
     ctx.beginPath();
     ctx.moveTo(px - 5, 0); ctx.lineTo(px + 5, 0); ctx.lineTo(px, 7);
     ctx.closePath(); ctx.fill();
+
+    // 裁剪选区
+    const ts = Math.max(0, num("trimStart") || 0);
+    const te = Math.min(duration, num("trimEnd") || duration);
+    if (te - ts > 0.01 && (te - ts) < duration - 0.01) {
+      const x1 = ts / duration * cw, x2 = te / duration * cw;
+      ctx.fillStyle = "rgba(79,195,247,0.10)";
+      ctx.fillRect(x1, 0, x2 - x1, SEEK_H);
+      ctx.strokeStyle = "#4fc3f7";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(x1 + 0.5, 0.5, Math.max(1, x2 - x1 - 1), SEEK_H - 1);
+      ctx.fillStyle = "#4fc3f7";
+      ctx.font = "10px Consolas, monospace";
+      ctx.fillText(ts.toFixed(1), x1 + 3, SEEK_H - 2);
+      ctx.fillText(te.toFixed(1), Math.max(x1, x2 - 30), 11);
+    }
 
     // 时间文字
     ctx.fillStyle = "#8fa3bb";
@@ -715,6 +764,113 @@
     while (bpm > 200) bpm /= 2;
     el("bpm").value = bpm.toFixed(1);
     setStatus("BPM ≈ " + bpm.toFixed(1));
+  });
+
+  // ---------- 裁剪音频 ----------
+  function encodeWavMono(float32, sr) {
+    const n = float32.length;
+    const buf = new ArrayBuffer(44 + n * 2);
+    const v = new DataView(buf);
+    const w = (o, str) => { for (let i = 0; i < str.length; i++) v.setUint8(o + i, str.charCodeAt(i)); };
+    w(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); w(8, "WAVE");
+    w(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true);
+    v.setUint16(22, 1, true); v.setUint32(24, sr, true);
+    v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+    w(36, "data"); v.setUint32(40, n * 2, true);
+    let o = 44;
+    for (let i = 0; i < n; i++) {
+      let x = Math.max(-1, Math.min(1, float32[i]));
+      v.setInt16(o, x < 0 ? x * 0x8000 : x * 0x7fff, true);
+      o += 2;
+    }
+    return new Blob([buf], { type: "audio/wav" });
+  }
+
+  function buildTrimmed(start, end) {
+    const sr = buffer.sampleRate;
+    const ch0 = buffer.getChannelData(0);
+    const ch1 = buffer.numberOfChannels > 1 ? buffer.getChannelData(1) : null;
+    const outSr = 22050;
+    const n = Math.max(1, Math.floor((end - start) * outSr));
+    const out = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      const src = (start + i / outSr) * sr;
+      const i0 = Math.floor(src);
+      const i1 = Math.min(ch0.length - 1, i0 + 1);
+      const f = src - i0;
+      let a = ch0[i0] || 0;
+      if (ch1) a = (a + (ch1[i0] || 0)) * 0.5;
+      let b = ch0[i1] || 0;
+      if (ch1) b = (b + (ch1[i1] || 0)) * 0.5;
+      out[i] = a + (b - a) * f;
+    }
+    // 首尾 20ms 淡入淡出，避免爆音
+    const fade = Math.min(Math.floor(0.02 * outSr), Math.floor(n / 2));
+    for (let i = 0; i < fade; i++) {
+      out[i] *= i / fade;
+      out[n - 1 - i] *= i / fade;
+    }
+    return { blob: encodeWavMono(out, outSr), seconds: n / outSr };
+  }
+
+  el("setStartBtn").addEventListener("click", function () {
+    el("trimStart").value = (audio.currentTime || 0).toFixed(1);
+    setStatus("起点 = " + el("trimStart").value + " 秒");
+  });
+  el("setEndBtn").addEventListener("click", function () {
+    el("trimEnd").value = (audio.currentTime || 0).toFixed(1);
+    setStatus("终点 = " + el("trimEnd").value + " 秒");
+  });
+  el("wholeBtn").addEventListener("click", function () {
+    el("trimStart").value = "0";
+    el("trimEnd").value = (duration || 0).toFixed(1);
+    setStatus("已全选整首歌");
+  });
+
+  el("trimExport").addEventListener("click", async function () {
+    if (!buffer) { setStatus("先载入音频"); return; }
+    let st = Math.max(0, num("trimStart") || 0);
+    let en = num("trimEnd") || duration;
+    en = Math.min(en, duration);
+    if (en - st < 1) { setStatus("裁剪区间太短（至少 1 秒）"); return; }
+
+    const res = buildTrimmed(st, en);
+    const base = (el("name").value || "chart") + "_" + res.seconds.toFixed(0) + "s";
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(res.blob);
+    a.download = base + ".wav";
+    a.click();
+    setStatus("已导出裁剪音频：" + res.seconds.toFixed(1) + " 秒（单声道 22k WAV）");
+
+    if (!el("shiftNotes").checked) return;
+
+    // 把裁剪后的音频载入编辑器，并把音符整体前移
+    try {
+      const ab = await res.blob.arrayBuffer();
+      const actx = new (window.AudioContext || window.webkitAudioContext)();
+      buffer = await actx.decodeAudioData(ab);
+      duration = buffer.duration;
+      audio.pause();
+      audio.src = URL.createObjectURL(res.blob);
+      audio.load();
+      const beat = beatLen();
+      const off = num("offset") / 1000;
+      const noff = (((off - st) % beat) + beat) % beat;
+      el("offset").value = Math.round(noff * 1000);
+      notes = notes
+        .map(function (n) { return { t: n.t - st, lane: n.lane, type: n.type, param: n.param }; })
+        .filter(function (n) { return n.t >= -0.02 && n.t <= duration + 0.02; })
+        .map(function (n) { n.t = Math.max(0, Math.round(n.t * 1000) / 1000); return n; });
+      notes.sort(function (a2, b2) { return a2.t - b2.t; });
+      el("trimStart").value = "0";
+      el("trimEnd").value = duration.toFixed(1);
+      buildPeaks();
+      focusTime = 0;
+      autoScroll = true;
+      setStatus("已替换为裁剪后的音频（" + duration.toFixed(1) + " 秒），谱面已平移；音符剩 " + notes.length + " 个");
+    } catch (err) {
+      setStatus("替换音频失败：" + err.message);
+    }
   });
 
   // ---------- 帮助 ----------
