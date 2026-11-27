@@ -25,6 +25,11 @@ namespace Binguin.Feature.Arcade
         /// <summary>通关/结束后是否已经结算奖励</summary>
         public bool Rewarded;
 
+        /// <summary>窗口关闭/切换游戏时清理（停音频、释放资源）</summary>
+        public virtual void End()
+        {
+        }
+
         /// <summary>重新开局</summary>
         public abstract void Begin();
 

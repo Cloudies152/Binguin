@@ -154,6 +154,10 @@ namespace Binguin.Feature.Arcade
         {
             // 中途关闭也记分数
             ArcadeGames.ReportScore(game.Key, game.Score);
+            if (game != null)
+            {
+                game.End();
+            }
         }
 
         private static void FillRect(Rect r, Color c)

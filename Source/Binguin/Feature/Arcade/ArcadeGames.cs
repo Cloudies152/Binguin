@@ -12,7 +12,7 @@ namespace Binguin.Feature.Arcade
     {
         public const string ThoughtDefName = "Binguin_PlayedArcade";
 
-        private static readonly string[] keys = { "snake", "breakout", "2048", "platformer" };
+        private static readonly string[] keys = { "snake", "breakout", "2048", "platformer", "rhythm" };
         private static readonly Dictionary<string, int> best = new Dictionary<string, int>();
 
         public static IList<string> Keys
@@ -33,6 +33,9 @@ namespace Binguin.Feature.Arcade
                     break;
                 case "platformer":
                     game = new Minigame_Platformer();
+                    break;
+                case "rhythm":
+                    game = new Minigame_Rhythm();
                     break;
                 default:
                     game = new Minigame_2048();
@@ -62,6 +65,8 @@ namespace Binguin.Feature.Arcade
                     return "Binguin_Arcade_Breakout_Name";
                 case "platformer":
                     return "Binguin_Arcade_Platformer_Name";
+                case "rhythm":
+                    return "Binguin_Arcade_Rhythm_Name";
                 default:
                     return "Binguin_Arcade_2048_Name";
             }
@@ -77,6 +82,8 @@ namespace Binguin.Feature.Arcade
                     return "Binguin_Arcade_Breakout_Desc";
                 case "platformer":
                     return "Binguin_Arcade_Platformer_Desc";
+                case "rhythm":
+                    return "Binguin_Arcade_Rhythm_Desc";
                 default:
                     return "Binguin_Arcade_2048_Desc";
             }
@@ -110,8 +117,9 @@ namespace Binguin.Feature.Arcade
             {
                 return 0;
             }
-            progress.ArcadePoints += score;
-            return score;
+            int points = key == "rhythm" ? score / 50 : score;
+            progress.ArcadePoints += points;
+            return points;
         }
 
         /// <summary>该小游戏的奖励分数线</summary>
@@ -125,6 +133,8 @@ namespace Binguin.Feature.Arcade
                     return 80;
                 case "platformer":
                     return 300;
+                case "rhythm":
+                    return 20000;
                 default:
                     return 300;
             }

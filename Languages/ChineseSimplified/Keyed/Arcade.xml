@@ -39,4 +39,18 @@
   <Binguin_Arcade_Platformer_TimeMsg>第 {0} 关通过，用时 {1} 秒（本关最佳 {2} 秒）</Binguin_Arcade_Platformer_TimeMsg>
   <Binguin_Arcade_Points>街机积分：{0}</Binguin_Arcade_Points>
 
+  <Binguin_Arcade_Rhythm_Name>音游</Binguin_Arcade_Rhythm_Name>
+  <Binguin_Arcade_Rhythm_Desc>D / F / J / K 击打落下的音符（可在 Mod 选项改键）。曲目：冰鹅族 Boss 战。</Binguin_Arcade_Rhythm_Desc>
+  <Binguin_Arcade_Rhythm_Hud>分数 {0}　连击 {1}　准确率 {2}%</Binguin_Arcade_Rhythm_Hud>
+  <Binguin_Arcade_Rhythm_Result>演奏结束　{0} 分　准确率 {1}%　最大连击 {2}</Binguin_Arcade_Rhythm_Result>
+  <Binguin_Arcade_Rhythm_Missing>谱面或音频缺失</Binguin_Arcade_Rhythm_Missing>
+
+  <Binguin_Arcade_Keybinds>音游键位（点按钮循环切换）</Binguin_Arcade_Keybinds>
+  <Binguin_Arcade_Key0>第 1 轨</Binguin_Arcade_Key0>
+  <Binguin_Arcade_Key1>第 2 轨</Binguin_Arcade_Key1>
+  <Binguin_Arcade_Key2>第 3 轨</Binguin_Arcade_Key2>
+  <Binguin_Arcade_Key3>第 4 轨</Binguin_Arcade_Key3>
+  <Binguin_Arcade_Offset>判定偏移 {0} ms</Binguin_Arcade_Offset>
+  <Binguin_Arcade_Speed>下落速度 {0}x</Binguin_Arcade_Speed>
+
 </LanguageData>

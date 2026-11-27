@@ -47,11 +47,29 @@ namespace Binguin.Core
         /// </summary>
         public bool enableMainThreadPreDraw = false;
 
+        /// <summary>音游 4 个键位（可在 Mod 选项里循环切换）</summary>
+        public KeyCode rhythmKey0 = KeyCode.D;
+        public KeyCode rhythmKey1 = KeyCode.F;
+        public KeyCode rhythmKey2 = KeyCode.J;
+        public KeyCode rhythmKey3 = KeyCode.K;
+
+        /// <summary>音游判定偏移（秒），正值让判定整体延后</summary>
+        public float rhythmOffset = 0f;
+
+        /// <summary>音游下落速度倍率</summary>
+        public float rhythmSpeed = 1f;
+
         public override void ExposeData()
         {
             base.ExposeData();
             Scribe_Values.Look<bool>(ref enableVoidStrike, "enableVoidStrike", false, false);
             Scribe_Values.Look<bool>(ref enableMainThreadPreDraw, "enableMainThreadPreDraw", false, false);
+            Scribe_Values.Look<KeyCode>(ref rhythmKey0, "rhythmKey0", KeyCode.D, false);
+            Scribe_Values.Look<KeyCode>(ref rhythmKey1, "rhythmKey1", KeyCode.F, false);
+            Scribe_Values.Look<KeyCode>(ref rhythmKey2, "rhythmKey2", KeyCode.J, false);
+            Scribe_Values.Look<KeyCode>(ref rhythmKey3, "rhythmKey3", KeyCode.K, false);
+            Scribe_Values.Look<float>(ref rhythmOffset, "rhythmOffset", 0f, false);
+            Scribe_Values.Look<float>(ref rhythmSpeed, "rhythmSpeed", 1f, false);
         }
     }
 
@@ -68,6 +86,33 @@ namespace Binguin.Core
         public override string SettingsCategory()
         {
             return "Binguin_Interface_001".Translate().ToString();
+        }
+
+        private static readonly KeyCode[] KeyCandidates =
+        {
+            KeyCode.D, KeyCode.F, KeyCode.J, KeyCode.K,
+            KeyCode.A, KeyCode.S, KeyCode.G, KeyCode.H,
+            KeyCode.L, KeyCode.Semicolon, KeyCode.Comma, KeyCode.Period,
+            KeyCode.LeftArrow, KeyCode.DownArrow, KeyCode.UpArrow, KeyCode.RightArrow,
+            KeyCode.Keypad1, KeyCode.Keypad2, KeyCode.Keypad3, KeyCode.Keypad4
+        };
+
+        private static KeyCode CycleKey(Listing_Standard ls, string label, KeyCode current)
+        {
+            if (!ls.ButtonText(label + "：" + current.ToString()))
+            {
+                return current;
+            }
+            int idx = 0;
+            for (int i = 0; i < KeyCandidates.Length; i++)
+            {
+                if (KeyCandidates[i] == current)
+                {
+                    idx = i;
+                    break;
+                }
+            }
+            return KeyCandidates[(idx + 1) % KeyCandidates.Length];
         }
 
         public override void DoSettingsWindowContents(Rect inRect)
@@ -131,6 +176,21 @@ namespace Binguin.Core
             ls.Label("Binguin_Interface_018".Translate().ToString() + BinguinUserSongs.LastResult);
             ls.Label("Binguin_Interface_019".Translate().ToString() + (BinguinUserSongs.FolderPath.NullOrEmpty()
                 ? "Binguin_Interface_020".Translate().ToString() : BinguinUserSongs.FolderPath));
+
+            ls.GapLine();
+            ls.Gap(6f);
+            ls.Label("Binguin_Arcade_Keybinds".Translate().ToString());
+            Settings.rhythmKey0 = CycleKey(ls, "Binguin_Arcade_Key0".Translate().ToString(), Settings.rhythmKey0);
+            Settings.rhythmKey1 = CycleKey(ls, "Binguin_Arcade_Key1".Translate().ToString(), Settings.rhythmKey1);
+            Settings.rhythmKey2 = CycleKey(ls, "Binguin_Arcade_Key2".Translate().ToString(), Settings.rhythmKey2);
+            Settings.rhythmKey3 = CycleKey(ls, "Binguin_Arcade_Key3".Translate().ToString(), Settings.rhythmKey3);
+
+            Rect offRect = ls.GetRect(26f);
+            Settings.rhythmOffset = Widgets.HorizontalSlider(offRect, Settings.rhythmOffset, -0.2f, 0.2f, false,
+                "Binguin_Arcade_Offset".Translate((Settings.rhythmOffset * 1000f).ToString("0")));
+            Rect spdRect = ls.GetRect(26f);
+            Settings.rhythmSpeed = Widgets.HorizontalSlider(spdRect, Settings.rhythmSpeed, 0.6f, 2.4f, false,
+                "Binguin_Arcade_Speed".Translate(Settings.rhythmSpeed.ToString("0.0")));
 
             ls.End();
 
