@@ -39,6 +39,7 @@ namespace Binguin.Feature.Arcade
         private int combo;
         private int maxCombo;
         private string loadError = "";
+        private float chartDuration;
         private int judged;
         private float weightSum;
 
@@ -148,15 +149,10 @@ namespace Binguin.Feature.Arcade
             }
             audioObject = new GameObject("BinguinRhythmAudio");
             Object.DontDestroyOnLoad(audioObject);
-            Camera cam = Camera.main;
-            if (cam != null)
-            {
-                audioObject.transform.SetParent(cam.transform, false);
-            }
-            if (chart.duration <= 0f)
-            {
-                chart.duration = clip.length;
-            }
+            // 注意：不要再挂到 Camera.main 下。DDOL 与相机父节点互相冲突，
+            // 地图卸载时相机会销毁，音频对象跟着消失，导致音游静默卡死。
+            // 时长存实例字段，避免改到 DefDatabase 里的共享 Def
+            chartDuration = chart.duration > 0f ? chart.duration : clip.length;
             audio = audioObject.AddComponent<AudioSource>();
             audio.clip = clip;
             audio.volume = Volume;
@@ -353,7 +349,7 @@ namespace Binguin.Feature.Arcade
             }
             else
             {
-                judged++;
+                // judged 在 HitHead 时已经计过一次，这里不能重复计，否则准确率被拉低
                 combo = 0;
                 Score = Mathf.Max(0, Score - 50);
                 Flash(n.Type == 1 ? "HOLD BREAK" : "ROLL FAIL", new Color(1f, 0.45f, 0.45f));
@@ -393,8 +389,15 @@ namespace Binguin.Feature.Arcade
 
         public override void Update(float dt, Rect area)
         {
-            if (GameOver || chart == null || audio == null)
+            if (GameOver || chart == null)
             {
+                return;
+            }
+            if (audio == null)
+            {
+                // 音频对象被销毁（例如换图/切场景）→ 结算，别让窗口卡死
+                loadError = "音频对象已销毁";
+                Finish();
                 return;
             }
             songTime = audio.time;
@@ -442,7 +445,7 @@ namespace Binguin.Feature.Arcade
                 }
             }
 
-            if (songTime >= chart.duration - 0.05f
+            if (songTime >= chartDuration - 0.05f
                 || (!audio.isPlaying && songTime > 0.5f))
             {
                 Finish();
@@ -602,7 +605,7 @@ namespace Binguin.Feature.Arcade
             Widgets.Label(new Rect(area.x + 8f, area.y + 44f, area.width - 16f, 18f), audioState);
             GUI.color = Color.white;
 
-            float prog = chart.duration <= 0f ? 0f : Mathf.Clamp01(songTime / chart.duration);
+            float prog = chartDuration <= 0f ? 0f : Mathf.Clamp01(songTime / chartDuration);
             Fill(new Rect(area.x, area.y + 64f, area.width, 3f), new Color(0.15f, 0.2f, 0.26f));
             Fill(new Rect(area.x, area.y + 64f, area.width * prog, 3f), new Color(0.4f, 0.85f, 1f));
             GUI.color = Color.white;

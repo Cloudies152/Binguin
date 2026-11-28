@@ -57,6 +57,10 @@ namespace Binguin.Feature.Arcade
                 return;
             }
             game.Rewarded = true;
+            if (game.Score <= 0)
+            {
+                return;   // 0 分不结算，避免开局失败也算成绩
+            }
             bool newBest = ArcadeGames.ReportScore(game.Key, game.Score);
             ArcadeGames.AwardPoints(game.Key, game.Score);
             ArcadeGames.TryGiveReward(game.Key, game.Score);
@@ -161,11 +165,22 @@ namespace Binguin.Feature.Arcade
 
         public override void PostClose()
         {
-            // 中途关闭也记分数
-            ArcadeGames.ReportScore(game.Key, game.Score);
-            if (game != null)
+            // 先释放资源（音游的音频对象），再结算分数；
+            // 任何一步抛错都不能让 End() 被跳过。
+            try
             {
-                game.End();
+                if (game != null)
+                {
+                    game.End();
+                }
+            }
+            finally
+            {
+                // 交给 Settle 统一结算（它自带 Rewarded 去重和 0 分拦截）
+                if (game != null)
+                {
+                    Settle();
+                }
             }
         }
 
