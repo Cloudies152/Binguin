@@ -68,15 +68,15 @@ namespace Binguin.Feature.Arcade
 
         private static string ChartNameFor(int difficulty)
         {
-            if (difficulty <= 0)
+            // 已改为运行时曲库：没有覆盖谱面时，从第一首歌里按难度挑
+            List<RhythmSong> songs = BinguinRhythmSongs.AllSongs();
+            if (songs.Count == 0 || songs[0].Charts.Count == 0)
             {
-                return "Binguin_RhythmChart_Boss_Easy";
+                return "";
             }
-            if (difficulty >= 2)
-            {
-                return "Binguin_RhythmChart_Boss_Hard";
-            }
-            return "Binguin_RhythmChart_Boss_Normal";
+            List<RhythmChartDef> charts = songs[0].Charts;
+            int idx = Mathf.Clamp(difficulty, 0, charts.Count - 1);
+            return charts[idx].defName;
         }
 
         private static Binguin.Core.BinguinSettings Settings
@@ -107,7 +107,9 @@ namespace Binguin.Feature.Arcade
 
             int difficulty = Settings == null ? 1 : Settings.rhythmDifficulty;
             string chartName = chartOverride.NullOrEmpty() ? ChartNameFor(difficulty) : chartOverride;
-            chart = DefDatabase<RhythmChartDef>.GetNamedSilentFail(chartName);
+            chart = chartName.NullOrEmpty() ? null : DefDatabase<RhythmChartDef>.GetNamedSilentFail(chartName);
+            Binguin.Helper.BinguinLogUtility.Log("音游开始：请求谱面 " + (chartName.NullOrEmpty() ? "(空)" : chartName)
+                + "，找到=" + (chart != null), isDebug: false);
             if (chart == null)
             {
                 loadError = "找不到谱面：" + chartName;
@@ -146,6 +148,11 @@ namespace Binguin.Feature.Arcade
             }
             audioObject = new GameObject("BinguinRhythmAudio");
             Object.DontDestroyOnLoad(audioObject);
+            Camera cam = Camera.main;
+            if (cam != null)
+            {
+                audioObject.transform.SetParent(cam.transform, false);
+            }
             if (chart.duration <= 0f)
             {
                 chart.duration = clip.length;
@@ -154,7 +161,16 @@ namespace Binguin.Feature.Arcade
             audio.clip = clip;
             audio.volume = Volume;
             audio.loop = false;
+            audio.playOnAwake = false;
+            audio.spatialBlend = 0f;
+            audio.ignoreListenerPause = true;
+            audio.bypassEffects = true;
+            audio.bypassListenerEffects = true;
+            audio.bypassReverbZones = true;
             audio.Play();
+            Binguin.Helper.BinguinLogUtility.Log("音游音频播放：" + chart.audioPath
+                + "，长度 " + clip.length.ToString("0.0") + "s，音量 " + Volume.ToString("0.00")
+                + "，isPlaying=" + audio.isPlaying, isDebug: false);
         }
 
         private void StopAudio()
