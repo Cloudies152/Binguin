@@ -314,6 +314,44 @@ namespace Binguin.Feature.Arcade
             }
         }
 
+        /// <summary>按歌分组（同一音频的多个难度归为一首）</summary>
+        public static List<RhythmSong> AllSongs()
+        {
+            List<RhythmSong> list = new List<RhythmSong>();
+            Dictionary<string, RhythmSong> map = new Dictionary<string, RhythmSong>();
+            foreach (RhythmChartDef def in DefDatabase<RhythmChartDef>.AllDefsListForReading)
+            {
+                string key = def.audioPath.NullOrEmpty() ? def.defName : def.audioPath;
+                RhythmSong song;
+                if (!map.TryGetValue(key, out song))
+                {
+                    song = new RhythmSong();
+                    song.AudioPath = key;
+                    song.Title = def.label;
+                    song.Duration = def.duration;
+                    map[key] = song;
+                    list.Add(song);
+                }
+                song.Charts.Add(def);
+                if (def.duration > song.Duration)
+                {
+                    song.Duration = def.duration;
+                }
+            }
+            for (int i = 0; i < list.Count; i++)
+            {
+                list[i].Charts.Sort(delegate (RhythmChartDef a, RhythmChartDef b)
+                {
+                    return a.level.CompareTo(b.level);
+                });
+            }
+            list.Sort(delegate (RhythmSong a, RhythmSong b)
+            {
+                return a.MinLevel.CompareTo(b.MinLevel);
+            });
+            return list;
+        }
+
         /// <summary>所有可用谱面（内置 Boss 三档 + 玩家自定义）</summary>
         public static List<RhythmChartDef> AllCharts()
         {

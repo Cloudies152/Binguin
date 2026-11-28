@@ -70,4 +70,9 @@
   <Binguin_Arcade_Pause>暂停殖民地</Binguin_Arcade_Pause>
   <Binguin_Arcade_Resume>继续殖民地</Binguin_Arcade_Resume>
 
+  <Binguin_Arcade_SongLevels>等级 Lv.{0} ~ Lv.{1}</Binguin_Arcade_SongLevels>
+  <Binguin_Arcade_ChooseSong>选择</Binguin_Arcade_ChooseSong>
+  <Binguin_Arcade_DiffHint>选择难度</Binguin_Arcade_DiffHint>
+  <Binguin_Arcade_BackToSongs>返回选曲</Binguin_Arcade_BackToSongs>
+
 </LanguageData>

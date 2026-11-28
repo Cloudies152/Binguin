@@ -566,9 +566,17 @@ namespace Binguin.Feature.Arcade
             Widgets.Label(new Rect(area.x + 8f, area.y + 4f, area.width - 16f, 20f),
                 "Binguin_Arcade_Rhythm_Hud".Translate(Score.ToString(), combo.ToString(), acc.ToString("0.0")));
 
+            // 音频状态（省得看不出到底有没有声音）
+            string audioState = audio == null || audio.clip == null
+                ? "音频未加载"
+                : ("音频 " + audio.clip.length.ToString("0.0") + "s  " + (audio.isPlaying ? "播放中" : "已停止"));
+            GUI.color = new Color(0.6f, 0.7f, 0.82f);
+            Widgets.Label(new Rect(area.x + 8f, area.y + 44f, area.width - 16f, 18f), audioState);
+            GUI.color = Color.white;
+
             float prog = chart.duration <= 0f ? 0f : Mathf.Clamp01(songTime / chart.duration);
-            Fill(new Rect(area.x, area.y + 26f, area.width, 3f), new Color(0.15f, 0.2f, 0.26f));
-            Fill(new Rect(area.x, area.y + 26f, area.width * prog, 3f), new Color(0.4f, 0.85f, 1f));
+            Fill(new Rect(area.x, area.y + 64f, area.width, 3f), new Color(0.15f, 0.2f, 0.26f));
+            Fill(new Rect(area.x, area.y + 64f, area.width * prog, 3f), new Color(0.4f, 0.85f, 1f));
             GUI.color = Color.white;
 
             if (GameOver)
