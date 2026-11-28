@@ -9,21 +9,17 @@ using Verse;
 namespace Binguin.Feature.Arcade
 {
     /// <summary>
-    /// 玩家自定义音游曲库。
+    /// 音游曲库（运行时加载，不依赖 XML Def）。
     /// 目录：&lt;模组目录&gt;\Sounds\RhythmSongs\
-    /// 每个曲目 = 音频文件（.mp3/.ogg/.wav）+ 同名谱面文件（.chart.txt）
+    /// 每个曲目 = 同名音频 + 谱面 .chart.txt
     ///
-    /// 谱面文件格式（纯文本，key=value，一行一条）：
-    ///   name=我的曲子
-    ///   bpm=150
-    ///   offset=0.0
-    ///   notes=1.234:0:0:0;1.500:2:0:0;2.000:1:1:0.8
+    /// 谱面格式：
+    ///   name=曲名（可以带「（简单）」这样的难度后缀）
+    ///   audio=Arcade/Binguin_RhythmBoss      ← 可选：指向 Sounds 下的音频（相对路径）
+    ///   bpm=150 / offset=0 / duration=100 / level=8
+    ///   notes=时间:轨道:类型:参数;...
     ///
-    /// notes 每段为 time:lane:type:param
-    ///   lane 0=D 1=F 2=J 3=K
-    ///   type 0=普通 1=长音符(param=秒) 2=连击音符(param=次数)
-    ///
-    /// 注意：1.7 的 ContentFinder 资源索引在启动时建立，运行中新放进来的文件必须重启游戏才认。
+    /// 注意：音频索引在启动时建立，新加的音频要重启游戏。
     /// </summary>
     [StaticConstructorOnStartup]
     public static class BinguinRhythmSongs
@@ -31,7 +27,6 @@ namespace Binguin.Feature.Arcade
         public static readonly List<string> LoadedNames = new List<string>();
         public static string FolderPath = "";
         public static string LastResult = "";
-
         public static readonly List<RhythmChartDef> UserCharts = new List<RhythmChartDef>();
 
         static BinguinRhythmSongs()
@@ -48,7 +43,7 @@ namespace Binguin.Feature.Arcade
             }
         }
 
-        public static string ResolveFolder()
+        public static string ModRoot()
         {
             try
             {
@@ -62,17 +57,22 @@ namespace Binguin.Feature.Arcade
                 {
                     return "";
                 }
-                string modRoot = Path.GetDirectoryName(asmDir);
-                if (modRoot.NullOrEmpty())
-                {
-                    return "";
-                }
-                return Path.Combine(Path.Combine(modRoot, "Sounds"), "RhythmSongs");
+                return Path.GetDirectoryName(asmDir) ?? "";
             }
             catch (Exception)
             {
                 return "";
             }
+        }
+
+        public static string ResolveFolder()
+        {
+            string root = ModRoot();
+            if (root.NullOrEmpty())
+            {
+                return "";
+            }
+            return Path.Combine(Path.Combine(root, "Sounds"), "RhythmSongs");
         }
 
         public static void Rescan()
@@ -95,6 +95,27 @@ namespace Binguin.Feature.Arcade
             return new string(chars);
         }
 
+        /// <summary>把 "Arcade/xxx" 这样的相对路径解析成 Sounds 下的实际文件</summary>
+        public static string FindAudio(string relPath)
+        {
+            string root = ModRoot();
+            if (root.NullOrEmpty() || relPath.NullOrEmpty())
+            {
+                return "";
+            }
+            string sounds = Path.Combine(root, "Sounds");
+            string[] exts = { ".mp3", ".ogg", ".wav" };
+            for (int i = 0; i < exts.Length; i++)
+            {
+                string p = Path.Combine(sounds, relPath + exts[i]);
+                if (File.Exists(p))
+                {
+                    return p;
+                }
+            }
+            return "";
+        }
+
         private static void Scan()
         {
             LoadedNames.Clear();
@@ -115,6 +136,7 @@ namespace Binguin.Feature.Arcade
                 LastResult = "读取目录失败：" + e.Message;
                 return;
             }
+
             int added = 0;
             int skipped = 0;
             for (int i = 0; i < files.Length; i++)
@@ -122,27 +144,18 @@ namespace Binguin.Feature.Arcade
                 string full = files[i];
                 string fileName = Path.GetFileName(full);
                 string baseName = fileName.Substring(0, fileName.Length - ".chart.txt".Length);
-                string audioPath = "RhythmSongs/" + baseName;
-                // 只检查文件存在，不在这里加载 AudioClip（避免把所有曲子一次性读进内存）
-                string audioFile = FindAudioFile(baseName);
-                if (audioFile.NullOrEmpty())
-                {
-                    skipped++;
-                    continue;
-                }
-                string defName = "Binguin_UserRhythm_" + Sanitize(baseName);
+                string defName = "Binguin_Rhythm_" + Sanitize(baseName);
                 if (DefDatabase<RhythmChartDef>.GetNamedSilentFail(defName) != null)
                 {
                     skipped++;
                     continue;
                 }
-                RhythmChartDef def = ParseChart(full, defName, baseName, audioPath);
+                RhythmChartDef def = ParseChart(full, defName, baseName);
                 if (def == null)
                 {
                     skipped++;
                     continue;
                 }
-                // duration 留空则由播放时用 clip.length 补
                 DefDatabase<RhythmChartDef>.Add(def);
                 UserCharts.Add(def);
                 LoadedNames.Add(def.label);
@@ -153,7 +166,78 @@ namespace Binguin.Feature.Arcade
                 isDebug: false);
         }
 
-        /// <summary>没写 level 时按音符密度估算</summary>
+        private static RhythmChartDef ParseChart(string path, string defName, string baseName)
+        {
+            string[] lines;
+            try
+            {
+                lines = File.ReadAllLines(path);
+            }
+            catch (Exception e)
+            {
+                Binguin.Helper.BinguinLogUtility.Log("读取谱面失败 " + path + "：" + e.Message,
+                    severity: 1, isDebug: false);
+                return null;
+            }
+
+            string name = baseName;
+            string audioRel = "RhythmSongs/" + baseName;
+            float bpm = 120f;
+            float offset = 0f;
+            float duration = 0f;
+            int level = 0;
+            string noteData = "";
+
+            for (int i = 0; i < lines.Length; i++)
+            {
+                string line = lines[i].Trim();
+                if (line.Length == 0 || line[0] == '#')
+                {
+                    continue;
+                }
+                int eq = line.IndexOf('=');
+                if (eq <= 0)
+                {
+                    continue;
+                }
+                string key = line.Substring(0, eq).Trim().ToLowerInvariant();
+                string val = line.Substring(eq + 1).Trim();
+                if (key == "name") { name = val; }
+                else if (key == "audio") { audioRel = val; }
+                else if (key == "bpm") { float.TryParse(val, out bpm); }
+                else if (key == "offset") { float.TryParse(val, out offset); }
+                else if (key == "duration") { float.TryParse(val, out duration); }
+                else if (key == "level") { int.TryParse(val, out level); }
+                else if (key == "notes") { noteData = val; }
+            }
+
+            if (noteData.NullOrEmpty())
+            {
+                Binguin.Helper.BinguinLogUtility.Log("谱面缺少 notes：" + path, severity: 1, isDebug: false);
+                return null;
+            }
+            string audioFile = FindAudio(audioRel);
+            if (audioFile.NullOrEmpty())
+            {
+                Binguin.Helper.BinguinLogUtility.Log(
+                    "谱面对应的音频不存在：" + audioRel + "（谱面 " + path + "）",
+                    severity: 1, isDebug: false);
+                return null;
+            }
+
+            RhythmChartDef def = new RhythmChartDef();
+            def.defName = defName;
+            def.label = name;
+            def.audioPath = audioRel;
+            def.bpm = bpm;
+            def.offset = offset;
+            def.duration = duration;
+            def.noteData = noteData;
+            def.Parse();
+            def.level = Mathf.Clamp(level > 0 ? level : EstimateLevel(noteData, duration), 1, 15);
+            return def;
+        }
+
         private static int EstimateLevel(string noteData, float duration)
         {
             if (noteData.NullOrEmpty())
@@ -194,103 +278,6 @@ namespace Binguin.Feature.Arcade
             float nps = count / duration;
             float ratio = specials / (float)count;
             return Mathf.Clamp(Mathf.RoundToInt(nps * 2f + ratio * 3f), 1, 15);
-        }
-
-        private static RhythmChartDef ParseChart(string path, string defName, string baseName, string audioPath)
-        {
-            string[] lines;
-            try
-            {
-                lines = File.ReadAllLines(path);
-            }
-            catch (Exception e)
-            {
-                Binguin.Helper.BinguinLogUtility.Log("读取谱面失败 " + path + "：" + e.Message,
-                    severity: 1, isDebug: false);
-                return null;
-            }
-
-            string name = baseName;
-            float bpm = 120f;
-            float offset = 0f;
-            float duration = 0f;
-            string noteData = "";
-            int level = 0;
-
-            for (int i = 0; i < lines.Length; i++)
-            {
-                string line = lines[i].Trim();
-                if (line.Length == 0 || line[0] == '#')
-                {
-                    continue;
-                }
-                int eq = line.IndexOf('=');
-                if (eq <= 0)
-                {
-                    continue;
-                }
-                string key = line.Substring(0, eq).Trim().ToLowerInvariant();
-                string val = line.Substring(eq + 1).Trim();
-                if (key == "name")
-                {
-                    name = val;
-                }
-                else if (key == "bpm")
-                {
-                    float.TryParse(val, out bpm);
-                }
-                else if (key == "offset")
-                {
-                    float.TryParse(val, out offset);
-                }
-                else if (key == "duration")
-                {
-                    float.TryParse(val, out duration);
-                }
-                else if (key == "notes")
-                {
-                    noteData = val;
-                }
-                else if (key == "level")
-                {
-                    int.TryParse(val, out level);
-                }
-            }
-            if (noteData.NullOrEmpty())
-            {
-                Binguin.Helper.BinguinLogUtility.Log("谱面缺少 notes：" + path, severity: 1, isDebug: false);
-                return null;
-            }
-
-            RhythmChartDef def = new RhythmChartDef();
-            def.defName = defName;
-            def.label = name;
-            def.audioPath = audioPath;
-            def.bpm = bpm;
-            def.offset = offset;
-            def.duration = duration;
-            def.noteData = noteData;
-            def.level = Mathf.Clamp(level > 0 ? level : EstimateLevel(noteData, duration), 1, 15);
-            def.Parse();
-            return def;
-        }
-
-        private static string FindAudioFile(string baseName)
-        {
-            if (FolderPath.NullOrEmpty())
-            {
-                return "";
-            }
-            string[] exts = { ".mp3", ".ogg", ".wav" };
-            for (int i = 0; i < exts.Length; i++)
-            {
-                string p = Path.Combine(FolderPath, baseName + exts[i]);
-                if (File.Exists(p))
-                {
-                    return p;
-                }
-            }
-            return "";
         }
 
         public static void OpenFolder()
@@ -352,7 +339,6 @@ namespace Binguin.Feature.Arcade
             return list;
         }
 
-        /// <summary>所有可用谱面（内置 Boss 三档 + 玩家自定义）</summary>
         public static List<RhythmChartDef> AllCharts()
         {
             List<RhythmChartDef> list = new List<RhythmChartDef>();
@@ -360,7 +346,7 @@ namespace Binguin.Feature.Arcade
             {
                 list.Add(def);
             }
-            list.Sort(delegate(RhythmChartDef a, RhythmChartDef b)
+            list.Sort(delegate (RhythmChartDef a, RhythmChartDef b)
             {
                 return string.Compare(a.label, b.label, StringComparison.Ordinal);
             });
