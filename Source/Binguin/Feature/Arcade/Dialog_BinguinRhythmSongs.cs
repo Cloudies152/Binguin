@@ -18,13 +18,13 @@ namespace Binguin.Feature.Arcade
             doCloseButton = true;
             doCloseX = true;
             absorbInputAroundWindow = true;
-            forcePause = true;
+            forcePause = false;
             closeOnClickedOutside = false;
         }
 
         public override Vector2 InitialSize
         {
-            get { return new Vector2(560f, 460f); }
+            get { return new Vector2(640f, 560f); }
         }
 
         private static Color LevelColor(int level)

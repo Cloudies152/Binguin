@@ -23,14 +23,14 @@ namespace Binguin.Feature.Arcade
             doCloseButton = false;
             doCloseX = true;
             absorbInputAroundWindow = true;
-            forcePause = true;
+            forcePause = false;   // 玩小游戏时殖民地继续运行
             closeOnClickedOutside = false;
             bestAtOpen = ArcadeGames.GetBest(game.Key);
         }
 
         public override Vector2 InitialSize
         {
-            get { return new Vector2(780f, 580f); }
+            get { return new Vector2(900f, 640f); }
         }
 
         private void Restart()

@@ -1,17 +1,33 @@
+using System.Collections.Generic;
 using UnityEngine;
 using Verse;
 
 namespace Binguin.Feature.Arcade
 {
     /// <summary>
-    /// 2048。
+    /// 2048（带滑动动画）。
     /// 方向键合并数字，合出 2048 继续玩；无法移动时结束。
+    /// 2026-11-28：加入 0.12 秒的滑动动画，合并的方块会稍微放大一下。
     /// </summary>
     public class Minigame_2048 : ArcadeMinigame
     {
         private const int N = 4;
+        private const float AnimTime = 0.12f;
+
+        private class TileMove
+        {
+            public float fx;
+            public float fy;
+            public float tx;
+            public float ty;
+            public int value;
+            public bool merged;
+        }
 
         private readonly int[,] grid = new int[N, N];
+        private readonly List<TileMove> anim = new List<TileMove>();
+        private readonly List<TileMove> pops = new List<TileMove>();
+        private float animT = 1f;
         private bool movedThisFrame;
 
         public override string Key
@@ -38,6 +54,9 @@ namespace Binguin.Feature.Arcade
                     grid[x, y] = 0;
                 }
             }
+            anim.Clear();
+            pops.Clear();
+            animT = 1f;
             Score = 0;
             GameOver = false;
             Rewarded = false;
@@ -87,6 +106,12 @@ namespace Binguin.Feature.Arcade
             {
                 return;
             }
+            if (animT < 1f)
+            {
+                return;   // 动画没播完不接受输入，避免状态错乱
+            }
+            anim.Clear();
+            pops.Clear();
             if (key == KeyCode.LeftArrow || key == KeyCode.A)
             {
                 movedThisFrame = Slide(true, false);
@@ -114,6 +139,7 @@ namespace Binguin.Feature.Arcade
                 {
                     GameOver = true;
                 }
+                animT = anim.Count > 0 ? 0f : 1f;
             }
         }
 
@@ -123,67 +149,102 @@ namespace Binguin.Feature.Arcade
             bool any = false;
             for (int line = 0; line < N; line++)
             {
+                // 取出这一行的值（按滑动方向排列）
                 int[] values = new int[N];
                 for (int i = 0; i < N; i++)
                 {
                     int idx = reverse ? (N - 1 - i) : i;
                     values[i] = horizontal ? grid[idx, line] : grid[line, idx];
                 }
-                int[] merged = MergeLine(values, ref any);
+
+                // 压缩
+                List<int> compact = new List<int>();
+                List<int> srcPos = new List<int>();
                 for (int i = 0; i < N; i++)
                 {
-                    int idx = reverse ? (N - 1 - i) : i;
-                    if (horizontal)
+                    if (values[i] != 0)
                     {
-                        grid[idx, line] = merged[i];
+                        compact.Add(values[i]);
+                        srcPos.Add(reverse ? (N - 1 - i) : i);
+                    }
+                }
+
+                // 合并
+                List<int> outVals = new List<int>();
+                List<int> outA = new List<int>();
+                List<int> outB = new List<int>();
+                for (int i = 0; i < compact.Count; i++)
+                {
+                    if (i + 1 < compact.Count && compact[i] == compact[i + 1])
+                    {
+                        int v = compact[i] * 2;
+                        outVals.Add(v);
+                        outA.Add(srcPos[i]);
+                        outB.Add(srcPos[i + 1]);
+                        Score += v;
+                        any = true;
+                        i++;
                     }
                     else
                     {
-                        grid[line, idx] = merged[i];
+                        outVals.Add(compact[i]);
+                        outA.Add(srcPos[i]);
+                        outB.Add(srcPos[i]);
+                    }
+                }
+
+                // 写回 + 记录动画
+                for (int i = 0; i < N; i++)
+                {
+                    int idx = reverse ? (N - 1 - i) : i;
+                    int val = i < outVals.Count ? outVals[i] : 0;
+                    int old = horizontal ? grid[idx, line] : grid[line, idx];
+                    if (horizontal)
+                    {
+                        grid[idx, line] = val;
+                    }
+                    else
+                    {
+                        grid[line, idx] = val;
+                    }
+
+                    if (val != 0)
+                    {
+                        TileMove m = new TileMove();
+                        m.value = val;
+                        if (horizontal)
+                        {
+                            m.fx = reverse ? (N - 1 - outA[i]) : outA[i];
+                            m.fy = line;
+                            m.tx = idx;
+                            m.ty = line;
+                        }
+                        else
+                        {
+                            m.fx = line;
+                            m.fy = reverse ? (N - 1 - outA[i]) : outA[i];
+                            m.tx = line;
+                            m.ty = idx;
+                        }
+                        bool merged = outA[i] != outB[i];
+                        m.merged = merged;
+                        if (m.fx != m.tx || m.fy != m.ty || merged)
+                        {
+                            anim.Add(m);
+                        }
+                        if (merged)
+                        {
+                            pops.Add(m);
+                        }
+                    }
+
+                    if (old != val)
+                    {
+                        any = true;
                     }
                 }
             }
             return any;
-        }
-
-        private int[] MergeLine(int[] input, ref bool any)
-        {
-            int[] compact = new int[N];
-            int n = 0;
-            for (int i = 0; i < N; i++)
-            {
-                if (input[i] != 0)
-                {
-                    compact[n] = input[i];
-                    n++;
-                }
-            }
-            int[] result = new int[N];
-            int w = 0;
-            for (int i = 0; i < n; i++)
-            {
-                if (i + 1 < n && compact[i] == compact[i + 1])
-                {
-                    int v = compact[i] * 2;
-                    result[w] = v;
-                    Score += v;
-                    w++;
-                    i++;
-                }
-                else
-                {
-                    result[w] = compact[i];
-                    w++;
-                }
-            }
-            for (int i = 0; i < N; i++)
-            {
-                if (input[i] != result[i])
-                {
-                    any = true;
-                }
-            }
-            return result;
         }
 
         private bool CanMove()
@@ -211,6 +272,14 @@ namespace Binguin.Feature.Arcade
 
         public override void Update(float dt, Rect area)
         {
+            if (animT < 1f)
+            {
+                animT += dt / AnimTime;
+                if (animT > 1f)
+                {
+                    animT = 1f;
+                }
+            }
         }
 
         private static Color TileColor(int v)
@@ -230,6 +299,22 @@ namespace Binguin.Feature.Arcade
             }
         }
 
+        private void DrawTile(Rect r, int v, float scale)
+        {
+            float w = r.width * scale;
+            float h = r.height * scale;
+            Rect rr = new Rect(r.x + (r.width - w) / 2f, r.y + (r.height - h) / 2f, w, h);
+            Fill(rr, TileColor(v));
+            if (v != 0)
+            {
+                Text.Font = GameFont.Medium;
+                Text.Anchor = TextAnchor.MiddleCenter;
+                GUI.color = Color.white;
+                Widgets.Label(rr, v.ToString());
+                Text.Anchor = TextAnchor.UpperLeft;
+            }
+        }
+
         public override void Draw(Rect area)
         {
             Fill(area, new Color(0.07f, 0.09f, 0.13f));
@@ -238,21 +323,49 @@ namespace Binguin.Feature.Arcade
             float ox = area.x + (area.width - (cell * N + pad * (N + 1))) / 2f + pad;
             float oy = area.y + (area.height - (cell * N + pad * (N + 1))) / 2f + pad;
 
+            // 底板
             for (int x = 0; x < N; x++)
             {
                 for (int y = 0; y < N; y++)
                 {
-                    Rect r = new Rect(ox + x * (cell + pad), oy + (N - 1 - y) * (cell + pad), cell, cell);
-                    int v = grid[x, y];
-                    Fill(r, v == 0 ? new Color(0.13f, 0.16f, 0.21f) : TileColor(v));
-                    if (v != 0)
+                    Fill(new Rect(ox + x * (cell + pad), oy + (N - 1 - y) * (cell + pad), cell, cell),
+                        new Color(0.13f, 0.16f, 0.21f));
+                }
+            }
+
+            if (animT < 1f && anim.Count > 0)
+            {
+                // 动画帧：从起点插值到终点
+                float t = Mathf.Clamp01(animT);
+                t = 1f - (1f - t) * (1f - t);  // ease out
+                for (int i = 0; i < anim.Count; i++)
+                {
+                    TileMove m = anim[i];
+                    float gx = Mathf.Lerp(m.fx, m.tx, t);
+                    float gy = Mathf.Lerp(m.fy, m.ty, t);
+                    float scale = 1f;
+                    if (m.merged && t > 0.75f)
                     {
-                        Text.Font = GameFont.Medium;
-                        Text.Anchor = TextAnchor.MiddleCenter;
-                        GUI.color = Color.white;
-                        Widgets.Label(r, v.ToString());
-                        Text.Anchor = TextAnchor.UpperLeft;
+                        scale = 1f + 0.12f * Mathf.Sin((t - 0.75f) / 0.25f * Mathf.PI);
                     }
+                    Rect r = new Rect(ox + gx * (cell + pad), oy + (N - 1 - gy) * (cell + pad), cell, cell);
+                    DrawTile(r, m.value, scale);
+                }
+                return;
+            }
+
+            // 静态帧
+            for (int x = 0; x < N; x++)
+            {
+                for (int y = 0; y < N; y++)
+                {
+                    int v = grid[x, y];
+                    if (v == 0)
+                    {
+                        continue;
+                    }
+                    Rect r = new Rect(ox + x * (cell + pad), oy + (N - 1 - y) * (cell + pad), cell, cell);
+                    DrawTile(r, v, 1f);
                 }
             }
         }

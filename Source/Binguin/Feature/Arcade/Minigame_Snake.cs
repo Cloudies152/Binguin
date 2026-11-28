@@ -177,16 +177,33 @@ namespace Binguin.Feature.Arcade
             Fill(new Rect(area.x + food.x * cw + 1f, area.y + (Rows - 1 - food.z) * ch + 1f, cw - 2f, ch - 2f),
                 new Color(0.95f, 0.35f, 0.40f));
 
-            // 蛇
-            for (int i = 0; i < body.Count; i++)
+            // 蛇身（圆一点、逐节变暗）
+            for (int i = body.Count - 1; i >= 1; i--)
             {
-                float shade = 1f - Mathf.Min(0.55f, i * 0.02f);
-                Color c = i == 0
-                    ? new Color(0.55f, 0.95f, 1f)
-                    : new Color(0.30f * shade, 0.85f * shade, 0.95f * shade);
-                Fill(new Rect(area.x + body[i].x * cw + 1f, area.y + (Rows - 1 - body[i].z) * ch + 1f,
-                    cw - 2f, ch - 2f), c);
+                float shade = 1f - Mathf.Min(0.5f, i * 0.018f);
+                float inset = cw * 0.14f;
+                Fill(new Rect(area.x + body[i].x * cw + inset,
+                    area.y + (Rows - 1 - body[i].z) * ch + inset,
+                    cw - inset * 2f, ch - inset * 2f),
+                    new Color(0.20f * shade, 0.72f * shade, 0.86f * shade));
             }
+
+            // 蛇头：更亮、更大，带眼睛和朝向
+            IntVec3 head = body[0];
+            float hx = area.x + head.x * cw;
+            float hy = area.y + (Rows - 1 - head.z) * ch;
+            Fill(new Rect(hx + cw * 0.04f, hy + ch * 0.04f, cw * 0.92f, ch * 0.92f),
+                new Color(0.62f, 1f, 1f));
+            Fill(new Rect(hx + cw * 0.04f, hy + ch * 0.04f, cw * 0.92f, ch * 0.22f),
+                new Color(0.86f, 1f, 1f));
+
+            float eye = Mathf.Max(2f, cw * 0.17f);
+            float ex = (dir.x != 0) ? (dir.x > 0 ? cw * 0.56f : cw * 0.18f) : cw * 0.30f;
+            float ex2 = (dir.x != 0) ? ex : cw * 0.58f;
+            float ey = (dir.z != 0) ? (dir.z > 0 ? ch * 0.18f : ch * 0.56f) : ch * 0.26f;
+            float ey2 = (dir.z != 0) ? ey : ch * 0.26f;
+            Fill(new Rect(hx + ex, hy + ey, eye, eye), new Color(0.05f, 0.08f, 0.12f));
+            Fill(new Rect(hx + ex2, hy + ey2, eye, eye), new Color(0.05f, 0.08f, 0.12f));
 
             if (!started)
             {

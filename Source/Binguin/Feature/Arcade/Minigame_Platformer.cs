@@ -7,30 +7,26 @@ namespace Binguin.Feature.Arcade
 {
     /// <summary>
     /// 横版跳跃闯关（马里奥式）。
-    /// 8 关，关卡确定性生成；进度（当前关 / 最高关 / 金币）写进 GameComponent，随存档保留。
-    /// 操作：A/D 或 ←/→ 移动，空格/W/↑ 跳。
+    /// 2026-11-28 重做：区块式关卡、踩怪、问号砖、水管、金币、企鹅主角。
+    /// 操作：A/D 或 ←/→ 移动，空格/W/↑ 跳（长按跳更高）。
     /// </summary>
     public class Minigame_Platformer : ArcadeMinigame
     {
-        private const float Gravity = 46f;
-        private const float JumpSpeed = 15.2f;
-        private const float MoveSpeed = 7.4f;
+        private const float Gravity = 52f;
+        private const float JumpSpeed = 16.5f;
+        private const float MoveSpeed = 8f;
         private const float MaxFall = 34f;
         private const float PlayerW = 0.72f;
-        private const float PlayerH = 0.94f;
+        private const float PlayerH = 0.92f;
         private const float CoyoteTime = 0.10f;
-        private const float JumpBuffer = 0.12f;
+        private const float JumpBufferTime = 0.12f;
         private const float InvulnTime = 1.3f;
 
         private readonly HashSet<KeyCode> held = new HashSet<KeyCode>();
         private PlatformerLevel level;
-        private float px;
-        private float py;
-        private float vx;
-        private float vy;
+        private float px, py, vx, vy;
         private bool onGround;
-        private float coyote;
-        private float jumpBuffer;
+        private float coyote, jumpBuffer;
         private int hearts;
         private int coinsThisLevel;
         private float invuln;
@@ -38,8 +34,8 @@ namespace Binguin.Feature.Arcade
         private bool finished;
         private bool started;
         private float cameraX;
-        private float runTimer;
         private float levelTime;
+        private bool jumpHeld;
 
         public override string Key
         {
@@ -86,8 +82,8 @@ namespace Binguin.Feature.Arcade
             finished = false;
             started = false;
             cameraX = 0f;
-            runTimer = 0f;
             levelTime = 0f;
+            jumpHeld = false;
             GameOver = false;
             Rewarded = false;
             held.Clear();
@@ -98,7 +94,8 @@ namespace Binguin.Feature.Arcade
             held.Add(key);
             if (key == KeyCode.Space || key == KeyCode.W || key == KeyCode.UpArrow)
             {
-                jumpBuffer = JumpBuffer;
+                jumpBuffer = JumpBufferTime;
+                jumpHeld = true;
             }
             started = true;
         }
@@ -106,16 +103,15 @@ namespace Binguin.Feature.Arcade
         public override void KeyUp(KeyCode key)
         {
             held.Remove(key);
-        }
-
-        private bool Held(KeyCode a, KeyCode b, KeyCode c)
-        {
-            return held.Contains(a) || held.Contains(b) || held.Contains(c);
+            if (key == KeyCode.Space || key == KeyCode.W || key == KeyCode.UpArrow)
+            {
+                jumpHeld = false;
+            }
         }
 
         private bool SolidAt(int x, int y)
         {
-            return level.IsSolid(x, y);
+            return level.Solid(x, y);
         }
 
         private bool OverlapsSolid(float x, float y)
@@ -139,47 +135,38 @@ namespace Binguin.Feature.Arcade
 
         public override void Update(float dt, Rect area)
         {
-            if (GameOver || level == null)
+            if (GameOver || level == null || dt <= 0f)
             {
                 return;
             }
-            if (dt <= 0f)
-            {
-                return;
-            }
-            runTimer += dt;
-            if (!finished)
-            {
-                levelTime += dt;
-            }
-
             if (!started)
             {
                 return;
             }
+            levelTime += dt;
 
             // ---- 水平输入 ----
-            float target = 0f;
+            float dir = 0f;
             if (held.Contains(KeyCode.A) || held.Contains(KeyCode.LeftArrow))
             {
-                target -= 1f;
+                dir -= 1f;
             }
             if (held.Contains(KeyCode.D) || held.Contains(KeyCode.RightArrow))
             {
-                target += 1f;
+                dir += 1f;
             }
-            if (target != 0f)
+            if (dir != 0f)
             {
-                facing = target > 0f ? 1 : -1;
+                facing = dir > 0f ? 1 : -1;
             }
-            float accel = onGround ? 55f : 38f;
-            vx = Mathf.MoveTowards(vx, target * MoveSpeed, accel * dt);
-            if (target == 0f && onGround)
+            float accel = onGround ? 60f : 40f;
+            vx = Mathf.MoveTowards(vx, dir * MoveSpeed, accel * dt);
+            if (dir == 0f && onGround)
             {
-                vx = Mathf.MoveTowards(vx, 0f, 42f * dt);
+                vx = Mathf.MoveTowards(vx, 0f, 50f * dt);
             }
 
-            // ---- 跳跃 ----
+            // ---- 跳跃（土狼时间 + 预输入 + 松手截断）----
             jumpBuffer -= dt;
             coyote -= dt;
             if (jumpBuffer > 0f && coyote > 0f)
@@ -189,21 +176,18 @@ namespace Binguin.Feature.Arcade
                 coyote = 0f;
                 onGround = false;
             }
-            // 松开跳跃键提前截断上升，手感更像马里奥
-            if (vy > 0f && !held.Contains(KeyCode.Space) && !held.Contains(KeyCode.W) && !held.Contains(KeyCode.UpArrow))
+            if (vy > 0f && !jumpHeld)
             {
-                vy -= Gravity * 1.2f * dt;
+                vy *= Mathf.Pow(0.02f, dt);   // 松手快速减速，实现"短跳"
             }
 
-            // ---- 重力 ----
             vy = Mathf.Max(vy - Gravity * dt, -MaxFall);
 
-            // ---- 位移与碰撞 ----
+            // ---- 位移 ----
             MoveX(vx * dt);
             MoveY(vy * dt);
 
-            // ---- 地形状态 ----
-            bool grounded = OverlapsSolid(px, py - 0.07f) && vy <= 0.01f;
+            bool grounded = OverlapsSolid(px, py - 0.08f) && vy <= 0.01f;
             if (grounded)
             {
                 onGround = true;
@@ -214,8 +198,7 @@ namespace Binguin.Feature.Arcade
                 onGround = false;
             }
 
-            // ---- 掉坑 ----
-            if (py < -2f)
+            if (py < -3f)
             {
                 Hurt(true);
             }
@@ -224,11 +207,11 @@ namespace Binguin.Feature.Arcade
             for (int i = level.Coins.Count - 1; i >= 0; i--)
             {
                 IntVec3 c = level.Coins[i];
-                if (Mathf.Abs(px - (c.x + 0.5f)) < 0.75f && Mathf.Abs((py + PlayerH / 2f) - (c.z + 0.5f)) < 0.85f)
+                if (Mathf.Abs(px - (c.x + 0.5f)) < 0.8f && Mathf.Abs((py + PlayerH / 2f) - (c.z + 0.5f)) < 0.9f)
                 {
                     level.Coins.RemoveAt(i);
                     coinsThisLevel++;
-                    Score += 10;
+                    Score += 100;
                 }
             }
 
@@ -236,6 +219,14 @@ namespace Binguin.Feature.Arcade
             for (int i = 0; i < level.Enemies.Count; i++)
             {
                 PlatformerEnemy e = level.Enemies[i];
+                if (!e.Alive)
+                {
+                    if (e.Squashed)
+                    {
+                        e.SquashTimer -= dt;
+                    }
+                    continue;
+                }
                 e.X += e.Dir * e.Speed * dt;
                 if (e.X < e.MinX)
                 {
@@ -247,9 +238,29 @@ namespace Binguin.Feature.Arcade
                     e.X = e.MaxX;
                     e.Dir = -1;
                 }
-                if (invuln <= 0f
-                    && Mathf.Abs(px - e.X) < (PlayerW + 0.8f) / 2f
-                    && Mathf.Abs((py + PlayerH / 2f) - (e.Y + 0.4f)) < (PlayerH + 0.8f) / 2f)
+                // 撞墙 / 悬崖掉头
+                if (SolidAt(Mathf.FloorToInt(e.X + e.Dir * 0.5f), Mathf.FloorToInt(e.Y + 0.4f))
+                    || !SolidAt(Mathf.FloorToInt(e.X + e.Dir * 0.6f), Mathf.FloorToInt(e.Y - 0.2f)))
+                {
+                    e.Dir = -e.Dir;
+                }
+
+                bool overlapX = Mathf.Abs(px - e.X) < (PlayerW + 0.8f) / 2f;
+                bool overlapY = Mathf.Abs((py + PlayerH / 2f) - (e.Y + 0.45f)) < (PlayerH + 0.9f) / 2f;
+                if (!overlapX || !overlapY)
+                {
+                    continue;
+                }
+                // 从上方踩下去
+                if (vy < 0f && py > e.Y + 0.35f)
+                {
+                    e.Alive = false;
+                    e.Squashed = true;
+                    e.SquashTimer = 0.4f;
+                    vy = 11f;
+                    Score += 200;
+                }
+                else if (invuln <= 0f)
                 {
                     Hurt(false);
                     vx = -facing * 7f;
@@ -257,7 +268,6 @@ namespace Binguin.Feature.Arcade
                 }
             }
 
-            // ---- 受伤无敌计时 ----
             if (invuln > 0f)
             {
                 invuln -= dt;
@@ -267,12 +277,13 @@ namespace Binguin.Feature.Arcade
             if (!finished && px >= level.GoalX)
             {
                 FinishLevel();
+                return;
             }
 
             // ---- 相机 ----
             float viewW = area.width / Mathf.Max(1f, area.height / PlatformerLevel.Height);
-            float wantX = Mathf.Clamp(px - viewW * 0.38f, 0f, Mathf.Max(0f, level.Width - viewW));
-            cameraX = Mathf.Lerp(cameraX, wantX, 1f - Mathf.Exp(-8f * dt));
+            float want = Mathf.Clamp(px - viewW * 0.38f, 0f, Mathf.Max(0f, level.Width - viewW));
+            cameraX = Mathf.Lerp(cameraX, want, 1f - Mathf.Exp(-10f * dt));
         }
 
         private void MoveX(float dx)
@@ -285,7 +296,7 @@ namespace Binguin.Feature.Arcade
             float remain = Mathf.Abs(dx);
             while (remain > 0f)
             {
-                float step = Mathf.Min(0.12f, remain);
+                float step = Mathf.Min(0.1f, remain);
                 float nx = px + sign * step;
                 if (OverlapsSolid(nx, py))
                 {
@@ -307,7 +318,7 @@ namespace Binguin.Feature.Arcade
             float remain = Mathf.Abs(dy);
             while (remain > 0f)
             {
-                float step = Mathf.Min(0.10f, remain);
+                float step = Mathf.Min(0.1f, remain);
                 float ny = py + sign * step;
                 if (OverlapsSolid(px, ny))
                 {
@@ -316,11 +327,33 @@ namespace Binguin.Feature.Arcade
                         onGround = true;
                         coyote = CoyoteTime;
                     }
+                    else
+                    {
+                        // 顶到方块：问号砖出金币
+                        BumpHead();
+                    }
                     vy = 0f;
                     return;
                 }
                 py = ny;
                 remain -= step;
+            }
+        }
+
+        private void BumpHead()
+        {
+            int tx = Mathf.FloorToInt(px);
+            int ty = Mathf.FloorToInt(py + PlayerH + 0.05f);
+            for (int x = tx - 1; x <= tx + 1; x++)
+            {
+                byte t = level.At(x, ty);
+                if (t == Pt.Question)
+                {
+                    level.Tiles[x, ty] = Pt.Used;
+                    coinsThisLevel++;
+                    Score += 100;
+                    return;
+                }
             }
         }
 
@@ -333,7 +366,6 @@ namespace Binguin.Feature.Arcade
                 GameOver = true;
                 return;
             }
-            // 回到本关起点（掉坑时）或原地（被怪撞时）
             if (fell)
             {
                 px = level.StartX;
@@ -346,11 +378,13 @@ namespace Binguin.Feature.Arcade
         private void FinishLevel()
         {
             finished = true;
-            Score += 100 * LevelIndex + coinsThisLevel * 5;
+            Score += 500 * LevelIndex + coinsThisLevel * 10;
             GameComponent_BinguinArcadeProgress progress = GameComponent_BinguinArcadeProgress.Instance;
             if (progress != null)
             {
                 progress.Coins += coinsThisLevel;
+                progress.PlatformerRuns++;
+                progress.ReportTime(LevelIndex, levelTime);
                 if (LevelIndex >= progress.PlatformerLevel)
                 {
                     progress.PlatformerLevel = Mathf.Min(LevelIndex + 1, PlatformerLevel.MaxLevel);
@@ -359,8 +393,6 @@ namespace Binguin.Feature.Arcade
                 {
                     progress.PlatformerMaxLevel = LevelIndex;
                 }
-                progress.PlatformerRuns++;
-                progress.ReportTime(LevelIndex, levelTime);
                 float best = progress.GetBestTime(LevelIndex);
                 Messages.Message("Binguin_Arcade_Platformer_TimeMsg".Translate(
                     LevelIndex.ToString(), levelTime.ToString("0.0"), best.ToString("0.0")),
@@ -371,19 +403,33 @@ namespace Binguin.Feature.Arcade
                 GameOver = true;
                 return;
             }
-            // 自动进入下一关（分数跨关累计，不清零）
             StartLevel(LevelIndex + 1);
         }
 
+        // ---------------- 绘制 ----------------
         public override void Draw(Rect area)
         {
-            // 背景
-            int bands = 4;
+            float tile = Mathf.Max(1f, area.height / PlatformerLevel.Height);
+            float viewW = area.width / tile;
+            float skyH = area.height;
+
+            // 天空
+            int bands = 6;
             for (int i = 0; i < bands; i++)
             {
                 float t = i / (float)bands;
-                Color c = Color.Lerp(new Color(0.05f, 0.09f, 0.18f), new Color(0.10f, 0.26f, 0.36f), t);
-                Fill(new Rect(area.x, area.y + area.height * t, area.width, area.height / bands + 1f), c);
+                Color c = Color.Lerp(new Color(0.16f, 0.34f, 0.58f), new Color(0.52f, 0.78f, 0.92f), t);
+                Fill(new Rect(area.x, area.y + skyH * t, area.width, skyH / bands + 1f), c);
+            }
+
+            // 远山（视差）
+            for (int i = 0; i < 8; i++)
+            {
+                float mx = (i * 37f - cameraX * 12f) % (viewW + 40f) - 10f;
+                float mw = 14f + (i % 3) * 6f;
+                float mh = 6f + (i % 4) * 2f;
+                Fill(new Rect(area.x + mx * tile, area.y + area.height - (mh + 2f) * tile,
+                    mw * tile, mh * tile), new Color(0.22f, 0.42f, 0.44f, 0.55f));
             }
 
             if (level == null)
@@ -391,24 +437,72 @@ namespace Binguin.Feature.Arcade
                 return;
             }
 
-            float tile = Mathf.Max(1f, area.height / PlatformerLevel.Height);
-            float viewW = area.width / tile;
-
-            // 地面/平台
             int x0 = Mathf.Max(0, Mathf.FloorToInt(cameraX) - 1);
             int x1 = Mathf.Min(level.Width, Mathf.FloorToInt(cameraX + viewW) + 2);
+
+            // 地形
             for (int x = x0; x < x1; x++)
             {
                 for (int y = 0; y < PlatformerLevel.Height; y++)
                 {
-                    if (!level.Solid[x, y])
+                    byte t = level.Tiles[x, y];
+                    if (t == Pt.Empty)
                     {
                         continue;
                     }
                     float sx = area.x + (x - cameraX) * tile;
                     float sy = area.y + (PlatformerLevel.Height - 1 - y) * tile;
-                    Fill(new Rect(sx, sy, tile + 0.5f, tile + 0.5f), new Color(0.16f, 0.30f, 0.44f));
-                    Fill(new Rect(sx, sy, tile + 0.5f, tile * 0.22f), new Color(0.36f, 0.68f, 0.86f));
+                    Rect r = new Rect(sx, sy, tile + 0.6f, tile + 0.6f);
+
+                    if (t == Pt.Ground)
+                    {
+                        Fill(r, new Color(0.42f, 0.26f, 0.16f));
+                        if (y == 1)
+                        {
+                            Fill(new Rect(r.x, r.y, r.width, tile * 0.30f), new Color(0.30f, 0.72f, 0.32f));
+                            Fill(new Rect(r.x, r.y + tile * 0.30f, r.width, tile * 0.10f),
+                                new Color(0.22f, 0.55f, 0.24f));
+                        }
+                        else
+                        {
+                            Fill(new Rect(r.x + tile * 0.15f, r.y + tile * 0.2f, tile * 0.18f, tile * 0.18f),
+                                new Color(0.34f, 0.20f, 0.12f));
+                        }
+                    }
+                    else if (t == Pt.Hard)
+                    {
+                        Fill(r, new Color(0.52f, 0.42f, 0.30f));
+                        Fill(new Rect(r.x, r.y, r.width, tile * 0.10f), new Color(0.66f, 0.55f, 0.40f));
+                    }
+                    else if (t == Pt.Brick)
+                    {
+                        Fill(r, new Color(0.72f, 0.36f, 0.20f));
+                        Fill(new Rect(r.x, r.y + tile * 0.46f, r.width, tile * 0.08f), new Color(0.48f, 0.22f, 0.12f));
+                        Fill(new Rect(r.x + tile * 0.46f, r.y, tile * 0.08f, tile * 0.46f), new Color(0.48f, 0.22f, 0.12f));
+                    }
+                    else if (t == Pt.Question)
+                    {
+                        Fill(r, new Color(0.92f, 0.76f, 0.24f));
+                        Fill(new Rect(r.x, r.y, r.width, tile * 0.12f), new Color(1f, 0.90f, 0.45f));
+                        Text.Anchor = TextAnchor.MiddleCenter;
+                        Text.Font = GameFont.Tiny;
+                        GUI.color = new Color(0.35f, 0.24f, 0.05f);
+                        Widgets.Label(r, "?");
+                        GUI.color = Color.white;
+                        Text.Anchor = TextAnchor.UpperLeft;
+                    }
+                    else if (t == Pt.Used)
+                    {
+                        Fill(r, new Color(0.48f, 0.42f, 0.32f));
+                        Fill(new Rect(r.x, r.y, r.width, tile * 0.10f), new Color(0.60f, 0.54f, 0.42f));
+                    }
+                    else if (t == Pt.Pipe)
+                    {
+                        Fill(r, new Color(0.20f, 0.62f, 0.32f));
+                        Fill(new Rect(r.x, r.y, tile * 0.16f, r.height), new Color(0.32f, 0.80f, 0.44f));
+                        Fill(new Rect(r.x + r.width - tile * 0.16f, r.y, tile * 0.16f, r.height),
+                            new Color(0.12f, 0.46f, 0.24f));
+                    }
                 }
             }
 
@@ -422,11 +516,13 @@ namespace Binguin.Feature.Arcade
                 }
                 float sx = area.x + (c.x + 0.5f - cameraX) * tile;
                 float sy = area.y + (PlatformerLevel.Height - 1 - c.z - 0.5f) * tile;
-                float r = tile * 0.32f;
+                float r = tile * 0.42f;
                 Fill(new Rect(sx - r / 2f, sy - r / 2f, r, r), new Color(0.98f, 0.84f, 0.30f));
+                Fill(new Rect(sx - r * 0.18f, sy - r * 0.30f, r * 0.36f, r * 0.60f),
+                    new Color(1f, 0.95f, 0.60f));
             }
 
-            // 敌人
+            // 敌人（蘑菇）
             for (int i = 0; i < level.Enemies.Count; i++)
             {
                 PlatformerEnemy e = level.Enemies[i];
@@ -436,48 +532,75 @@ namespace Binguin.Feature.Arcade
                 }
                 float sx = area.x + (e.X - cameraX) * tile;
                 float sy = area.y + (PlatformerLevel.Height - 1 - e.Y - 0.8f) * tile;
-                Fill(new Rect(sx - tile * 0.36f, sy, tile * 0.72f, tile * 0.8f), new Color(0.78f, 0.30f, 0.55f));
-                Fill(new Rect(sx - tile * 0.22f, sy + tile * 0.22f, tile * 0.12f, tile * 0.14f), Color.white);
-                Fill(new Rect(sx + tile * 0.10f, sy + tile * 0.22f, tile * 0.12f, tile * 0.14f), Color.white);
+                if (!e.Alive)
+                {
+                    if (e.Squashed && e.SquashTimer > 0f)
+                    {
+                        Fill(new Rect(sx - tile * 0.38f, sy + tile * 0.62f, tile * 0.76f, tile * 0.18f),
+                            new Color(0.55f, 0.28f, 0.24f));
+                    }
+                    continue;
+                }
+                // 身子
+                Fill(new Rect(sx - tile * 0.34f, sy + tile * 0.30f, tile * 0.68f, tile * 0.50f),
+                    new Color(0.62f, 0.34f, 0.22f));
+                // 蘑菇头
+                Fill(new Rect(sx - tile * 0.40f, sy, tile * 0.80f, tile * 0.34f),
+                    new Color(0.80f, 0.24f, 0.22f));
+                Fill(new Rect(sx - tile * 0.16f, sy + tile * 0.06f, tile * 0.10f, tile * 0.10f), Color.white);
+                Fill(new Rect(sx + tile * 0.06f, sy + tile * 0.06f, tile * 0.10f, tile * 0.10f), Color.white);
             }
 
             // 终点旗
             float gx = area.x + (level.GoalX - cameraX) * tile;
-            Fill(new Rect(gx, area.y + (PlatformerLevel.Height - 6) * tile, Mathf.Max(2f, tile * 0.12f), tile * 5f),
+            Fill(new Rect(gx, area.y + (PlatformerLevel.Height - 7) * tile, Mathf.Max(2f, tile * 0.10f), tile * 6f),
                 new Color(0.85f, 0.9f, 1f));
-            Fill(new Rect(gx, area.y + (PlatformerLevel.Height - 6) * tile, tile * 1.4f, tile * 1.1f),
+            Fill(new Rect(gx, area.y + (PlatformerLevel.Height - 7) * tile, tile * 1.5f, tile * 1.0f),
                 new Color(0.35f, 0.95f, 0.68f));
 
-            // 玩家
-            if (invuln <= 0f || Mathf.Repeat(runTimer * 12f, 1f) > 0.35f)
+            // 玩家（小企鹅）
+            if (invuln <= 0f || Mathf.Repeat(levelTime * 12f, 1f) > 0.35f)
             {
                 float sx = area.x + (px - cameraX) * tile;
                 float sy = area.y + (PlatformerLevel.Height - 1 - py - PlayerH) * tile;
-                Fill(new Rect(sx - PlayerW * tile / 2f, sy, PlayerW * tile, PlayerH * tile),
-                    new Color(0.35f, 0.85f, 0.98f));
-                float eye = Mathf.Max(2f, tile * 0.11f);
-                Fill(new Rect(sx - eye * 2f + (facing > 0 ? 0f : 0f), sy + tile * 0.18f, eye, eye), Color.white);
-                Fill(new Rect(sx + eye * 0.4f, sy + tile * 0.18f, eye, eye), Color.white);
+                float w = PlayerW * tile, h = PlayerH * tile;
+                // 身体
+                Fill(new Rect(sx - w / 2f, sy, w, h), new Color(0.14f, 0.20f, 0.30f));
+                // 白肚皮
+                Fill(new Rect(sx - w * 0.30f, sy + h * 0.28f, w * 0.60f, h * 0.58f),
+                    new Color(0.92f, 0.96f, 1f));
+                // 眼睛
+                float eye = Mathf.Max(1.5f, tile * 0.10f);
+                Fill(new Rect(sx - eye * 1.6f + (facing < 0 ? -w * 0.08f : 0f), sy + h * 0.14f, eye, eye), Color.white);
+                Fill(new Rect(sx + eye * 0.4f + (facing < 0 ? -w * 0.08f : 0f), sy + h * 0.14f, eye, eye), Color.white);
+                // 喙
+                Fill(new Rect(sx - w * 0.10f + facing * w * 0.16f, sy + h * 0.30f, w * 0.22f, h * 0.10f),
+                    new Color(0.98f, 0.66f, 0.20f));
             }
 
             // HUD
             Text.Font = GameFont.Small;
-            GUI.color = new Color(0.9f, 0.95f, 1f);
-            Widgets.Label(new Rect(area.x + 8f, area.y + 6f,
-                300f, 20f), "Binguin_Arcade_Platformer_Hud".Translate(LevelIndex.ToString(), hearts.ToString(), coinsThisLevel.ToString(), levelTime.ToString("0.0")));
+            GUI.color = new Color(0.95f, 0.97f, 1f);
+            Widgets.Label(new Rect(area.x + 8f, area.y + 6f, area.width - 16f, 20f),
+                "Binguin_Arcade_Platformer_Hud".Translate(
+                    LevelIndex.ToString(), hearts.ToString(), coinsThisLevel.ToString(), levelTime.ToString("0.0")));
+            GUI.color = new Color(0.95f, 0.97f, 1f);
+            Widgets.Label(new Rect(area.x + 8f, area.y + 24f, 300f, 20f), "分数 " + Score);
             GUI.color = Color.white;
 
             if (GameOver)
             {
-                string msg = LevelIndex >= PlatformerLevel.MaxLevel && finished
-                    ? "Binguin_Arcade_Platformer_Cleared".Translate()
-                    : "Binguin_Arcade_GameOver".Translate(Score.ToString());
-                Rect over = new Rect(area.x + area.width * 0.2f, area.y + area.height * 0.4f,
-                    area.width * 0.6f, 60f);
-                Fill(over, new Color(0f, 0f, 0f, 0.75f));
+                Rect over = new Rect(area.x + area.width * 0.18f, area.y + area.height * 0.38f,
+                    area.width * 0.64f, 74f);
+                Fill(over, new Color(0f, 0f, 0f, 0.78f));
+                Text.Font = GameFont.Medium;
                 Text.Anchor = TextAnchor.MiddleCenter;
+                string msg = LevelIndex >= PlatformerLevel.MaxLevel && finished
+                    ? "Binguin_Arcade_Platformer_Cleared".Translate().ToString()
+                    : "Binguin_Arcade_GameOver".Translate(Score.ToString()).ToString();
                 Widgets.Label(over, msg);
                 Text.Anchor = TextAnchor.UpperLeft;
+                Text.Font = GameFont.Small;
             }
         }
     }

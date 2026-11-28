@@ -4,7 +4,19 @@ using Verse;
 
 namespace Binguin.Feature.Arcade
 {
-    /// <summary>关卡里的巡逻怪：在 minX~maxX 之间来回走</summary>
+    /// <summary>地表/方块类型</summary>
+    public static class Pt
+    {
+        public const byte Empty = 0;
+        public const byte Ground = 1;      // 泥土+草皮
+        public const byte Brick = 2;       // 砖块
+        public const byte Question = 3;    // 问号砖（顶一下出金币）
+        public const byte Used = 4;        // 顶过的问号砖
+        public const byte Pipe = 5;        // 水管
+        public const byte Hard = 6;        // 石砖
+    }
+
+    /// <summary>巡逻怪（蘑菇型）</summary>
     public class PlatformerEnemy
     {
         public float X;
@@ -13,61 +25,133 @@ namespace Binguin.Feature.Arcade
         public float MinX;
         public float MaxX;
         public float Speed = 2.2f;
+        public bool Alive = true;
+        public bool Squashed;      // 被踩扁的动画状态
+        public float SquashTimer;
     }
 
     /// <summary>
-    /// 横版闯关关卡：按关卡序号确定性生成（同一关每次一样）。
-    /// 坐标单位是"格"，Y 向上。
+    /// 横版闯关关卡：仿《超级马里奥》的区块式生成。
+    /// 由「平地 / 坑 / 台阶 / 水管 / 金币 / 砖块」这些区块拼起来，随关卡变难。
     /// </summary>
     public class PlatformerLevel
     {
-        public const int Height = 14;
+        public const int Height = 15;
         public const int MaxLevel = 10;
 
         public int Index;
         public int Width;
-        public bool[,] Solid;
+        public byte[,] Tiles;
         public List<IntVec3> Coins = new List<IntVec3>();
         public List<PlatformerEnemy> Enemies = new List<PlatformerEnemy>();
-        public float StartX = 3f;
+        public float StartX = 2.5f;
         public float StartY = 3f;
         public float GoalX;
 
         public PlatformerLevel(int index)
         {
             Index = Mathf.Clamp(index, 1, MaxLevel);
-            Width = 220 + (Index - 1) * 22;
-            GoalX = Width - 6f;
-            Solid = new bool[Width, Height];
+            Width = 190 + (Index - 1) * 20;
+            GoalX = Width - 8f;
+            Tiles = new byte[Width, Height];
             Generate();
         }
 
-        public bool IsSolid(int x, int y)
+        public byte At(int x, int y)
         {
-            if (x < 0 || x >= Width || y < 0 || y >= Height)
+            if (x < 0 || x >= Width)
             {
-                return false;
+                return Pt.Empty;
             }
-            return Solid[x, y];
+            if (y < 0)
+            {
+                return Pt.Empty;
+            }
+            if (y >= Height)
+            {
+                return Pt.Empty;
+            }
+            return Tiles[x, y];
         }
 
-        private void SetSolid(int x, int y)
+        public bool Solid(int x, int y)
+        {
+            byte t = At(x, y);
+            return t != Pt.Empty;
+        }
+
+        private void Set(int x, int y, byte v)
         {
             if (x >= 0 && x < Width && y >= 0 && y < Height)
             {
-                Solid[x, y] = true;
+                Tiles[x, y] = v;
+            }
+        }
+
+        private void Ground(int x, int width)
+        {
+            for (int i = 0; i < width; i++)
+            {
+                Set(x + i, 0, Pt.Ground);
+                Set(x + i, 1, Pt.Ground);
             }
         }
 
         private void Generate()
         {
-            // 固定种子：同一关卡每次都一样
-            Rand.PushState(9000 + Index * 7919);
+            Rand.PushState(4000 + Index * 7919);
             try
             {
-                BuildGround();
-                BuildPlatforms();
-                BuildCoinsAndEnemies();
+                for (int x = 0; x < Width; x++)
+                {
+                    for (int y = 0; y < Height; y++)
+                    {
+                        Tiles[x, y] = Pt.Empty;
+                    }
+                }
+                // 起始安全区
+                Ground(0, 14);
+
+                int xPos = 14;
+                int chunk = 0;
+                while (xPos < Width - 22)
+                {
+                    int kind = (chunk * 7 + Index * 3) % 6;
+                    if (Index >= 4 && kind == 0)
+                    {
+                        kind = 3;
+                    }
+                    switch (kind)
+                    {
+                        case 0:
+                            xPos = ChunkFlat(xPos);
+                            break;
+                        case 1:
+                            xPos = ChunkGap(xPos);
+                            break;
+                        case 2:
+                            xPos = ChunkSteps(xPos);
+                            break;
+                        case 3:
+                            xPos = ChunkPipe(xPos);
+                            break;
+                        case 4:
+                            xPos = ChunkBricks(xPos);
+                            break;
+                        default:
+                            xPos = ChunkCoins(xPos);
+                            break;
+                    }
+                    chunk++;
+                    if (Rand.Bool && Index >= 2)
+                    {
+                        xPos = ChunkGap(xPos);
+                    }
+                }
+
+                // 终点安全区
+                Ground(Mathf.Max(0, Width - 20), 20);
+                Set(Mathf.RoundToInt(GoalX), 2, Pt.Empty);
             }
             finally
             {
@@ -75,126 +159,119 @@ namespace Binguin.Feature.Arcade
             }
         }
 
-        private void BuildGround()
+        private int ChunkFlat(int x)
         {
-            // 整条地基
-            for (int x = 0; x < Width; x++)
+            int len = 6 + Rand.Range(0, 6);
+            Ground(x, len);
+            if (Rand.Bool)
             {
-                SetSolid(x, 0);
-                SetSolid(x, 1);
+                SpawnEnemy(x + 2, x + len - 2);
             }
-
-            // 坑：从第 25 格开始，数量随关卡增加
-            int pits = 3 + (Index + 1) / 2;
-            int cursor = 25;
-            for (int i = 0; i < pits && cursor < Width - 40; i++)
-            {
-                int gap = 2 + (i + Index) % 3;               // 2~4 格宽
-                bool overPlatform = (i % 3) == 2;             // 每三个坑有一个带跳台
-                for (int x = cursor; x < cursor + gap && x < Width; x++)
-                {
-                    Solid[x, 0] = false;
-                    Solid[x, 1] = false;
-                }
-                if (overPlatform)
-                {
-                    int py = 4;
-                    for (int x = cursor + gap / 2; x < cursor + gap / 2 + 3 && x < Width; x++)
-                    {
-                        SetSolid(x, py);
-                    }
-                }
-                cursor += gap + 12 + (i * 3) % 9;
-            }
-
-            // 起点与终点区补平，避免出生在坑上
-            for (int x = 0; x < 10; x++)
-            {
-                SetSolid(x, 0);
-                SetSolid(x, 1);
-            }
-            for (int x = Width - 12; x < Width; x++)
-            {
-                SetSolid(x, 0);
-                SetSolid(x, 1);
-            }
+            return x + len;
         }
 
-        private void BuildPlatforms()
+        private int ChunkGap(int x)
         {
-            int x2 = 14;
-            while (x2 < Width - 20)
+            int len = 5 + Rand.Range(0, 5);
+            int gap = Mathf.Clamp(2 + Index / 3 + Rand.Range(0, 2), 2, 5);
+            // 坑前地面
+            Ground(x, 2);
+            // 坑（不铺地）
+            // 坑上浮砖（有时）
+            if (Rand.Bool && gap >= 3)
             {
-                int len = 3 + Rand.Range(0, 4);
-                int y = 4 + Rand.Range(0, 4);
+                int py = 4;
+                for (int i = 0; i < gap; i++)
+                {
+                    Set(x + 2 + i, py, Pt.Brick);
+                }
+                Coins.Add(new IntVec3(x + 2 + gap / 2, 0, py + 1));
+            }
+            // 坑后地面
+            Ground(x + 2 + gap, len);
+            return x + 2 + gap + len;
+        }
+
+        private int ChunkSteps(int x)
+        {
+            int steps = 2 + Rand.Range(0, 2);
+            int len = 4;
+            Ground(x, len * steps + 2);
+            for (int s = 0; s < steps; s++)
+            {
+                int h = 2 + s;
                 for (int i = 0; i < len; i++)
                 {
-                    SetSolid(x2 + i, y);
-                }
-                // 有时叠一个小台阶
-                if (Rand.Bool && y + 2 < Height - 2)
-                {
-                    int stepLen = 2 + Rand.Range(0, 2);
-                    for (int i = 0; i < stepLen; i++)
+                    for (int y = 2; y < 2 + h; y++)
                     {
-                        SetSolid(x2 + i, y + 2);
+                        Set(x + s * len + i, y, y == 2 + h - 1 ? Pt.Ground : Pt.Hard);
                     }
                 }
-                x2 += len + 6 + Rand.Range(0, 7);
             }
+            Coins.Add(new IntVec3(x + steps * len / 2, 0, 7));
+            return x + len * steps + 2;
         }
 
-        private void BuildCoinsAndEnemies()
+        private int ChunkPipe(int x)
         {
-            // 金币：贴着平台/地面摆放
-            for (int x = 12; x < Width - 10; x += 2)
+            int h = 2 + Rand.Range(0, 3);
+            Ground(x, 8);
+            for (int i = 0; i < 2; i++)
             {
-                for (int y = 2; y < Height - 1; y++)
+                for (int y = 2; y < 2 + h; y++)
                 {
-                    if (IsSolid(x, y) && !IsSolid(x, y + 1) && !IsSolid(x, y + 2))
-                    {
-                        if ((x * 7 + y * 13 + Index * 5) % 11 == 0)
-                        {
-                            Coins.Add(new IntVec3(x, 0, y + 1));
-                        }
-                    }
+                    Set(x + 3 + i, y, Pt.Pipe);
                 }
             }
+            SpawnEnemy(x, x + 2);
+            return x + 8;
+        }
 
-            // 巡逻怪：在地面段上
-            int count = 2 + Index;
-            int placed = 0;
-            for (int x = 30; x < Width - 20 && placed < count; x += 9)
+        private int ChunkBricks(int x)
+        {
+            int len = 8;
+            Ground(x, len);
+            // 空中砖块行 + 问号砖
+            int y = 4 + Rand.Range(0, 2);
+            for (int i = 1; i < len - 1; i++)
             {
-                if (!IsSolid(x, 1) || !IsSolid(x, 0))
-                {
-                    continue;
-                }
-                // 找这一段地面的左右边界
-                int left = x;
-                while (left > 2 && IsSolid(left - 1, 1))
-                {
-                    left--;
-                }
-                int right = x;
-                while (right < Width - 3 && IsSolid(right + 1, 1))
-                {
-                    right++;
-                }
-                if (right - left < 4)
-                {
-                    continue;
-                }
-                PlatformerEnemy e = new PlatformerEnemy();
-                e.Y = 2f;
-                e.X = x;
-                e.MinX = left + 1.2f;
-                e.MaxX = right - 0.8f;
-                e.Dir = Rand.Bool ? 1 : -1;
-                e.Speed = 1.8f + Index * 0.12f;
-                Enemies.Add(e);
-                placed++;
+                byte t = (i == 2 || i == 4) ? Pt.Question : Pt.Brick;
+                Set(x + i, y, t);
             }
+            Coins.Add(new IntVec3(x + 3, 0, y + 1));
+            if (Rand.Bool)
+            {
+                SpawnEnemy(x + 1, x + len - 1);
+            }
+            return x + len;
+        }
+
+        private int ChunkCoins(int x)
+        {
+            int len = 7;
+            Ground(x, len);
+            for (int i = 1; i < len - 1; i++)
+            {
+                Coins.Add(new IntVec3(x + i, 0, 3));
+            }
+            Coins.Add(new IntVec3(x + len / 2, 0, 5));
+            return x + len;
+        }
+
+        private void SpawnEnemy(int fromX, int toX)
+        {
+            if (toX - fromX < 2)
+            {
+                return;
+            }
+            PlatformerEnemy e = new PlatformerEnemy();
+            e.X = Rand.Range((float)fromX, (float)toX);
+            e.Y = 2f;
+            e.MinX = fromX + 0.2f;
+            e.MaxX = toX - 0.2f;
+            e.Dir = Rand.Bool ? 1 : -1;
+            e.Speed = 1.7f + Index * 0.1f;
+            Enemies.Add(e);
         }
     }
 }

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using Verse;
 
@@ -5,8 +6,8 @@ namespace Binguin.Feature.Arcade
 {
     /// <summary>
     /// 打砖块。
-    /// 鼠标左右移动（或 A/D）控制挡板，球撞掉砖块得分；漏球扣命，3 命耗尽结束。
-    /// 坐标全部用 0~1 归一化，随窗口尺寸自适应。
+    /// 鼠标左右移动（或按住 A/D）控制挡板；挡板平滑跟随，不会一顿一顿。
+    /// 漏球扣命，3 命耗尽结束。坐标全部 0~1 归一化，随窗口自适应。
     /// </summary>
     public class Minigame_Breakout : ArcadeMinigame
     {
@@ -16,11 +17,15 @@ namespace Binguin.Feature.Arcade
         private const float BrickHeight = 0.055f;
         private const float BrickStep = 0.070f;
         private const float PaddleY = 0.90f;
-        private const float PaddleHalf = 0.11f;
+        private const float PaddleHalf = 0.12f;
         private const float BallR = 0.014f;
+        private const float KeySpeed = 1.6f;      // 键盘移动速度（每秒屏宽比例）
+        private const float Follow = 20f;         // 挡板跟随鼠标的平滑度
 
         private readonly bool[,] bricks = new bool[BrickCols, BrickRows];
-        private float paddleX;
+        private readonly HashSet<KeyCode> held = new HashSet<KeyCode>();
+        private float paddleX = 0.5f;
+        private float targetX = 0.5f;
         private float ballX;
         private float ballY;
         private float vx;
@@ -28,7 +33,6 @@ namespace Binguin.Feature.Arcade
         private int lives;
         private int bricksLeft;
         private float respawnTimer;
-        private float keyMove;
 
         public override string Key
         {
@@ -56,11 +60,12 @@ namespace Binguin.Feature.Arcade
             }
             bricksLeft = BrickCols * BrickRows;
             paddleX = 0.5f;
+            targetX = 0.5f;
+            held.Clear();
             lives = 3;
             Score = 0;
             GameOver = false;
             Rewarded = false;
-            keyMove = 0f;
             ResetBall();
         }
 
@@ -75,14 +80,12 @@ namespace Binguin.Feature.Arcade
 
         public override void KeyDown(KeyCode key)
         {
-            if (key == KeyCode.A || key == KeyCode.LeftArrow)
-            {
-                keyMove = -1f;
-            }
-            else if (key == KeyCode.D || key == KeyCode.RightArrow)
-            {
-                keyMove = 1f;
-            }
+            held.Add(key);
+        }
+
+        public override void KeyUp(KeyCode key)
+        {
+            held.Remove(key);
         }
 
         public override void MouseMove(Vector2 local, Rect area)
@@ -91,7 +94,7 @@ namespace Binguin.Feature.Arcade
             {
                 return;
             }
-            paddleX = Mathf.Clamp01(local.x / area.width);
+            targetX = Mathf.Clamp01(local.x / area.width);
         }
 
         public override void Update(float dt, Rect area)
@@ -100,16 +103,23 @@ namespace Binguin.Feature.Arcade
             {
                 return;
             }
-            // 键盘按住（KeyDown 只给一次方向，这里按帧衰减）
-            if (keyMove != 0f)
+
+            // 键盘：按住持续移动目标位置
+            float dir = 0f;
+            if (held.Contains(KeyCode.A) || held.Contains(KeyCode.LeftArrow))
             {
-                paddleX = Mathf.Clamp01(paddleX + keyMove * dt * 1.4f);
-                keyMove *= 0.75f;
-                if (Mathf.Abs(keyMove) < 0.02f)
-                {
-                    keyMove = 0f;
-                }
+                dir -= 1f;
             }
+            if (held.Contains(KeyCode.D) || held.Contains(KeyCode.RightArrow))
+            {
+                dir += 1f;
+            }
+            if (dir != 0f)
+            {
+                targetX = Mathf.Clamp01(targetX + dir * dt * KeySpeed);
+            }
+            // 平滑跟随（指数插值，帧率无关）
+            paddleX = Mathf.Lerp(paddleX, targetX, 1f - Mathf.Exp(-Follow * dt));
 
             if (respawnTimer > 0f)
             {
@@ -222,12 +232,15 @@ namespace Binguin.Feature.Arcade
                 area.x + (paddleX - PaddleHalf) * area.width,
                 area.y + PaddleY * area.height,
                 PaddleHalf * 2f * area.width,
-                Mathf.Max(6f, area.height * 0.018f));
+                Mathf.Max(8f, area.height * 0.020f));
             Fill(paddle, new Color(0.75f, 0.95f, 1f));
+            Fill(new Rect(paddle.x, paddle.y, paddle.width, paddle.height * 0.35f),
+                new Color(0.95f, 1f, 1f));
 
             // 球
-            float rad = Mathf.Max(5f, BallR * area.width);
-            Fill(new Rect(area.x + ballX * area.width - rad / 2f, area.y + ballY * area.height - rad / 2f, rad, rad),
+            float rad = Mathf.Max(6f, BallR * area.width);
+            Fill(new Rect(area.x + ballX * area.width - rad / 2f,
+                area.y + ballY * area.height - rad / 2f, rad, rad),
                 new Color(1f, 0.98f, 0.85f));
 
             // 命数
