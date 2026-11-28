@@ -57,6 +57,11 @@ namespace Binguin.Feature.Arcade
             get { return "rhythm"; }
         }
 
+        public override bool OwnsGameOverScreen
+        {
+            get { return true; }
+        }
+
         public override string NameKey
         {
             get { return "Binguin_Arcade_Rhythm_Name"; }
@@ -109,6 +114,10 @@ namespace Binguin.Feature.Arcade
             int difficulty = Settings == null ? 1 : Settings.rhythmDifficulty;
             string chartName = chartOverride.NullOrEmpty() ? ChartNameFor(difficulty) : chartOverride;
             chart = chartName.NullOrEmpty() ? null : DefDatabase<RhythmChartDef>.GetNamedSilentFail(chartName);
+            if (chart != null && chart.retired)
+            {
+                chart = null;
+            }
             Binguin.Helper.BinguinLogUtility.Log("音游开始：请求谱面 " + (chartName.NullOrEmpty() ? "(空)" : chartName)
                 + "，找到=" + (chart != null), isDebug: false);
             if (chart == null)
@@ -122,6 +131,9 @@ namespace Binguin.Feature.Arcade
             if (chart.Notes.Count == 0)
             {
                 loadError = "谱面没有音符：" + chartName;
+                Binguin.Helper.BinguinLogUtility.Log(loadError, severity: 1, isDebug: false);
+                GameOver = true;
+                return;
             }
             List<RhythmNote> src = chart.Notes;
             for (int i = 0; i < src.Count; i++)
@@ -387,8 +399,21 @@ namespace Binguin.Feature.Arcade
             lastFlashTime = Time.realtimeSinceStartup;
         }
 
+        private void PruneHeld()
+        {
+            for (int lane = 0; lane < 4; lane++)
+            {
+                KeyCode k = KeyOfLane(lane);
+                if (held.Contains(k) && !Input.GetKey(k))
+                {
+                    held.Remove(k);
+                }
+            }
+        }
+
         public override void Update(float dt, Rect area)
         {
+            PruneHeld();
             if (GameOver || chart == null)
             {
                 return;

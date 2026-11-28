@@ -118,6 +118,15 @@ namespace Binguin.Feature.Arcade
 
         private static void Scan()
         {
+            // DefDatabase 无法移除运行时 Def：先把旧的全部标记失效，
+            // 扫描时命中的会原地更新并复活，没命中的就保持失效（= 已删除）
+            for (int i = 0; i < UserCharts.Count; i++)
+            {
+                if (UserCharts[i] != null)
+                {
+                    UserCharts[i].retired = true;
+                }
+            }
             LoadedNames.Clear();
             UserCharts.Clear();
             FolderPath = ResolveFolder();
@@ -145,12 +154,21 @@ namespace Binguin.Feature.Arcade
                 string fileName = Path.GetFileName(full);
                 string baseName = fileName.Substring(0, fileName.Length - ".chart.txt".Length);
                 string defName = "Binguin_Rhythm_" + Sanitize(baseName);
-                if (DefDatabase<RhythmChartDef>.GetNamedSilentFail(defName) != null)
+                RhythmChartDef existing = DefDatabase<RhythmChartDef>.GetNamedSilentFail(defName);
+                RhythmChartDef def;
+                if (existing != null)
                 {
-                    skipped++;
-                    continue;
+                    def = RefreshChart(existing, full, baseName);
+                    if (def == null)
+                    {
+                        skipped++;
+                        continue;
+                    }
                 }
-                RhythmChartDef def = ParseChart(full, defName, baseName);
+                else
+                {
+                    def = ParseChart(full, defName, baseName);
+                }
                 if (def == null)
                 {
                     skipped++;
@@ -164,6 +182,30 @@ namespace Binguin.Feature.Arcade
             LastResult = "已载入 " + added + " 首，跳过 " + skipped + " 首";
             Binguin.Helper.BinguinLogUtility.Log("音游曲库：" + LastResult + "（" + FolderPath + "）",
                 isDebug: false);
+        }
+
+        /// <summary>把磁盘上的新内容刷进已有 Def（热重扫用）</summary>
+        private static RhythmChartDef RefreshChart(RhythmChartDef target, string path, string baseName)
+        {
+            RhythmChartDef fresh = ParseChart(path, target.defName, baseName);
+            if (fresh == null)
+            {
+                return null;
+            }
+            target.label = fresh.label;
+            target.audioPath = fresh.audioPath;
+            target.bpm = fresh.bpm;
+            target.offset = fresh.offset;
+            target.duration = fresh.duration;
+            target.noteData = fresh.noteData;
+            target.Notes.Clear();
+            for (int i = 0; i < fresh.Notes.Count; i++)
+            {
+                target.Notes.Add(fresh.Notes[i]);
+            }
+            target.level = fresh.level;
+            target.retired = false;
+            return target;
         }
 
         private static RhythmChartDef ParseChart(string path, string defName, string baseName)
@@ -308,6 +350,10 @@ namespace Binguin.Feature.Arcade
             Dictionary<string, RhythmSong> map = new Dictionary<string, RhythmSong>();
             foreach (RhythmChartDef def in DefDatabase<RhythmChartDef>.AllDefsListForReading)
             {
+                if (def.retired)
+                {
+                    continue;
+                }
                 string key = def.audioPath.NullOrEmpty() ? def.defName : def.audioPath;
                 RhythmSong song;
                 if (!map.TryGetValue(key, out song))
@@ -344,7 +390,10 @@ namespace Binguin.Feature.Arcade
             List<RhythmChartDef> list = new List<RhythmChartDef>();
             foreach (RhythmChartDef def in DefDatabase<RhythmChartDef>.AllDefsListForReading)
             {
-                list.Add(def);
+                if (!def.retired)
+                {
+                    list.Add(def);
+                }
             }
             list.Sort(delegate (RhythmChartDef a, RhythmChartDef b)
             {

@@ -31,6 +31,12 @@ namespace Binguin.Feature.Arcade
         }
 
         /// <summary>重新开局</summary>
+        /// <summary>true 表示小游戏自己画结算界面，窗口不再叠一层通用黑框</summary>
+        public virtual bool OwnsGameOverScreen
+        {
+            get { return false; }
+        }
+
         public abstract void Begin();
 
         /// <summary>每帧推进，dt 为真实时间（秒）</summary>

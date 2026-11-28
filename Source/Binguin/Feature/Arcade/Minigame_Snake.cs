@@ -65,7 +65,39 @@ namespace Binguin.Feature.Arcade
                     return;
                 }
             }
-            food = new IntVec3(0, 0, 0);
+            // 兜底：收集所有空格随机取一个；真的没有空格就结束（别把食物塞到蛇身上）
+            List<IntVec3> empty = new List<IntVec3>();
+            for (int x = 0; x < Cols; x++)
+            {
+                for (int z = 0; z < Rows; z++)
+                {
+                    IntVec3 c = new IntVec3(x, 0, z);
+                    if (!Occupied(c))
+                    {
+                        empty.Add(c);
+                    }
+                }
+            }
+            if (empty.Count == 0)
+            {
+                GameOver = true;
+                food = new IntVec3(-1, 0, -1);
+                return;
+            }
+            food = empty[Rand.Range(0, empty.Count)];
+        }
+
+        private bool HitsBodyExceptTail(IntVec3 c)
+        {
+            int limit = body.Count - 1;
+            for (int i = 0; i < limit; i++)
+            {
+                if (body[i].x == c.x && body[i].z == c.z)
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         private bool Occupied(IntVec3 c)
@@ -135,7 +167,8 @@ namespace Binguin.Feature.Arcade
                 GameOver = true;
                 return;
             }
-            if (Occupied(head))
+            // 尾巴这一格本 tick 会移走，不算碰撞（否则追尾会误判）
+            if (HitsBodyExceptTail(head))
             {
                 GameOver = true;
                 return;

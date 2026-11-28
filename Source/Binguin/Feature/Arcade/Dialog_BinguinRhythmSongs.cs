@@ -11,6 +11,7 @@ namespace Binguin.Feature.Arcade
     {
         private readonly Building_BinguinArcadeMachine building;
         private Vector2 scroll;
+        private List<RhythmSong> songsCache;
         private const float RowH = 66f;
 
         public Dialog_BinguinRhythmSongs(Building_BinguinArcadeMachine building)
@@ -39,7 +40,11 @@ namespace Binguin.Feature.Arcade
                 "Binguin_Arcade_SongPickerHint".Translate());
             GUI.color = Color.white;
 
-            List<RhythmSong> songs = BinguinRhythmSongs.AllSongs();
+            if (songsCache == null)
+            {
+                songsCache = BinguinRhythmSongs.AllSongs();   // 每帧重建太浪费
+            }
+            List<RhythmSong> songs = songsCache;
             Rect outer = new Rect(inRect.x, inRect.y + 58f, inRect.width, inRect.height - 100f);
             float contentH = songs.Count * RowH;
             Rect view = new Rect(0f, 0f, outer.width - 20f, Mathf.Max(outer.height, contentH));

@@ -313,6 +313,7 @@ namespace Binguin.Feature.Arcade
                 GUI.color = Color.white;
                 Widgets.Label(rr, v.ToString());
                 Text.Anchor = TextAnchor.UpperLeft;
+                Text.Font = GameFont.Small;   // 不还原会污染窗口底部按钮字号
             }
         }
 

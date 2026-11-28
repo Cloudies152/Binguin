@@ -20,6 +20,21 @@ namespace Binguin.Feature.Arcade
             }
         }
 
+        private static Texture2D menuIcon;
+
+        private static Texture2D MenuIcon
+        {
+            get
+            {
+                if (menuIcon == null)
+                {
+                    menuIcon = ContentFinder<Texture2D>.Get(
+                        "Things/Building/Joy/Binguin/ArcadeMachine_MenuIcon", false);
+                }
+                return menuIcon;
+            }
+        }
+
         public override IEnumerable<Gizmo> GetGizmos()
         {
             foreach (Gizmo g in base.GetGizmos())
@@ -30,8 +45,7 @@ namespace Binguin.Feature.Arcade
             Command_Action play = new Command_Action();
             play.defaultLabel = "Binguin_Arcade_Play".Translate();
             play.defaultDesc = "Binguin_Arcade_PlayDesc".Translate();
-            play.icon = ContentFinder<Texture2D>.Get(
-                "Things/Building/Joy/Binguin/ArcadeMachine_MenuIcon", false);
+            play.icon = MenuIcon;
             play.action = delegate
             {
                 Find.WindowStack.Add(new Dialog_BinguinArcadeMenu(this));

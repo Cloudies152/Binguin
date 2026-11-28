@@ -35,6 +35,8 @@ namespace Binguin.Feature.Arcade
         public float duration = 60f;
         /// <summary>难度等级 1~15</summary>
         public int level = 1;
+        /// <summary>热重扫时标记为已失效（DefDatabase 无法真正移除）</summary>
+        public bool retired;
         public string noteData;
 
         private List<RhythmNote> notes;

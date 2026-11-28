@@ -42,6 +42,11 @@ namespace Binguin.Feature.Arcade
             get { return "platformer"; }
         }
 
+        public override bool OwnsGameOverScreen
+        {
+            get { return true; }
+        }
+
         public override string NameKey
         {
             get { return "Binguin_Arcade_Platformer_Name"; }
@@ -133,8 +138,22 @@ namespace Binguin.Feature.Arcade
             return false;
         }
 
+        private void PruneHeld()
+        {
+            if (held.Contains(KeyCode.A) && !Input.GetKey(KeyCode.A)) held.Remove(KeyCode.A);
+            if (held.Contains(KeyCode.D) && !Input.GetKey(KeyCode.D)) held.Remove(KeyCode.D);
+            if (held.Contains(KeyCode.LeftArrow) && !Input.GetKey(KeyCode.LeftArrow)) held.Remove(KeyCode.LeftArrow);
+            if (held.Contains(KeyCode.RightArrow) && !Input.GetKey(KeyCode.RightArrow)) held.Remove(KeyCode.RightArrow);
+            if (held.Contains(KeyCode.Space) && !Input.GetKey(KeyCode.Space))
+            {
+                held.Remove(KeyCode.Space);
+                jumpHeld = false;
+            }
+        }
+
         public override void Update(float dt, Rect area)
         {
+            PruneHeld();
             if (GameOver || level == null || dt <= 0f)
             {
                 return;
@@ -212,18 +231,24 @@ namespace Binguin.Feature.Arcade
                     level.Coins.RemoveAt(i);
                     coinsThisLevel++;
                     Score += 100;
+                    // 累计金币只在这里加一次（过关结算不要再加，否则双计）
                     GameComponent_BinguinArcadeProgress pg = GameComponent_BinguinArcadeProgress.Instance;
                     if (pg != null)
                     {
                         pg.Coins++;
                         if (pg.Coins >= 100)
                         {
-                            pg.Coins -= 100;
                             if (hearts < 9)
                             {
+                                pg.Coins -= 100;
                                 hearts++;
                                 Messages.Message("Binguin_Arcade_ExtraLife".Translate(),
                                     MessageTypeDefOf.PositiveEvent, false);
+                            }
+                            else
+                            {
+                                // 满命时不吞金币，折算成分数
+                                Score += 200;
                             }
                         }
                     }
@@ -411,7 +436,7 @@ namespace Binguin.Feature.Arcade
             GameComponent_BinguinArcadeProgress progress = GameComponent_BinguinArcadeProgress.Instance;
             if (progress != null)
             {
-                progress.Coins += coinsThisLevel;
+                // 金币已在拾取时累加，这里不再重复加
                 progress.PlatformerRuns++;
                 progress.ReportTime(LevelIndex, levelTime);
                 if (LevelIndex >= progress.PlatformerLevel)

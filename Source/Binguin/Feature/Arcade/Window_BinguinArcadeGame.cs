@@ -126,7 +126,7 @@ namespace Binguin.Feature.Arcade
             }
 
             // ---- 结束提示 ----
-            if (game.GameOver)
+            if (game.GameOver && !game.OwnsGameOverScreen)
             {
                 Settle();
                 Rect over = new Rect(gameArea.x + gameArea.width * 0.22f,

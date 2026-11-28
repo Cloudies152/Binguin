@@ -41,7 +41,7 @@ namespace Binguin.Feature.Arcade
                     game = new Minigame_2048();
                     break;
             }
-            game.Begin();
+            // 注意：Begin 由 Window_BinguinArcadeGame 构造器统一调用，避免二次初始化
             return game;
         }
 

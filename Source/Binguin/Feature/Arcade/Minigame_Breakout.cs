@@ -97,8 +97,17 @@ namespace Binguin.Feature.Arcade
             targetX = Mathf.Clamp01(local.x / area.width);
         }
 
+        private void PruneHeld()
+        {
+            if (held.Contains(KeyCode.A) && !Input.GetKey(KeyCode.A)) held.Remove(KeyCode.A);
+            if (held.Contains(KeyCode.D) && !Input.GetKey(KeyCode.D)) held.Remove(KeyCode.D);
+            if (held.Contains(KeyCode.LeftArrow) && !Input.GetKey(KeyCode.LeftArrow)) held.Remove(KeyCode.LeftArrow);
+            if (held.Contains(KeyCode.RightArrow) && !Input.GetKey(KeyCode.RightArrow)) held.Remove(KeyCode.RightArrow);
+        }
+
         public override void Update(float dt, Rect area)
         {
+            PruneHeld();
             if (GameOver)
             {
                 return;
@@ -159,7 +168,14 @@ namespace Binguin.Feature.Arcade
                 ballY = PaddleY - BallR;
                 vy = -Mathf.Abs(vy) * 1.01f;
                 vx += (ballX - paddleX) * 1.6f;
-                vx = Mathf.Clamp(vx, -0.85f, 0.85f);
+                // 限速：总速度不超过 0.8 屏/秒，否则低帧率下位移会超过判定带宽而穿模
+                float speed = Mathf.Sqrt(vx * vx + vy * vy);
+                if (speed > 0.80f)
+                {
+                    float k = 0.80f / speed;
+                    vx *= k;
+                    vy *= k;
+                }
             }
 
             // 砖块
