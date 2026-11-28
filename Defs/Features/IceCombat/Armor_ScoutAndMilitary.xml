@@ -127,7 +127,7 @@
     <label>冰冠</label>
     <description>冰鹅族的冠冕，美丽的冰上之王。</description>
     <graphicData>
-      <texPath>Things/Pawn/Humanlike/Apparel/Crown/Crown</texPath>
+      <texPath>Things/Pawn/Humanlike/Apparel/Binguin/IceCrown</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(0.9, 0.9)</drawSize>
     </graphicData>
@@ -170,7 +170,7 @@
         <li>UpperHead</li>
       </bodyPartGroups>
       <parentTagDef>ApparelHead</parentTagDef>
-      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Crown/Crown</wornGraphicPath>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Binguin/IceCrown</wornGraphicPath>
       <layers>
         <li>Overhead</li>
       </layers>

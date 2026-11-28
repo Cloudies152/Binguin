@@ -48,6 +48,8 @@ namespace Binguin.Feature.IceCombat
             }
             if (cachedIceBurstDef == null)
             {
+                BinguinLogUtility.WarningOnce(
+                    "冰爆 HediffDef Binguin_IceBurst 缺失，冰弹的冰爆效果不会生效", 9010001);
                 return;
             }
             Hediff hediff = pawn.health.hediffSet.GetFirstHediffOfDef(cachedIceBurstDef, false);
@@ -66,7 +68,8 @@ namespace Binguin.Feature.IceCombat
             // 叠加：已有则在同一实例上累加
             hediff.Severity += icePercent * 0.01f;
             // ★ 命中即检查：到 100% 立刻触发冻碎部位并扣除 100%（不依赖 comp tick）
-            if (hediff.Severity >= 1f - 0.001f)
+            // 一次命中可能叠超过 100%，循环扣减，避免溢出部分被丢掉
+            while (hediff.Severity >= 1f - 0.001f)
             {
                 hediff.Severity -= 1f;
                 HediffComp_BinguinIceBurst.TryDestroyRandomPart(pawn);

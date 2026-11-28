@@ -4,11 +4,11 @@
 
   冰冠技能「投掷冰块」+ 灵造冰岩（2026-09 用户需求）
   · AbilityDef Binguin_AbilityThrowIce：charges=3（可储存 3 次）、
-    cooldownTicksRange=36000（1 小时）、cooldownPerCharge=true（每次充能单独冷却
+    cooldownTicksRange=2500（1 小时）、cooldownPerCharge=true（每次充能单独冷却
     1 小时；原版 VoidTerror 同款组合）→ 目标格投出 5 块灵造冰岩（十字分布）。
   · ThingDef Binguin_SpiritIceRock（灵造冰岩）：440 耐久、不可通行、1x1、
     tickerType Rare（供 CompBinguinSpiritIce 每 250 tick 倒计时），
-    6 小时（36000 tick）后自行消融。
+    6 小时（15000 tick）后自行消融。
   · 效果类/comp 类都由 BinguinDefPatches.PatchIceCrownAbility 运行时挂载
     （XML 零自定义类型，本项目惯例）。
   · 图标：Textures/UI/Abilities/Binguin_ThrowIce.png（Tools 脚本生成的占位图）
@@ -54,8 +54,8 @@
     <label>投掷冰块</label>
     <description>向目标位置投出 5 块灵造冰岩，可储存 3 次。</description>
     <iconPath>UI/Abilities/Binguin_ThrowIce</iconPath>
-    <!-- 1 小时 = 36000 tick；每充能各自冷却（原版 VoidTerror 组合） -->
-    <cooldownTicksRange>36000~36000</cooldownTicksRange>
+    <!-- 1 小时 = 2500 tick；每充能各自冷却（原版 VoidTerror 组合） -->
+    <cooldownTicksRange>2500~2500</cooldownTicksRange>
     <charges>3</charges>
     <cooldownPerCharge>true</cooldownPerCharge>
     <writeCombatLog>true</writeCombatLog>

@@ -169,7 +169,7 @@ namespace Binguin.Feature.IceCombat
     // ==================== 灵造冰岩：6 小时后消融 ====================
     public class CompProperties_BinguinSpiritIce : CompProperties
     {
-        public int lifetimeTicks = 36000; // 6 小时
+        public int lifetimeTicks = 15000;   // 6 游戏小时（1 小时 = 2500 tick）
 
         public CompProperties_BinguinSpiritIce()
         {
@@ -298,6 +298,8 @@ namespace Binguin.Feature.IceCombat
                 AbilityDef def = DefDatabase<AbilityDef>.GetNamedSilentFail(Props.abilityDefName);
                 if (def == null)
                 {
+                    BinguinLogUtility.WarningOnce(
+                        "AbilityDef " + Props.abilityDefName + " 缺失，冰冠技能不会生效", 9010002);
                     return;
                 }
                 if (gain)

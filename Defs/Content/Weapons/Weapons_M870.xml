@@ -14,7 +14,7 @@
          · 冷却：原版 **1.25** → 这里 **1.00**（缩短 20%）
        ============================================================================ -->
   <ThingDef ParentName="BaseGunWithQuality">
-    <defName>Binguin_PumpShotgun_M870</defName>
+    <defName>Binguin_PumpShotgunM870</defName>
     <label>冰鹅泵动霰弹枪</label>
     <description>冰鹅族照着过去图纸做的泵动霰弹枪，射速比常见泵动更快一些。</description>
     <graphicData>
@@ -89,7 +89,7 @@
   </ThingDef>
 
   <RecipeDef>
-    <defName>Recipe_Binguin_PumpShotgun_M870</defName>
+    <defName>Recipe_Binguin_PumpShotgunM870</defName>
     <label>制作冰鹅泵动霰弹枪</label>
     <jobString>正在制作冰鹅泵动霰弹枪……</jobString>
     <workAmount>12000</workAmount>
@@ -117,7 +117,7 @@
       </li>
     </ingredients>
     <products>
-      <Binguin_PumpShotgun_M870>1</Binguin_PumpShotgun_M870>
+      <Binguin_PumpShotgunM870>1</Binguin_PumpShotgunM870>
     </products>
     <recipeUsers>
       <li>Binguin_MachiningTable</li>

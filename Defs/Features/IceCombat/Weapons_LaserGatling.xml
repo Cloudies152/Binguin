@@ -156,14 +156,14 @@
       <damageAmountBase>2</damageAmountBase>
       <armorPenetrationBase>0.26</armorPenetrationBase>
       <!-- ★ 射线视觉：光束从枪口外 0.5 格处连到命中点 -->
-      <beamMoteDef>Binguin_LaserBeamMote</beamMoteDef>
+      <beamMoteDef MayRequire="Ludeon.RimWorld.Odyssey">Binguin_LaserBeamMote</beamMoteDef>
       <beamStartOffset>0.5</beamStartOffset>
     </projectile>
   </ThingDef>
 
   <!-- ============ 极激光光束视觉（照抄原版 Odyssey Mote_BeamRepeaterLaser，
        纹理用原版 GraserBeam 资源——用户环境已装 Odyssey 可正常加载） ============ -->
-  <ThingDef ParentName="MoteBase">
+  <ThingDef ParentName="MoteBase" MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>Binguin_LaserBeamMote</defName>
     <thingClass>MoteDualAttached</thingClass>
     <altitudeLayer>MoteOverhead</altitudeLayer>

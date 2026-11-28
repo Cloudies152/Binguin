@@ -52,7 +52,7 @@
     <tendable>false</tendable>
     <makesAlert>false</makesAlert>
     <scenarioCanAdd>false</scenarioCanAdd>
-    <maxSeverity>1</maxSeverity>
+    <maxSeverity>2</maxSeverity>
       <comps>
       <li Class="Binguin.Feature.IceCombat.HediffCompProperties_BinguinIceBurst, Binguin"></li>
     </comps>
