@@ -212,6 +212,21 @@ namespace Binguin.Feature.Arcade
                     level.Coins.RemoveAt(i);
                     coinsThisLevel++;
                     Score += 100;
+                    GameComponent_BinguinArcadeProgress pg = GameComponent_BinguinArcadeProgress.Instance;
+                    if (pg != null)
+                    {
+                        pg.Coins++;
+                        if (pg.Coins >= 100)
+                        {
+                            pg.Coins -= 100;
+                            if (hearts < 9)
+                            {
+                                hearts++;
+                                Messages.Message("Binguin_Arcade_ExtraLife".Translate(),
+                                    MessageTypeDefOf.PositiveEvent, false);
+                            }
+                        }
+                    }
                 }
             }
 
@@ -350,8 +365,22 @@ namespace Binguin.Feature.Arcade
                 if (t == Pt.Question)
                 {
                     level.Tiles[x, ty] = Pt.Used;
-                    coinsThisLevel++;
-                    Score += 100;
+                    if (Rand.Bool)
+                    {
+                        coinsThisLevel++;
+                        Score += 100;
+                    }
+                    else
+                    {
+                        // 道具：加一条命（最多 9 条）
+                        if (hearts < 9)
+                        {
+                            hearts++;
+                        }
+                        Score += 200;
+                        Messages.Message("Binguin_Arcade_PowerUp".Translate(),
+                            MessageTypeDefOf.PositiveEvent, false);
+                    }
                     return;
                 }
             }
@@ -422,14 +451,22 @@ namespace Binguin.Feature.Arcade
                 Fill(new Rect(area.x, area.y + skyH * t, area.width, skyH / bands + 1f), c);
             }
 
-            // 远山（视差）
-            for (int i = 0; i < 8; i++)
+            // 远山（视差）：用正的取模，避免取模变负导致来回跳
+            float span = viewW + 60f;
+            float scroll = cameraX * 0.35f;
+            for (int i = 0; i < 10; i++)
             {
-                float mx = (i * 37f - cameraX * 12f) % (viewW + 40f) - 10f;
-                float mw = 14f + (i % 3) * 6f;
-                float mh = 6f + (i % 4) * 2f;
-                Fill(new Rect(area.x + mx * tile, area.y + area.height - (mh + 2f) * tile,
-                    mw * tile, mh * tile), new Color(0.22f, 0.42f, 0.44f, 0.55f));
+                float mx = (i * (span / 10f) - scroll) % span;
+                if (mx < 0f)
+                {
+                    mx += span;
+                }
+                mx -= 10f;
+                float mw = 16f + (i % 3) * 7f;
+                float mh = 7f + (i % 4) * 2f;
+                float px = Mathf.Round(area.x + mx * tile);
+                float py = Mathf.Round(area.y + area.height - (mh + 2f) * tile);
+                Fill(new Rect(px, py, mw * tile, mh * tile), new Color(0.20f, 0.38f, 0.42f, 0.55f));
             }
 
             if (level == null)
@@ -450,9 +487,10 @@ namespace Binguin.Feature.Arcade
                     {
                         continue;
                     }
-                    float sx = area.x + (x - cameraX) * tile;
-                    float sy = area.y + (PlatformerLevel.Height - 1 - y) * tile;
-                    Rect r = new Rect(sx, sy, tile + 0.6f, tile + 0.6f);
+                    float sx = Mathf.Round(area.x + (x - cameraX) * tile);
+                    float sy = Mathf.Round(area.y + (PlatformerLevel.Height - 1 - y) * tile);
+                    float span2 = Mathf.Ceil(tile) + 1f;
+                    Rect r = new Rect(sx, sy, span2, span2);
 
                     if (t == Pt.Ground)
                     {
@@ -514,8 +552,8 @@ namespace Binguin.Feature.Arcade
                 {
                     continue;
                 }
-                float sx = area.x + (c.x + 0.5f - cameraX) * tile;
-                float sy = area.y + (PlatformerLevel.Height - 1 - c.z - 0.5f) * tile;
+                float sx = Mathf.Round(area.x + (c.x + 0.5f - cameraX) * tile);
+                float sy = Mathf.Round(area.y + (PlatformerLevel.Height - c.z - 0.5f) * tile);
                 float r = tile * 0.42f;
                 Fill(new Rect(sx - r / 2f, sy - r / 2f, r, r), new Color(0.98f, 0.84f, 0.30f));
                 Fill(new Rect(sx - r * 0.18f, sy - r * 0.30f, r * 0.36f, r * 0.60f),
@@ -530,8 +568,8 @@ namespace Binguin.Feature.Arcade
                 {
                     continue;
                 }
-                float sx = area.x + (e.X - cameraX) * tile;
-                float sy = area.y + (PlatformerLevel.Height - 1 - e.Y - 0.8f) * tile;
+                float sx = Mathf.Round(area.x + (e.X - cameraX) * tile);
+                float sy = Mathf.Round(area.y + (PlatformerLevel.Height - e.Y - 0.8f) * tile);
                 if (!e.Alive)
                 {
                     if (e.Squashed && e.SquashTimer > 0f)
@@ -553,16 +591,16 @@ namespace Binguin.Feature.Arcade
 
             // 终点旗
             float gx = area.x + (level.GoalX - cameraX) * tile;
-            Fill(new Rect(gx, area.y + (PlatformerLevel.Height - 7) * tile, Mathf.Max(2f, tile * 0.10f), tile * 6f),
+            Fill(new Rect(gx, area.y + (PlatformerLevel.Height - 8f) * tile, Mathf.Max(2f, tile * 0.10f), tile * 6f),
                 new Color(0.85f, 0.9f, 1f));
-            Fill(new Rect(gx, area.y + (PlatformerLevel.Height - 7) * tile, tile * 1.5f, tile * 1.0f),
+            Fill(new Rect(gx, area.y + (PlatformerLevel.Height - 8f) * tile, tile * 1.5f, tile * 1.0f),
                 new Color(0.35f, 0.95f, 0.68f));
 
             // 玩家（小企鹅）
             if (invuln <= 0f || Mathf.Repeat(levelTime * 12f, 1f) > 0.35f)
             {
-                float sx = area.x + (px - cameraX) * tile;
-                float sy = area.y + (PlatformerLevel.Height - 1 - py - PlayerH) * tile;
+                float sx = Mathf.Round(area.x + (px - cameraX) * tile);
+                float sy = Mathf.Round(area.y + (PlatformerLevel.Height - py - PlayerH) * tile);
                 float w = PlayerW * tile, h = PlayerH * tile;
                 // 身体
                 Fill(new Rect(sx - w / 2f, sy, w, h), new Color(0.14f, 0.20f, 0.30f));

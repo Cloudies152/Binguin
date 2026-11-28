@@ -45,6 +45,7 @@ namespace Binguin.Feature.Arcade
             Rect view = new Rect(0f, 0f, outer.width - 20f, Mathf.Max(outer.height, contentH));
             Widgets.BeginScrollView(outer, ref scroll, view);
 
+            RhythmSong picked = null;
             float y = 0f;
             for (int i = 0; i < songs.Count; i++)
             {
@@ -66,13 +67,19 @@ namespace Binguin.Feature.Arcade
                 if (Widgets.ButtonText(new Rect(row.xMax - 116f, row.y + 16f, 100f, 30f),
                         "Binguin_Arcade_ChooseSong".Translate()))
                 {
-                    Find.WindowStack.Add(new Dialog_BinguinRhythmDifficulty(building, song));
-                    Close(true);
-                    return;
+                    picked = song;
+                    break;
                 }
                 y += RowH;
             }
             Widgets.EndScrollView();
+
+            if (picked != null)
+            {
+                Find.WindowStack.Add(new Dialog_BinguinRhythmDifficulty(building, picked));
+                Close(true);
+                return;
+            }
         }
     }
 }

@@ -51,6 +51,7 @@ namespace Binguin.Feature.Arcade
             Rect view = new Rect(0f, 0f, outer.width - 20f, Mathf.Max(outer.height, contentH));
             Widgets.BeginScrollView(outer, ref scroll, view);
 
+            string startKey = null;
             float y = 0f;
             for (int i = 0; i < keys.Count; i++)
             {
@@ -83,20 +84,27 @@ namespace Binguin.Feature.Arcade
                 if (Widgets.ButtonText(new Rect(row.xMax - 120f, row.y + 20f, 106f, 34f),
                         "Binguin_Arcade_Start".Translate()))
                 {
-                    if (key == "rhythm")
-                    {
-                        Find.WindowStack.Add(new Dialog_BinguinRhythmSongs(building));
-                        Close(true);
-                        return;
-                    }
-                    ArcadeMinigame game = ArcadeGames.Create(key);
-                    Find.WindowStack.Add(new Window_BinguinArcadeGame(building, game));
-                    Close(true);
-                    return;
+                    startKey = key;
+                    break;
                 }
                 y += RowH;
             }
             Widgets.EndScrollView();
+
+            if (!startKey.NullOrEmpty())
+            {
+                if (startKey == "rhythm")
+                {
+                    Find.WindowStack.Add(new Dialog_BinguinRhythmSongs(building));
+                }
+                else
+                {
+                    ArcadeMinigame game = ArcadeGames.Create(startKey);
+                    Find.WindowStack.Add(new Window_BinguinArcadeGame(building, game));
+                }
+                Close(true);
+                return;
+            }
         }
     }
 }

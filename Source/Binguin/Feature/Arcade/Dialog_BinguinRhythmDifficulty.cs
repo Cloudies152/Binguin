@@ -55,6 +55,7 @@ namespace Binguin.Feature.Arcade
             Rect view = new Rect(0f, 0f, outer.width - 20f, Mathf.Max(outer.height, charts.Count * rowH));
             Widgets.BeginScrollView(outer, ref scroll, view);
 
+            RhythmChartDef picked = null;
             float y = 0f;
             for (int i = 0; i < charts.Count; i++)
             {
@@ -83,14 +84,20 @@ namespace Binguin.Feature.Arcade
                 if (Widgets.ButtonText(new Rect(row.xMax - 116f, row.y + 14f, 100f, 30f),
                         "Binguin_Arcade_Start".Translate()))
                 {
-                    ArcadeMinigame game = new Minigame_Rhythm(def.defName);
-                    Find.WindowStack.Add(new Window_BinguinArcadeGame(building, game));
-                    Close(true);
-                    return;
+                    picked = def;
+                    break;
                 }
                 y += rowH;
             }
             Widgets.EndScrollView();
+
+            if (picked != null)
+            {
+                ArcadeMinigame game = new Minigame_Rhythm(picked.defName);
+                Find.WindowStack.Add(new Window_BinguinArcadeGame(building, game));
+                Close(true);
+                return;
+            }
 
             if (Widgets.ButtonText(new Rect(inRect.x, inRect.yMax - 46f, 130f, 34f),
                     "Binguin_Arcade_BackToSongs".Translate()))

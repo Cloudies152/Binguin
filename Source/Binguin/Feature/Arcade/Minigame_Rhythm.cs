@@ -38,6 +38,7 @@ namespace Binguin.Feature.Arcade
         private string flashText = "";
         private int combo;
         private int maxCombo;
+        private string loadError = "";
         private int judged;
         private float weightSum;
 
@@ -109,10 +110,15 @@ namespace Binguin.Feature.Arcade
             chart = DefDatabase<RhythmChartDef>.GetNamedSilentFail(chartName);
             if (chart == null)
             {
-                Binguin.Helper.BinguinLogUtility.Log(
-                    "找不到音游谱面 " + chartName, severity: 2, isDebug: false);
+                loadError = "找不到谱面：" + chartName;
+                Binguin.Helper.BinguinLogUtility.Log("找不到音游谱面 " + chartName,
+                    severity: 2, isDebug: false);
                 GameOver = true;
                 return;
+            }
+            if (chart.Notes.Count == 0)
+            {
+                loadError = "谱面没有音符：" + chartName;
             }
             List<RhythmNote> src = chart.Notes;
             for (int i = 0; i < src.Count; i++)
@@ -132,8 +138,9 @@ namespace Binguin.Feature.Arcade
             AudioClip clip = ContentFinder<AudioClip>.Get(chart.audioPath, false);
             if (clip == null)
             {
-                Binguin.Helper.BinguinLogUtility.Log(
-                    "音游音频加载失败：" + chart.audioPath, severity: 2, isDebug: false);
+                loadError = "音频加载失败：" + chart.audioPath;
+                Binguin.Helper.BinguinLogUtility.Log("音游音频加载失败：" + chart.audioPath,
+                    severity: 2, isDebug: false);
                 GameOver = true;
                 return;
             }
@@ -467,7 +474,12 @@ namespace Binguin.Feature.Arcade
             if (chart == null || (GameOver && notes.Count == 0))
             {
                 Text.Anchor = TextAnchor.MiddleCenter;
-                Widgets.Label(area, "Binguin_Arcade_Rhythm_Missing".Translate());
+                string tip = "Binguin_Arcade_Rhythm_Missing".Translate().ToString();
+                if (!loadError.NullOrEmpty())
+                {
+                    tip += "\n" + loadError;
+                }
+                Widgets.Label(area, tip);
                 Text.Anchor = TextAnchor.UpperLeft;
                 return;
             }
