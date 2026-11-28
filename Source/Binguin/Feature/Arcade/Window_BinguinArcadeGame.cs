@@ -26,6 +26,8 @@ namespace Binguin.Feature.Arcade
             forcePause = false;   // 玩小游戏时殖民地继续运行
             closeOnClickedOutside = false;
             bestAtOpen = ArcadeGames.GetBest(game.Key);
+            game.Begin();   // 关键：进窗口立刻初始化（否则音游 chart 为 null，显示「谱面或音频缺失」）
+            lastTime = Time.realtimeSinceStartup;
         }
 
         public override Vector2 InitialSize
