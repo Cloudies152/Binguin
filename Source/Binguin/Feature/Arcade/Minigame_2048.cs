@@ -122,11 +122,12 @@ namespace Binguin.Feature.Arcade
             }
             else if (key == KeyCode.UpArrow || key == KeyCode.W)
             {
-                movedThisFrame = Slide(false, false);
+                // 向上 = 往屏幕上方（y 索引变大）合并
+                movedThisFrame = Slide(false, true);
             }
             else if (key == KeyCode.DownArrow || key == KeyCode.S)
             {
-                movedThisFrame = Slide(false, true);
+                movedThisFrame = Slide(false, false);
             }
             else
             {

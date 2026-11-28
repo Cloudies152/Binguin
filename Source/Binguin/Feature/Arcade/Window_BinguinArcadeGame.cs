@@ -136,6 +136,13 @@ namespace Binguin.Feature.Arcade
 
             // ---- 底部按钮 ----
             float by = inRect.yMax - 46f;
+            // 暂停/继续殖民地（窗口会吸收输入，所以给个按钮）
+            bool paused = Find.TickManager.Paused;
+            if (Widgets.ButtonText(new Rect(inRect.xMax - 320f, by, 150f, 34f),
+                    paused ? "Binguin_Arcade_Resume".Translate() : "Binguin_Arcade_Pause".Translate()))
+            {
+                Find.TickManager.TogglePaused();
+            }
             if (Widgets.ButtonText(new Rect(inRect.x, by, 150f, 34f), "Binguin_Arcade_Restart".Translate()))
             {
                 Restart();

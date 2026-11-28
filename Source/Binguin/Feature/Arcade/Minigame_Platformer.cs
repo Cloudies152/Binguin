@@ -12,8 +12,8 @@ namespace Binguin.Feature.Arcade
     /// </summary>
     public class Minigame_Platformer : ArcadeMinigame
     {
-        private const float Gravity = 52f;
-        private const float JumpSpeed = 16.5f;
+        private const float Gravity = 48f;
+        private const float JumpSpeed = 18.5f;
         private const float MoveSpeed = 8f;
         private const float MaxFall = 34f;
         private const float PlayerW = 0.72f;

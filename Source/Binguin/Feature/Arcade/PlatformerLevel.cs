@@ -117,6 +117,10 @@ namespace Binguin.Feature.Arcade
                 while (xPos < Width - 22)
                 {
                     int kind = (chunk * 7 + Index * 3) % 6;
+                    if (chunk < 2)
+                    {
+                        kind = 0;   // 开局先给两段平地，别一上来就是墙
+                    }
                     if (Index >= 4 && kind == 0)
                     {
                         kind = 3;
@@ -199,7 +203,7 @@ namespace Binguin.Feature.Arcade
             Ground(x, len * steps + 2);
             for (int s = 0; s < steps; s++)
             {
-                int h = 2 + s;
+                int h = 2 + (s > 0 ? 1 : 0);   // 只递增一次，最高 3 格
                 for (int i = 0; i < len; i++)
                 {
                     for (int y = 2; y < 2 + h; y++)
@@ -214,7 +218,7 @@ namespace Binguin.Feature.Arcade
 
         private int ChunkPipe(int x)
         {
-            int h = 2 + Rand.Range(0, 3);
+            int h = 2 + Rand.Range(0, 2);   // 2~3 格，保证能跳上去
             Ground(x, 8);
             for (int i = 0; i < 2; i++)
             {
