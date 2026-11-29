@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Arcade UI (English). Only keys that were missing from English before 2026-11-29. -->
+  <Binguin_Arcade_Back>Back to menu</Binguin_Arcade_Back>
+  <Binguin_Arcade_BackToSongs>Back to songs</Binguin_Arcade_BackToSongs>
+  <Binguin_Arcade_Best>Best: {0}</Binguin_Arcade_Best>
+  <Binguin_Arcade_Choose>Pick a minigame:</Binguin_Arcade_Choose>
+  <Binguin_Arcade_ChooseSong>Choose</Binguin_Arcade_ChooseSong>
+  <Binguin_Arcade_Close>Close</Binguin_Arcade_Close>
+  <Binguin_Arcade_DiffHint>Choose difficulty</Binguin_Arcade_DiffHint>
+  <Binguin_Arcade_ExtraLife>100 coins! Extra life gained</Binguin_Arcade_ExtraLife>
+  <Binguin_Arcade_GameOver>Game over — {0} pts</Binguin_Arcade_GameOver>
+  <Binguin_Arcade_Key0>Lane 1</Binguin_Arcade_Key0>
+  <Binguin_Arcade_Key1>Lane 2</Binguin_Arcade_Key1>
+  <Binguin_Arcade_Key2>Lane 3</Binguin_Arcade_Key2>
+  <Binguin_Arcade_Key3>Lane 4</Binguin_Arcade_Key3>
+  <Binguin_Arcade_Keybinds>Rhythm keybinds (click a button to cycle)</Binguin_Arcade_Keybinds>
+  <Binguin_Arcade_Lives>Lives x {0}</Binguin_Arcade_Lives>
+  <Binguin_Arcade_NewBest>New record: {0} pts!</Binguin_Arcade_NewBest>
+  <Binguin_Arcade_NoPower>No power</Binguin_Arcade_NoPower>
+  <Binguin_Arcade_Offset>Timing offset {0} ms</Binguin_Arcade_Offset>
+  <Binguin_Arcade_OpenSongFolder>Open song folder</Binguin_Arcade_OpenSongFolder>
+  <Binguin_Arcade_Pause>Pause colony</Binguin_Arcade_Pause>
+  <Binguin_Arcade_Platformer_Cleared>All levels cleared!</Binguin_Arcade_Platformer_Cleared>
+  <Binguin_Arcade_Platformer_Hud>Level {0}  HP {1}  Coins {2}  Time {3}s</Binguin_Arcade_Platformer_Hud>
+  <Binguin_Arcade_Platformer_Progress>Progress: level {0} / 10 (best {1})</Binguin_Arcade_Platformer_Progress>
+  <Binguin_Arcade_Platformer_TimeMsg>Level {0} cleared in {1}s (best {2}s)</Binguin_Arcade_Platformer_TimeMsg>
+  <Binguin_Arcade_Play>Play arcade machine</Binguin_Arcade_Play>
+  <Binguin_Arcade_PlayDesc>Open the Binguin arcade machine and play a minigame.</Binguin_Arcade_PlayDesc>
+  <Binguin_Arcade_Points>Arcade points: {0}</Binguin_Arcade_Points>
+  <Binguin_Arcade_PowerUp>? block gave a power-up: +1 life</Binguin_Arcade_PowerUp>
+  <Binguin_Arcade_RescanSongs>Rescan songs</Binguin_Arcade_RescanSongs>
+  <Binguin_Arcade_Restart>Restart</Binguin_Arcade_Restart>
+  <Binguin_Arcade_Resume>Resume colony</Binguin_Arcade_Resume>
+  <Binguin_Arcade_Rhythm_Hud>Score {0}  Combo {1}  Accuracy {2}%</Binguin_Arcade_Rhythm_Hud>
+  <Binguin_Arcade_Rhythm_Missing>Chart or audio missing</Binguin_Arcade_Rhythm_Missing>
+  <Binguin_Arcade_Rhythm_Result>Finished — {0} pts  Accuracy {1}%  Max combo {2}</Binguin_Arcade_Rhythm_Result>
+  <Binguin_Arcade_ScoreLine>Score {0}  ·  Best {1}</Binguin_Arcade_ScoreLine>
+  <Binguin_Arcade_Snake_Hint>Press a direction key to start</Binguin_Arcade_Snake_Hint>
+  <Binguin_Arcade_SongFolder>Rhythm song folder (Sounds\RhythmSongs)</Binguin_Arcade_SongFolder>
+  <Binguin_Arcade_SongFolderPath>Path: </Binguin_Arcade_SongFolderPath>
+  <Binguin_Arcade_SongInfo>Length {0}s  Notes {1}</Binguin_Arcade_SongInfo>
+  <Binguin_Arcade_SongLevels>Level Lv.{0} ~ Lv.{1}</Binguin_Arcade_SongLevels>
+  <Binguin_Arcade_SongPicker>Choose a song</Binguin_Arcade_SongPicker>
+  <Binguin_Arcade_SongPickerHint>Three built-in Boss Battle difficulties plus songs you drop into the folder</Binguin_Arcade_SongPickerHint>
+  <Binguin_Arcade_SongStatus>Status: </Binguin_Arcade_SongStatus>
+  <Binguin_Arcade_Speed>Scroll speed {0}x</Binguin_Arcade_Speed>
+  <Binguin_Arcade_Start>Start</Binguin_Arcade_Start>
+  <Binguin_Arcade_Title>Binguin Arcade</Binguin_Arcade_Title>
+</LanguageData>
