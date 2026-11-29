@@ -84,11 +84,11 @@
   <!-- ============ 吃了含藻类的食物 ============ -->
   <ThoughtDef>
     <defName>Binguin_AteAlgae</defName>
-    <durationDays>1</durationDays>
+    <durationDays>0.5</durationDays>
     <stages>
       <li>
         <label>吃了藻类</label>
-        <description>那股滑腻的味道还留在嘴里。</description>
+        <description>呃呃，怎么又咸又腥还有霉味，有点恶心。</description>
         <baseMoodEffect>-2</baseMoodEffect>
       </li>
     </stages>
