@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  冰鹅族【垃圾回收商船】（2026-11-29）
+
+  用户需求：通讯台召唤、消耗 10 好感、冷却 3 天，什么垃圾都收。
+  · orbital=true  → 轨道商船，通讯台直接交易
+  · requestable=false → 不走原版「请求贸易船」
+  · stockGenerators 只放白银：这艘船只买不卖，没有白银就没法付钱
+-->
+<Defs>
+  <TraderKindDef>
+    <defName>Binguin_ScrapTrader</defName>
+    <label>垃圾回收商船</label>
+    <description>一艘专收废品的轨道货船。什么都要：尸体、腐烂物、用旧的装备、生物编码武器。不过这些只值几个铜板。</description>
+    <orbital>true</orbital>
+    <requestable>false</requestable>
+    <tradeCurrency>Silver</tradeCurrency>
+    <stockGenerators>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Silver</thingDef>
+        <countRange>4000~8000</countRange>
+      </li>
+    </stockGenerators>
+  </TraderKindDef>
+</Defs>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Binguin_ScrapTrader_Call>Call scrap hauler (-10 goodwill)</Binguin_ScrapTrader_Call>
+  <Binguin_ScrapTrader_Arrived>{0} sent a scrap hauler.</Binguin_ScrapTrader_Arrived>
+  <Binguin_ScrapTrader_NoMap>No map available</Binguin_ScrapTrader_NoMap>
+  <Binguin_ScrapTrader_NoDef>Missing TraderKindDef Binguin_ScrapTrader</Binguin_ScrapTrader_NoDef>
+  <Binguin_ScrapTrader_NoFaction>Binguin faction not found</Binguin_ScrapTrader_NoFaction>
+  <Binguin_ScrapTrader_Hostile>The Binguin are hostile and will not collect scrap</Binguin_ScrapTrader_Hostile>
+  <Binguin_ScrapTrader_Cooldown>On cooldown: {0} left</Binguin_ScrapTrader_Cooldown>
+  <Binguin_ScrapTrader_Goodwill>Not enough goodwill: {0} required</Binguin_ScrapTrader_Goodwill>
+</LanguageData>

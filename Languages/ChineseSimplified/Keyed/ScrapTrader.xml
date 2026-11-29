@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Binguin_ScrapTrader_Call>召唤垃圾回收商船（-10 好感）</Binguin_ScrapTrader_Call>
+  <Binguin_ScrapTrader_Arrived>{0} 派来了一艘垃圾回收商船。</Binguin_ScrapTrader_Arrived>
+  <Binguin_ScrapTrader_NoMap>当前地图不可用</Binguin_ScrapTrader_NoMap>
+  <Binguin_ScrapTrader_NoDef>缺少垃圾商船定义（Binguin_ScrapTrader）</Binguin_ScrapTrader_NoDef>
+  <Binguin_ScrapTrader_NoFaction>找不到冰鹅族派系</Binguin_ScrapTrader_NoFaction>
+  <Binguin_ScrapTrader_Hostile>冰鹅族与你敌对，不会来收垃圾</Binguin_ScrapTrader_Hostile>
+  <Binguin_ScrapTrader_Cooldown>冷却中：还要 {0}</Binguin_ScrapTrader_Cooldown>
+  <Binguin_ScrapTrader_Goodwill>好感不足：需要 {0} 点</Binguin_ScrapTrader_Goodwill>
+</LanguageData>
