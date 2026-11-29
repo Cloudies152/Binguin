@@ -134,7 +134,10 @@
     <researchPrerequisites>
       <li>Binguin_ResearchFrostAssault</li>
     </researchPrerequisites>
-  </ThingDef>
+      <comps>
+      <li Class="CompProperties_Biocodable" />
+    </comps>
+</ThingDef>
 
   <RecipeDef>
     <defName>Recipe_Binguin_AssaultRifle</defName>
@@ -277,7 +280,10 @@
     <researchPrerequisites>
       <li>Binguin_ResearchFrostAssault</li>
     </researchPrerequisites>
-  </ThingDef>
+      <comps>
+      <li Class="CompProperties_Biocodable" />
+    </comps>
+</ThingDef>
 
   <RecipeDef>
     <defName>Recipe_Binguin_PrecisionRifle</defName>

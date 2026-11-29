@@ -106,7 +106,10 @@
     <researchPrerequisites>
       <li>Binguin_ResearchEndlessSnow</li>
     </researchPrerequisites>
-  </ThingDef>
+      <comps>
+      <li Class="CompProperties_Biocodable" />
+    </comps>
+</ThingDef>
 
   <RecipeDef>
     <defName>Recipe_Binguin_PenguinKick</defName>

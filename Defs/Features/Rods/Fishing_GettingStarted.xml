@@ -103,7 +103,8 @@
       <li>
         <compClass>CompQuality</compClass>
       </li>
-    </comps>
+          <li Class="CompProperties_Biocodable" />
+</comps>
     <researchPrerequisites>
       <li>Binguin_ResearchAdvancedFishing</li>
     </researchPrerequisites>

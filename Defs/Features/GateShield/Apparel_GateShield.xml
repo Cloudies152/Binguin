@@ -107,7 +107,8 @@
         <startingTicksToReset>2500</startingTicksToReset>
       </li>
     <li Class="Binguin.Feature.GateShield.CompProperties_BinguinGateShieldBearer, Binguin"></li>
-    </comps>
+          <li Class="CompProperties_Biocodable" />
+</comps>
     <tradeTags>
       <li>Armor</li>
     </tradeTags>
