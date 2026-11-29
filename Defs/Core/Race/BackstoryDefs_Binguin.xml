@@ -95,7 +95,7 @@
     <slot>Childhood</slot>
     <title>冰鹅·机械小工</title>
     <titleShort>冰鹅·小工</titleShort>
-    <baseDesc>冰鹅族的机器大多是从陨石和人类残骸里拼出来的。[PAWN_nameDef] 从小拆家里的机器，装回去时总多出几个零件；奇怪的是机器还能转，[PAWN_pronoun] 也就懒得深究。</baseDesc>
+    <baseDesc>[PAWN_nameDef] 从小拆家里的机器，装回去时总多出几个零件；奇怪的是机器还能转，[PAWN_pronoun] 也就懒得深究。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
@@ -213,7 +213,7 @@
     <slot>Childhood</slot>
     <title>冰鹅·陨石拾荒童</title>
     <titleShort>冰鹅·矿童</titleShort>
-    <baseDesc>冰鹅族的孩子大多在陨石坑边长大。[PAWN_nameDef] 跟着大人捡了好几年碎块，没上过几天学。</baseDesc>
+    <baseDesc>冰鹅族的孩子大多在陨石坑边长大。[PAWN_nameDef] 跟着大人捡了好几年矿块，没上过几天学。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
@@ -303,14 +303,14 @@
     <slot>Adulthood</slot>
     <title>冰鹅·寒门盾卫</title>
     <titleShort>冰鹅·盾卫</titleShort>
-    <baseDesc>商队请得起盾卫的不多，[PAWN_nameDef] 是其中一个。盾面上的箭痕一道都没补；[PAWN_pronoun] 说每一道痕都是一条命，商队愿意多付钱，[PAWN_pronoun] 只收说好的那份。</baseDesc>
+    <baseDesc>商队请得起的盾卫不多，[PAWN_nameDef] 是其中一个。商队愿意多付钱，[PAWN_pronoun] 也只收说好的那份。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
     <skillGains>
       <Melee>4</Melee>
-      <Shooting>2</Shooting>
-      <Medicine>1</Medicine>
+      <Shooting>4</Shooting>
+      <Medicine>4</Medicine>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
@@ -318,12 +318,12 @@
     <slot>Adulthood</slot>
     <title>冰鹅·威灵炮手</title>
     <titleShort>冰鹅·炮手</titleShort>
-    <baseDesc>冰鹅族的威灵炮是从智人那里学来的。[PAWN_nameDef] 从装填手做到炮长，炮弹出膛的闷响听了几千次，炮位旁永远堆着擦炮布；[PAWN_pronoun] 说炮跟人一样，脏了就又聋又哑。</baseDesc>
+    <baseDesc>。[PAWN_nameDef] 从装填手做到炮长，炮弹出膛的闷响听了几千次。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
     <skillGains>
-      <Shooting>4</Shooting>
+      <Shooting>8</Shooting>
       <Intellectual>2</Intellectual>
     </skillGains>
   </BackstoryDef>
@@ -343,21 +343,6 @@
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
-    <defName>Binguin_BS_Adult_09</defName>
-    <slot>Adulthood</slot>
-    <title>冰鹅·渔场主</title>
-    <titleShort>冰鹅·渔场主</titleShort>
-    <baseDesc>鱼池要人盯着，水温差一点就全完。[PAWN_nameDef] 守着一池鱼，对每条鱼的来历都心里有数；[PAWN_pronoun] 从不图多，只求稳，说池子大了鱼就记不住自己是谁。</baseDesc>
-    <spawnCategories>
-      <li>BinguinAdulthood</li>
-    </spawnCategories>
-    <skillGains>
-      <Animals>3</Animals>
-      <Plants>2</Plants>
-      <Social>1</Social>
-    </skillGains>
-  </BackstoryDef>
-  <BackstoryDef>
     <defName>Binguin_BS_Adult_10</defName>
     <slot>Adulthood</slot>
     <title>冰鹅·极光测绘师</title>
@@ -372,41 +357,11 @@
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
-    <defName>Binguin_BS_Adult_11</defName>
-    <slot>Adulthood</slot>
-    <title>冰鹅·雪原斥候</title>
-    <titleShort>冰鹅·斥候</titleShort>
-    <baseDesc>霜牙的动向要有人盯着。[PAWN_nameDef] 常年趴在雪线附近，能一整天不动；带回来的情报只有事实，没有猜测——[PAWN_pronoun] 说猜测会害死人。</baseDesc>
-    <spawnCategories>
-      <li>BinguinAdulthood</li>
-    </spawnCategories>
-    <skillGains>
-      <Shooting>3</Shooting>
-      <Animals>2</Animals>
-      <Intellectual>1</Intellectual>
-    </skillGains>
-  </BackstoryDef>
-  <BackstoryDef>
-    <defName>Binguin_BS_Adult_12</defName>
-    <slot>Adulthood</slot>
-    <title>冰鹅·破冰船长</title>
-    <titleShort>冰鹅·船长</titleShort>
-    <baseDesc>破冰船不多，船长更少。[PAWN_nameDef] 在浮冰间走的是最险的那几条航道；[PAWN_pronoun] 从不下「没事」这种命令，船员怕 [PAWN_pronoun] 的沉默胜过怕暴风雪。</baseDesc>
-    <spawnCategories>
-      <li>BinguinAdulthood</li>
-    </spawnCategories>
-    <skillGains>
-      <Construction>3</Construction>
-      <Intellectual>3</Intellectual>
-      <Social>1</Social>
-    </skillGains>
-  </BackstoryDef>
-  <BackstoryDef>
     <defName>Binguin_BS_Adult_13</defName>
     <slot>Adulthood</slot>
     <title>冰鹅·冰原医生</title>
     <titleShort>冰鹅·医生</titleShort>
-    <baseDesc>雪原上没有医院，只有走路的医生。[PAWN_nameDef] 的药箱里一半是药，一半是酒；[PAWN_pronoun] 救过霜牙的人，也被霜牙救过。</baseDesc>
+    <baseDesc>雪原上没有医院，只有走路的医生。[PAWN_pronoun] 救过霜牙的人，也被霜牙救过。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
@@ -417,175 +372,17 @@
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
-    <defName>Binguin_BS_Adult_14</defName>
-    <slot>Adulthood</slot>
-    <title>冰鹅·机械装配师</title>
-    <titleShort>冰鹅·装配师</titleShort>
-    <baseDesc>冰鹅族的机器一半是捡来的，一半是拼出来的。[PAWN_nameDef] 守着装配台，听声音就能判断哪颗齿轮要换；工台上那排拆坏的零件，都是年轻时的学费。</baseDesc>
-    <spawnCategories>
-      <li>BinguinAdulthood</li>
-    </spawnCategories>
-    <skillGains>
-      <Crafting>4</Crafting>
-      <Intellectual>2</Intellectual>
-    </skillGains>
-  </BackstoryDef>
-  <BackstoryDef>
-    <defName>Binguin_BS_Adult_15</defName>
-    <slot>Adulthood</slot>
-    <title>冰鹅·街头乐手</title>
-    <titleShort>冰鹅·乐手</titleShort>
-    <baseDesc>年轻人把长调混进电子音，老一辈听不惯。[PAWN_nameDef] 在街机旁边弹边唱，听众一半是来打游戏的；[PAWN_pronoun] 说音乐跟街机一样，输了可以再来一局。</baseDesc>
-    <spawnCategories>
-      <li>BinguinAdulthood</li>
-    </spawnCategories>
-    <skillGains>
-      <Artistic>3</Artistic>
-      <Social>3</Social>
-    </skillGains>
-  </BackstoryDef>
-  <BackstoryDef>
-    <defName>Binguin_BS_Adult_16</defName>
-    <slot>Adulthood</slot>
-    <title>冰鹅·演唱会主办</title>
-    <titleShort>冰鹅·主办</titleShort>
-    <baseDesc>演唱会是大事，办砸了要记一辈子。[PAWN_nameDef] 常年替人张罗场子，本子上记着每个乐手的忌讳；[PAWN_pronoun] 说一场演出，成在没人看见的地方。</baseDesc>
-    <spawnCategories>
-      <li>BinguinAdulthood</li>
-    </spawnCategories>
-    <skillGains>
-      <Social>4</Social>
-      <Artistic>2</Artistic>
-      <Intellectual>1</Intellectual>
-    </skillGains>
-  </BackstoryDef>
-  <BackstoryDef>
-    <defName>Binguin_BS_Adult_17</defName>
-    <slot>Adulthood</slot>
-    <title>冰鹅·外交信使</title>
-    <titleShort>冰鹅·信使</titleShort>
-    <baseDesc>边缘世界的派系各有脾气。[PAWN_nameDef] 跑遍了各家的门路，记得每个派系讨厌什么称呼。记性救过两次谈判，也害 [PAWN_pronoun] 被赶出过一次会场；[PAWN_pronoun] 说这行记住的越多越难装傻。</baseDesc>
-    <spawnCategories>
-      <li>BinguinAdulthood</li>
-    </spawnCategories>
-    <skillGains>
-      <Social>4</Social>
-      <Intellectual>2</Intellectual>
-    </skillGains>
-  </BackstoryDef>
-  <BackstoryDef>
-    <defName>Binguin_BS_Adult_18</defName>
-    <slot>Adulthood</slot>
-    <title>冰鹅·冰窖管理员</title>
-    <titleShort>冰鹅·窖管</titleShort>
-    <baseDesc>口粮按人头算，也按冰窖算。[PAWN_nameDef] 每天清点一次，一次盘点就能发现少了三条鱼；账本上从不写「损耗」，只写「去向」。</baseDesc>
-    <spawnCategories>
-      <li>BinguinAdulthood</li>
-    </spawnCategories>
-    <skillGains>
-      <Cooking>3</Cooking>
-      <Intellectual>2</Intellectual>
-      <Social>1</Social>
-    </skillGains>
-  </BackstoryDef>
-  <BackstoryDef>
     <defName>Binguin_BS_Adult_19</defName>
     <slot>Adulthood</slot>
     <title>冰鹅·海藻养殖师</title>
     <titleShort>冰鹅·农夫</titleShort>
-    <baseDesc>藻田是母星留下的老手艺。[PAWN_nameDef] 下水比上岸多，双手一年四季都泡得发白；[PAWN_pronoun] 说藻田记仇，你糊弄它一季，它饿你一年。</baseDesc>
+    <baseDesc>藻田是母星留下的老手艺。[PAWN_nameDef] 就是这个手艺的传承人。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
     <skillGains>
-      <Plants>4</Plants>
+      <Plants>7</Plants>
       <Cooking>1</Cooking>
-    </skillGains>
-  </BackstoryDef>
-  <BackstoryDef>
-    <defName>Binguin_BS_Adult_20</defName>
-    <slot>Adulthood</slot>
-    <title>冰鹅·渔网编织师</title>
-    <titleShort>冰鹅·织网师</titleShort>
-    <baseDesc>网破了要有人补，也要有人织新的。[PAWN_nameDef] 织的网连冰湖里最大的鱼都挣不脱；织网时嘴里总哼着同一支小调，哼完一遍网也正好收边。</baseDesc>
-    <spawnCategories>
-      <li>BinguinAdulthood</li>
-    </spawnCategories>
-    <skillGains>
-      <Crafting>3</Crafting>
-      <Animals>2</Animals>
-    </skillGains>
-  </BackstoryDef>
-  <BackstoryDef>
-    <defName>Binguin_BS_Adult_21</defName>
-    <slot>Adulthood</slot>
-    <title>冰鹅·雪橇犬训练师</title>
-    <titleShort>冰鹅·训练师</titleShort>
-    <baseDesc>犬队认人，不认命令。[PAWN_nameDef] 从喂食的杂役做起，如今犬队只认 [PAWN_pronoun] 的口哨；训狗从不打骂，只反复做同一件事。</baseDesc>
-    <spawnCategories>
-      <li>BinguinAdulthood</li>
-    </spawnCategories>
-    <skillGains>
-      <Animals>4</Animals>
-      <Melee>1</Melee>
-    </skillGains>
-  </BackstoryDef>
-  <BackstoryDef>
-    <defName>Binguin_BS_Adult_22</defName>
-    <slot>Adulthood</slot>
-    <title>冰鹅·寒地铁匠</title>
-    <titleShort>冰鹅·铁匠</titleShort>
-    <baseDesc>寒铁来自陨石，打起来比普通钢铁费劲。[PAWN_nameDef] 的炉子从不熄火，铺子里最贵的一件，是第一次独立打的废刀。</baseDesc>
-    <spawnCategories>
-      <li>BinguinAdulthood</li>
-    </spawnCategories>
-    <skillGains>
-      <Crafting>4</Crafting>
-      <Melee>2</Melee>
-    </skillGains>
-  </BackstoryDef>
-  <BackstoryDef>
-    <defName>Binguin_BS_Adult_23</defName>
-    <slot>Adulthood</slot>
-    <title>冰鹅·冰面走私客</title>
-    <titleShort>冰鹅·走私客</titleShort>
-    <baseDesc>冰面上没有关卡，只有巡逻队。[PAWN_nameDef] 摸索出一条连巡逻队都摸不清的路线；[PAWN_pronoun] 只运冻不住的货，也只接不害人的单。</baseDesc>
-    <spawnCategories>
-      <li>BinguinAdulthood</li>
-    </spawnCategories>
-    <skillGains>
-      <Social>3</Social>
-      <Intellectual>2</Intellectual>
-      <Shooting>1</Shooting>
-    </skillGains>
-  </BackstoryDef>
-  <BackstoryDef>
-    <defName>Binguin_BS_Adult_24</defName>
-    <slot>Adulthood</slot>
-    <title>冰鹅·雪原向导</title>
-    <titleShort>冰鹅·向导</titleShort>
-    <baseDesc>雪原能吞人，也能养活人。[PAWN_nameDef] 带过的客人，从没冻掉过一根手指；走到一半总回头问一句「还走得动吗」。</baseDesc>
-    <spawnCategories>
-      <li>BinguinAdulthood</li>
-    </spawnCategories>
-    <skillGains>
-      <Animals>3</Animals>
-      <Intellectual>2</Intellectual>
-      <Shooting>1</Shooting>
-    </skillGains>
-  </BackstoryDef>
-  <BackstoryDef>
-    <defName>Binguin_BS_Adult_25</defName>
-    <slot>Adulthood</slot>
-    <title>冰鹅·陨石矿工</title>
-    <titleShort>冰鹅·矿工</titleShort>
-    <baseDesc>冰鹅族没有矿脉，只有陨石坑。[PAWN_nameDef] 常年泡在坑底，矿灯从没在塌方前熄灭过；[PAWN_pronoun] 认得每一种冰裂的声音，也只带肯戴安全帽的徒弟。</baseDesc>
-    <spawnCategories>
-      <li>BinguinAdulthood</li>
-    </spawnCategories>
-    <skillGains>
-      <Mining>4</Mining>
-      <Construction>2</Construction>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
@@ -651,7 +448,7 @@
     <slot>Adulthood</slot>
     <title>冰鹅·吟游诗人</title>
     <titleShort>冰鹅·诗人</titleShort>
-    <baseDesc>冰鹅族的长调没有词，史诗却有。[PAWN_nameDef] 的琴声比剑更有名；曲子里一半是自己编的，有人问哪些是真的，[PAWN_pronoun] 说愿意信的就是真的。</baseDesc>
+    <baseDesc>[PAWN_nameDef] 的歌声比传说中的剑更有名。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
@@ -1134,6 +931,20 @@
     </spawnCategories>
     <skillGains>
       <Artistic>4</Artistic>
+    </skillGains>
+  </BackstoryDef>
+  <BackstoryDef>
+    <defName>Binguin_BS_Adult_56</defName>
+    <slot>Adulthood</slot>
+    <title>冰鹅·伪装大师</title>
+    <titleShort>冰鹅·伪装大师</titleShort>
+    <baseDesc>不知道为什么，[PAWN_nameDef] 可以模仿其他种族的模样，虽然看起来有点滑稽搞笑，但如果不仔细观察的话，你可能会认为 [PAWN_nameDef] 模仿的样子和其他种族没什么区别。</baseDesc>
+    <spawnCategories>
+      <li>BinguinAdulthood</li>
+    </spawnCategories>
+    <skillGains>
+      <Social>2</Social>
+      <Artistic>3</Artistic>
     </skillGains>
   </BackstoryDef>
 </Defs>
