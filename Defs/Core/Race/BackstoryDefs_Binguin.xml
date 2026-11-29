@@ -903,8 +903,9 @@
     <titleShort>冰鹅·老大</titleShort>
     <baseDesc>冰鹅族老大，冰河特工四人组首领，必杀是无敌铁头功。</baseDesc>
     <spawnCategories>
-      <li>BinguinAdulthood</li>
+      <li>BinguinMadagascar</li>
     </spawnCategories>
+    <shuffleable>false</shuffleable>
     <skillGains>
       <Melee>10</Melee>
       <Social>10</Social>
@@ -923,8 +924,9 @@
     <titleShort>冰鹅·瑞哥</titleShort>
     <baseDesc>冰鹅族瑞哥，冰河特工四人组的点子大王，没有他解决不了的难题。</baseDesc>
     <spawnCategories>
-      <li>BinguinAdulthood</li>
+      <li>BinguinMadagascar</li>
     </spawnCategories>
+    <shuffleable>false</shuffleable>
     <skillGains>
       <Intellectual>10</Intellectual>
       <Crafting>5</Crafting>
@@ -942,8 +944,9 @@
     <titleShort>冰鹅·科沃斯基</titleShort>
     <baseDesc>冰鹅族科沃斯基，冰河特工四人组的百宝箱，你永远不知道他能从嘴里掏出什么东西。</baseDesc>
     <spawnCategories>
-      <li>BinguinAdulthood</li>
+      <li>BinguinMadagascar</li>
     </spawnCategories>
+    <shuffleable>false</shuffleable>
     <skillGains>
       <Crafting>10</Crafting>
       <Construction>10</Construction>
@@ -961,21 +964,14 @@
     <titleShort>冰鹅·菜鸟</titleShort>
     <baseDesc>冰鹅族菜鸟，冰河特工四人组的新人，毫无疑问的潜力非凡（目前还是潜力）。</baseDesc>
     <spawnCategories>
-      <li>BinguinAdulthood</li>
+      <li>BinguinMadagascar</li>
     </spawnCategories>
-        <skillGains>
+    <shuffleable>false</shuffleable>
+    <skillGains>
       <Shooting>4</Shooting>
       <Melee>4</Melee>
       <Construction>4</Construction>
       <Mining>4</Mining>
-      <Cooking>4</Cooking>
-      <Plants>4</Plants>
-      <Animals>4</Animals>
-      <Crafting>4</Crafting>
-      <Artistic>4</Artistic>
-      <Intellectual>4</Intellectual>
-      <Medicine>4</Medicine>
-      <Social>4</Social>
     </skillGains>
     <forcedTraits>
       <li>
