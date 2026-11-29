@@ -968,14 +968,6 @@
       <Melee>4</Melee>
       <Construction>4</Construction>
       <Mining>4</Mining>
-      <Cooking>4</Cooking>
-      <Plants>4</Plants>
-      <Animals>4</Animals>
-      <Crafting>4</Crafting>
-      <Artistic>4</Artistic>
-      <Intellectual>4</Intellectual>
-      <Medicine>4</Medicine>
-      <Social>4</Social>
     </skillGains>
     <forcedTraits>
       <li>
@@ -1136,6 +1128,21 @@
     </spawnCategories>
     <skillGains>
       <Plants>4</Plants>
+      <Intellectual>4</Intellectual>
+    </skillGains>
+  </BackstoryDef>
+  <BackstoryDef>
+    <defName>Binguin_BS_Child_35</defName>
+    <slot>Childhood</slot>
+    <title>冰鹅·哭哭企鹅</title>
+    <titleShort>冰鹅·哭哭</titleShort>
+    <baseDesc>[PAWN_nameDef] 自幼对外界反应敏感，情绪细腻易感，动不动就哭哭。</baseDesc>
+    <spawnCategories>
+      <li>BinguinChildhood</li>
+    </spawnCategories>
+    <skillGains>
+      <Social>-2</Social>
+      <Animals>-2</Animals>
       <Intellectual>4</Intellectual>
     </skillGains>
   </BackstoryDef>
