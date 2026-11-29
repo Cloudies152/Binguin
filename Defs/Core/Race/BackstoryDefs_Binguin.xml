@@ -1024,7 +1024,7 @@
     <slot>Adulthood</slot>
     <title>冰鹅·摇滚巨星</title>
     <titleShort>冰鹅·摇滚巨星</titleShort>
-    <baseDesc>[PAWN_pronoun] 在舞台上的样子让一些人不安。[PAWN_pronoun] 穿着不知从哪个废弃剧院里捡来的天鹅绒外套，在聚光灯下昂着头徘徊，也许 [PAWN_pronoun] 是整个星系唯一一个知道怎么让几千人同时闭嘴又同时尖叫的人。
+    <baseDesc>[PAWN_pronoun] 在舞台上的样子让一些人不安。[PAWN_pronoun] 穿着不知从哪个废弃剧院里捡来的天鹅绒外套，手里攥着半截断掉的麦克风架，在聚光灯下昂着头徘徊。台下 [PAWN_pronoun] 是圈子里出了名的不爱说话，一上台就换了一种嗓子，能从同一个喉咙里唱出四个人的声部。也许 [PAWN_pronoun] 是整个星系唯一一个知道怎么让几千人同时闭嘴又同时尖叫的人。家里养着一群猫，它们只肯在 [PAWN_pronoun] 开嗓时安静下来。
 
 在宇宙的中心奏响狂想曲吧。</baseDesc>
     <spawnCategories>
