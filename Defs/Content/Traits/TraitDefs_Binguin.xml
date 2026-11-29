@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  冰鹅族专属特质（2026-11-29）
+
+  来自马达加斯加：冰河特工四人组的锁定特质。
+  用户设定：承伤 -50%、移速 +0.4、瞄准时间 -50%。
+  描述原文：「母星根本没有这种地方！」
+-->
+<Defs>
+  <TraitDef>
+    <defName>Binguin_Madagascar</defName>
+    <label>来自马达加斯加</label>
+    <description>母星根本没有这种地方！</description>
+    <commonality>0</commonality>
+    <degreeDatas>
+      <li>
+        <degree>0</degree>
+        <label>来自马达加斯加</label>
+        <description>母星根本没有这种地方！</description>
+        <statFactors>
+          <IncomingDamageFactor>0.5</IncomingDamageFactor>
+          <AimingDelayFactor>0.5</AimingDelayFactor>
+        </statFactors>
+        <statOffsets>
+          <MoveSpeed>0.4</MoveSpeed>
+        </statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+</Defs>
