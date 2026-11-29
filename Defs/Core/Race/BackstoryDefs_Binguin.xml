@@ -1108,4 +1108,21 @@
       <Intellectual>3</Intellectual>
     </skillGains>
   </BackstoryDef>
+  <BackstoryDef>
+    <defName>Binguin_BS_Adult_43</defName>
+    <slot>Adulthood</slot>
+    <title>冰鹅·不知情的企鹅饲养员</title>
+    <titleShort>冰鹅·饲养员</titleShort>
+    <baseDesc>[PAWN_nameDef] 是一位为某座动物园打工的冰鹅，[PAWN_pronoun] 一直以为自己是在照顾企鹅，但实际上这家动物园是一家伪装成动物园的黑心养殖场，专门为某些对企鹅有着过度迷恋的病娇冰鹅提供企鹅肉。</baseDesc>
+    <spawnCategories>
+      <li>BinguinAdulthood</li>
+    </spawnCategories>
+    <skillGains>
+      <Animals>8</Animals>
+      <Cooking>4</Cooking>
+    </skillGains>
+    <workDisables>
+      <li>Intellectual</li>
+    </workDisables>
+  </BackstoryDef>
 </Defs>
