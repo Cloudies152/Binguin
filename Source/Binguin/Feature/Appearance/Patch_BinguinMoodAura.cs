@@ -127,15 +127,26 @@ namespace Binguin.Feature.Appearance
                     float s5 = Hash01(id, i * 7 + 5);
                     float s6 = Hash01(id, i * 7 + 6);
 
-                    // 绕小人缓慢旋转
-                    float angle = i * Mathf.PI * 2f / count
-                        + t * (0.18f + 0.12f * s1)
-                        + s2 * 0.5f;
-                    float radius = 0.62f + 0.32f * s3;
+                    // 水平位置固定在小人四周（缓慢左右轻摆）
+                    float angle = i * Mathf.PI * 2f / count + s2 * 0.6f
+                        + Mathf.Sin(t * 0.6f + i) * 0.06f;
+                    float radius = 0.58f + 0.30f * s3;
 
-                    // 高度上下飘
-                    float bob = Mathf.Sin(t * (0.9f + 0.6f * s4) + i * 1.7f) * 0.10f;
-                    float y = 0.45f + 1.15f * s5 + bob;
+                    // ★ 从脚下升起、到头顶消散：高度随时间循环上升
+                    float speed = 0.35f + 0.45f * s4;
+                    float span = 2.15f;
+                    float rise = (t * speed + s5 * span) % span;
+                    float y = 0.05f + rise;
+
+                    // 底部淡入、顶部淡出
+                    float fadeIn = Mathf.Clamp01(rise / 0.22f);
+                    float fadeOut = Mathf.Clamp01((span - rise) / 0.45f);
+                    float dashAlpha = Mathf.Min(fadeIn, fadeOut);
+                    if (dashAlpha <= 0.01f)
+                    {
+                        continue;
+                    }
+                    float a2 = Mathf.Clamp01(alpha * dashAlpha);
 
                     float w = 0.045f + 0.045f * s6;
                     float h = 0.18f + 0.30f * Hash01(id, i * 7 + 7);
@@ -145,7 +156,7 @@ namespace Binguin.Feature.Appearance
 
                     bool red = (i % 2 == 0);
                     Material mat = red ? DashRed : DashDark;
-                    mat.color = new Color(mat.color.r, mat.color.g, mat.color.b, alpha);
+                    mat.color = new Color(mat.color.r, mat.color.g, mat.color.b, a2);
 
                     Matrix4x4 matrix = Matrix4x4.TRS(pos, Quaternion.Euler(0f, camYaw, 0f),
                         new Vector3(w, h, 1f));
