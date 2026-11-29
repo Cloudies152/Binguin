@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Binguin_Aid_Call>请求冰鹅族军事支援</Binguin_Aid_Call>
+  <Binguin_Aid_Title>选择支援小队</Binguin_Aid_Title>
+  <Binguin_Aid_Melee>近战支援小队</Binguin_Aid_Melee>
+  <Binguin_Aid_Ranged>远程支援小队</Binguin_Aid_Ranged>
+  <Binguin_Aid_Mixed>综合支援小队</Binguin_Aid_Mixed>
+  <Binguin_Aid_Raid>突袭小队</Binguin_Aid_Raid>
+  <Binguin_Aid_Ultimate>终极防卫小队</Binguin_Aid_Ultimate>
+  <Binguin_Aid_People>人</Binguin_Aid_People>
+  <Binguin_Aid_NoFaction>找不到冰鹅族派系</Binguin_Aid_NoFaction>
+  <Binguin_Aid_Hostile>冰鹅族与你敌对</Binguin_Aid_Hostile>
+  <Binguin_Aid_AlreadyHere>已有支援小队在场</Binguin_Aid_AlreadyHere>
+  <Binguin_Aid_Cooldown>冷却中：还要 {0}</Binguin_Aid_Cooldown>
+  <Binguin_Aid_Goodwill>好感不足：需要 {0} 点</Binguin_Aid_Goodwill>
+  <Binguin_Aid_NoPawnKind>缺少支援小队 PawnKind（Binguin_Scout）</Binguin_Aid_NoPawnKind>
+  <Binguin_Aid_Arrived>{0} 名 {1} 支援小队已空降</Binguin_Aid_Arrived>
+  <Binguin_Aid_Returned>{0} 已离场，返还 5 好感</Binguin_Aid_Returned>
+  <Binguin_Aid_Leaving>支援时间结束，小队开始撤离</Binguin_Aid_Leaving>
+</LanguageData>

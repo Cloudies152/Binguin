@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Binguin_Aid_Call>Request Binguin military aid</Binguin_Aid_Call>
+  <Binguin_Aid_Title>Choose a support squad</Binguin_Aid_Title>
+  <Binguin_Aid_Melee>Melee support squad</Binguin_Aid_Melee>
+  <Binguin_Aid_Ranged>Ranged support squad</Binguin_Aid_Ranged>
+  <Binguin_Aid_Mixed>Mixed support squad</Binguin_Aid_Mixed>
+  <Binguin_Aid_Raid>Raid squad</Binguin_Aid_Raid>
+  <Binguin_Aid_Ultimate>Ultimate defense squad</Binguin_Aid_Ultimate>
+  <Binguin_Aid_People>people</Binguin_Aid_People>
+  <Binguin_Aid_NoFaction>Binguin faction not found</Binguin_Aid_NoFaction>
+  <Binguin_Aid_Hostile>The Binguin are hostile to you</Binguin_Aid_Hostile>
+  <Binguin_Aid_AlreadyHere>A support squad is already present</Binguin_Aid_AlreadyHere>
+  <Binguin_Aid_Cooldown>On cooldown: {0} left</Binguin_Aid_Cooldown>
+  <Binguin_Aid_Goodwill>Not enough goodwill: {0} required</Binguin_Aid_Goodwill>
+  <Binguin_Aid_NoPawnKind>Missing PawnKind Binguin_Scout</Binguin_Aid_NoPawnKind>
+  <Binguin_Aid_Arrived>{0} {1} support troops have dropped in</Binguin_Aid_Arrived>
+  <Binguin_Aid_Returned>{0} left the map; 5 goodwill refunded</Binguin_Aid_Returned>
+  <Binguin_Aid_Leaving>The support period ended; the squad is leaving</Binguin_Aid_Leaving>
+</LanguageData>
