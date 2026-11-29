@@ -106,6 +106,11 @@ namespace Binguin.Feature.Appearance
                 {
                     return;
                 }
+                // ★ 用户要求：征召状态下不画特效，避免遮挡操作
+                if (pawn.Drafted)
+                {
+                    return;
+                }
                 if (pawn.needs == null || pawn.needs.mood == null)
                 {
                     return;
