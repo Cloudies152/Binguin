@@ -1024,13 +1024,20 @@
     <slot>Adulthood</slot>
     <title>冰鹅·摇滚巨星</title>
     <titleShort>冰鹅·摇滚巨星</titleShort>
-    <baseDesc>[PAWN_nameDef] 给自己改过名字，也给乐队设计过纹章；领口开到场灯都嫌晃眼，半截麦克风举得像一把剑。写歌时 [PAWN_pronoun] 从不听劝，硬把歌剧、合唱和摇滚塞进同一首里，录完最后一段高音，棚里半天没人说话。棚里还养着一群猫，据说它们只肯在 [PAWN_pronoun] 开嗓时安静下来。</baseDesc>
+    <baseDesc>[PAWN_pronoun] 在舞台上的样子让一些人不安。[PAWN_pronoun] 穿着不知从哪个废弃剧院里捡来的天鹅绒外套，在聚光灯下昂着头徘徊，也许 [PAWN_pronoun] 是整个星系唯一一个知道怎么让几千人同时闭嘴又同时尖叫的人。
+
+在宇宙的中心奏响狂想曲吧。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
     <skillGains>
       <Artistic>9</Artistic>
-      <Social>6</Social>
+      <Social>5</Social>
     </skillGains>
+    <forcedTraits>
+      <li>
+        <Industriousness>2</Industriousness>
+      </li>
+    </forcedTraits>
   </BackstoryDef>
 </Defs>
