@@ -961,4 +961,19 @@
       <Shooting>5</Shooting>
     </skillGains>
   </BackstoryDef>
+  <BackstoryDef>
+    <defName>Binguin_BS_Adult_58</defName>
+    <slot>Adulthood</slot>
+    <title>冰鹅·霜牙领袖？</title>
+    <titleShort>冰鹅·霜牙领袖</titleShort>
+    <baseDesc>经常在米兰广场倒挂金钩的同学都知道……</baseDesc>
+    <spawnCategories>
+      <li>BinguinAdulthood</li>
+    </spawnCategories>
+    <skillGains>
+      <Social>2</Social>
+      <Shooting>2</Shooting>
+      <Intellectual>-2</Intellectual>
+    </skillGains>
+  </BackstoryDef>
 </Defs>
