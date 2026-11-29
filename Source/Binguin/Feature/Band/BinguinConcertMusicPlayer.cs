@@ -13,6 +13,13 @@ namespace Binguin.Feature.Band
         private SongDef playingMusic;
         private float fallbackEndsAt = -1f;
 
+        // ★ 2026-11-29：Find.MusicManagerPlay 每帧为 null 时原来会无限重试同一首
+        //   （游戏刚启动/音乐关闭等场景下歌单卡死）。累计连续 null 帧数，
+        //   超过阈值就跳过当前曲目并只警告一次。
+        private const int ManagerNullSkipFrames = 30;
+        private int managerNullFrames;
+        private const int ManagerNullWarningKey = 2804000;
+
         public void ExposeData()
         {
             Scribe_Values.Look(ref songIndex, "songIndex");
@@ -24,9 +31,17 @@ namespace Binguin.Feature.Band
         {
             if (playlist == null || playlist.songs.NullOrEmpty()) return true;
             MusicManagerPlay manager = Find.MusicManagerPlay;
+            if (manager != null) managerNullFrames = 0;
+            else managerNullFrames++;
             if (playingMusic != null)
             {
-                if (manager == null) return false;
+                if (manager == null)
+                {
+                    // 管理器连续多帧拿不到：曲目已无法跟踪完成状态，跳过它。
+                    if (!ManagerNullTimedOut()) return false;
+                    SkipCurrentSong(playlist);
+                    return songIndex >= playlist.songs.Count;
+                }
                 if (manager.CurrentSong == playingMusic && manager.IsPlaying) return false;
                 playingMusic = null;
                 songIndex++;
@@ -47,7 +62,13 @@ namespace Binguin.Feature.Band
                     : DefDatabase<SongDef>.GetNamedSilentFail(song.musicDef);
                 if (music != null && music.clip != null)
                 {
-                    if (manager == null) return false; // 音乐管理器尚未就绪，不消耗曲目。
+                    if (manager == null)
+                    {
+                        // 音乐管理器尚未就绪时先不消耗曲目；连续超时后跳过，避免每帧重试同一首。
+                        if (!ManagerNullTimedOut()) return false;
+                        SkipCurrentSong(playlist);
+                        return songIndex >= playlist.songs.Count;
+                    }
                     manager.ForcePlaySong(music, false); // false：尊重玩家音乐音量。
                     playingMusic = music;
                     BinguinLogUtility.Log("演唱会背景音乐：" + music.defName, isDebug: false);
@@ -75,6 +96,27 @@ namespace Binguin.Feature.Band
             }
             songIndex++;
             return false;
+        }
+
+        // MusicManagerPlay 是否已连续 null 到达阈值；达到时清零计数，由调用方跳过曲目。
+        private bool ManagerNullTimedOut()
+        {
+            if (managerNullFrames < ManagerNullSkipFrames) return false;
+            managerNullFrames = 0;
+            return true;
+        }
+
+        // 跳过当前曲目（清掉播放标记 + songIndex++），并按 Verse 的 key 去重只警告一次。
+        private void SkipCurrentSong(BinguinConcertBooking playlist)
+        {
+            Binguin_SongDef song = (playlist.songs != null && songIndex < playlist.songs.Count)
+                ? playlist.songs[songIndex] : null;
+            string label = song != null ? song.defName : ("#" + songIndex.ToString());
+            playingMusic = null;
+            fallbackEndsAt = -1f;
+            songIndex++;
+            BinguinLogUtility.WarningOnce("音乐管理器长时间不可用，跳过曲目 " + label + "。",
+                ManagerNullWarningKey);
         }
     }
 }

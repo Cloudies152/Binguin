@@ -34,6 +34,11 @@
   <!-- ══════ ① 仪式行为：角色槽 + 阶段（保留，不自动实例化，安全）══════ -->
   <RitualBehaviorDef MayRequire="Ludeon.RimWorld.Ideology">
     <defName>BinguinConcert</defName>
+    <!-- ★ 2026-11-29：补上**具体** workerClass（顶部事故记录的整改项①）。
+         留空时 Precept_Ritual 的 behaviorWorker 为 null，ShouldShowGizmo() 直接 NRE
+         ⇒ 全图 gizmo 消失。本类是 no-op 占位（演出逻辑仍走自建窗口），
+         见 Source/Binguin/Feature/Band/RitualBehaviorWorker_BinguinConcert.cs。 -->
+    <workerClass>Binguin.Feature.Band.RitualBehaviorWorker_BinguinConcert, Binguin</workerClass>
     <!-- -1 = 不受仪式时长机制限制（时长由我们自己的曲目总和控制） -->
     <durationTicks>-1</durationTicks>
     <spectatorsLabel>观众</spectatorsLabel>

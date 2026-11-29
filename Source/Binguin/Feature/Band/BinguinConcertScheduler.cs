@@ -245,6 +245,14 @@ namespace Binguin.Feature.Band
         /// <summary>当前预约（null = 没有）。</summary>
         public BinguinConcertBooking booking;
 
+        /// <summary>
+        /// ★ 2026-11-29：上一次执行"演出中维护"（重派奏乐/观看 job）的 tick。
+        ///   原来用 `TicksGame % 250 == 0` 判定，但外层 tick 已按 %60 过滤，
+        ///   两者只在公倍数 1500 tick 才同时成立 ⇒ 维护实际约 6 秒多才跑一次。
+        ///   改成"距上次执行 &gt;=250 tick 就跑"，并且存盘（读档后不重置节奏）。
+        /// </summary>
+        private int crowdMaintainTick = -999999;
+
         /// <summary>有没有一场还没办的预约。</summary>
         public bool HasBooking
         {
@@ -299,6 +307,7 @@ namespace Binguin.Feature.Band
             Scribe_Deep.Look(ref musicPlayer, "musicPlayer");
             Scribe_Values.Look(ref wasPerforming, "wasPerforming");
             Scribe_Values.Look<int>(ref lastConcertEndTick, "binguinLastConcertEnd", -999999, false);
+            Scribe_Values.Look<int>(ref crowdMaintainTick, "binguinCrowdMaintainTick", -999999, false);
         }
 
         /// <summary>
@@ -323,6 +332,13 @@ namespace Binguin.Feature.Band
         {
             if (leadSinger == null || map == null)
             {
+                return false;
+            }
+            // ★ 2026-11-29：演出进行中不允许再登记新预约（原本站在麦克风上能重复开一场）。
+            if (BinguinConcert.Active)
+            {
+                Messages.Message("Binguin_Concert_AlreadyRunning".Translate(),
+                    MessageTypeDefOf.NeutralEvent);
                 return false;
             }
             if (HasBooking)
@@ -360,12 +376,21 @@ namespace Binguin.Feature.Band
             return true;
         }
 
-        /// <summary>取消预约（作者要求：主唱死了就取消）。</summary>
+        /// <summary>
+        /// 取消预约（作者要求：主唱死了就取消）。
+        /// ★ 2026-11-29：取消是唯一的清 booking 出口（含 6 小时超时分支），
+        ///   所以"送贵宾/乐手离开"统一放在这里：先收尾再清引用，
+        ///   避免各取消路径漏送人、外派系贵宾白留在图上。
+        /// </summary>
         public void Cancel(string reason)
         {
             if (booking == null)
             {
                 return;
+            }
+            if (!booking.guests.NullOrEmpty())
+            {
+                BinguinConcertDirector.SendEveryoneHome(booking, booking.Map);
             }
             BinguinLogUtility.Log("演唱会预约已取消：" + reason, isDebug: false);
             booking = null;
@@ -420,9 +445,13 @@ namespace Binguin.Feature.Band
                 wasPerforming = true;
             }
 
+            // ★ 2026-11-29：原来是 `(GenTicks.TicksGame % 250) == 0`，但外层 tick 只放行
+            //   %60 的 tick，两个条件同时成立要等公倍数 1500 tick ⇒ 维护节奏远慢于预期。
+            //   改用 crowdMaintainTick 记录"上次执行时刻"，距上次 >=250 tick 就跑一次。
             if (BinguinConcert.Active && performingBooking != null
-                && (GenTicks.TicksGame % 250) == 0)
+                && GenTicks.TicksGame - crowdMaintainTick >= 250)
             {
+                crowdMaintainTick = GenTicks.TicksGame;
                 BinguinConcertDirector.KeepPerformersPlaying(performingBooking, performingBooking.Map);
                 // ★ 2026-10-18 新增：观众也要一直待在麦克风前面看
                 //   （原来只在开演那一刻派一次，被别的活抢走就再也不回来了）
@@ -470,11 +499,12 @@ namespace Binguin.Feature.Band
             }
 
             // ③ 已到场但玩家 6 小时没开演 ⇒ 取消
+            //   ★ 2026-11-29：不再单独调 SendEveryoneHome —— Cancel() 内部统一收尾，
+            //     这里只负责弹提示消息。
             if (b.awaitingStart && b.AssembledHours > 6f)
             {
                 Messages.Message("Binguin_ConcertSetup_TimeoutCancelled".Translate(),
                     MessageTypeDefOf.NegativeEvent);
-                BinguinConcertDirector.SendEveryoneHome(b, b.Map);
                 Cancel("Binguin_Interface_039".Translate().ToString());
             }
         }
@@ -514,6 +544,14 @@ namespace Binguin.Feature.Band
         /// <summary>玩家主动开演（由麦克风 gizmo 调用）。</summary>
         public void StartNow(BinguinConcertBooking b)
         {
+            // ★ 2026-11-29：已有演出现场时不重复开演（重复 Start 会覆盖 performingBooking，
+            //   上一场的人就没人收尾了）。
+            if (BinguinConcert.Active)
+            {
+                Messages.Message("Binguin_Concert_AlreadyRunning".Translate(),
+                    MessageTypeDefOf.NeutralEvent);
+                return;
+            }
             Map map = b.Map;
             if (map == null)
             {

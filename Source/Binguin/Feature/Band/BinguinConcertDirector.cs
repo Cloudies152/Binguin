@@ -660,27 +660,16 @@ namespace Binguin.Feature.Band
             try
             {
                 ThoughtDef thought = DefDatabase<ThoughtDef>.GetNamedSilentFail("Binguin_AttendedConcert");
-                // 观众名单有两个来源，合并去重：
-                //   ① `Audience`（演出期间每 250 tick 刷新，最完整）
-                //   ② 此刻 CurJobDef 还是"看演出"的人（防止收尾瞬间 job 刚好结束）
+                // ★ 2026-11-29：只认本场 `Audience` 名单（开演建名单 + 演出期间维护刷新）。
+                //   原来还会按 CurJobDef 扫全图所有地图的所有 pawn 兜底，
+                //   但 `Binguin_WatchConcert` 不是只有演唱会才会派发的 job
+                //   ⇒ 会把外场/别的活动里恰好在看的人也算进来，还会在收尾瞬间扫全图。
                 HashSet<Pawn> watchers = new HashSet<Pawn>();
                 if (Audience != null)
                 {
                     for (int i = 0; i < Audience.Count; i++)
                     {
                         if (Audience[i] != null) watchers.Add(Audience[i]);
-                    }
-                }
-                List<Map> maps = Find.Maps;
-                for (int m = 0; m < maps.Count; m++)
-                {
-                    Map map = maps[m];
-                    if (map == null || map.mapPawns == null) continue;
-                    // 1.6+ 里 AllPawnsSpawned 是 IReadOnlyList<Pawn>（不能声明成 List）
-                    var all = map.mapPawns.AllPawnsSpawned;
-                    for (int i = 0; i < all.Count; i++)
-                    {
-                        if (IsWatching(all[i])) watchers.Add(all[i]);
                     }
                 }
 

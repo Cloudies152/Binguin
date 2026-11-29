@@ -672,6 +672,7 @@ The ultimate creation of the Frostspeaker: an eight-barrel laser gatling. Once i
   <Binguin_ConcertSetup_StartNow             >Start concert</Binguin_ConcertSetup_StartNow             >
   <Binguin_ConcertSetup_StartNowDesc         >Everyone is on site (waiting {0} hours). Click to begin.</Binguin_ConcertSetup_StartNowDesc         >
   <Binguin_ConcertSetup_TimeoutCancelled     >No concert started within 6 hours; it has been cancelled.</Binguin_ConcertSetup_TimeoutCancelled     >
+  <Binguin_Concert_AlreadyRunning             >A concert is already in progress. Wait for it to end before planning another.</Binguin_Concert_AlreadyRunning             >
   <Binguin_ConcertSetup_CancelBooking        >Cancel concert</Binguin_ConcertSetup_CancelBooking        >
   <Binguin_ConcertSetup_CancelBookingDesc    >Cancel the concert that is already scheduled.</Binguin_ConcertSetup_CancelBookingDesc    >
   <Binguin_ConcertSetup_Edit                 >Reschedule / change lineup</Binguin_ConcertSetup_Edit                 >

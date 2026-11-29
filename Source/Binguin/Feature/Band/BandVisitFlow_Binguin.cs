@@ -678,7 +678,11 @@ namespace Binguin.Feature.Band
                     {
                         Pawn c = colonists[i];
                         if (c.needs == null || c.needs.mood == null) continue;
-                        c.needs.mood.thoughts.memories.TryGainMemory(thought, null);
+                        // ★ 2026-11-29：来访线固定发**高档**（stage 3 = 难以忘怀）——
+                        //   乐队来访是剧情事件，没有自办那条"按质量掷档"的流程，
+                        //   直接 TryGainMemory(thought) 会落到默认 stage 0（惨不忍睹），是错的。
+                        c.needs.mood.thoughts.memories.TryGainMemory(
+                            ThoughtMaker.MakeThought(thought, 3), null);
                         n++;
                     }
                 }

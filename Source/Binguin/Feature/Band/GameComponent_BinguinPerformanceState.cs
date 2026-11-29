@@ -53,6 +53,16 @@ namespace Binguin.Feature.Band
             Scribe_References.Look(ref activeMarker, "activeMarker");
             Scribe_Values.Look(ref endTick, "endTick", -1);
             Scribe_References.Look(ref activeQuest, "activeQuest");
+
+            // 读档：Scribe_Collections 对空/缺失节点会把 List 置 null，
+            // 而 Director/PerformanceState 的调用方都直接遍历这些名单 ⇒ 统一重建为空表。
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                if (audience == null) { audience = new List<Pawn>(); }
+                if (performers == null) { performers = new List<Pawn>(); }
+                if (visitingAudience == null) { visitingAudience = new List<Pawn>(); }
+                if (visitingPerformers == null) { visitingPerformers = new List<Pawn>(); }
+            }
         }
 
         // 只释放本次演出创建的 Crowd Lord；不干扰其他仪式或队伍。
