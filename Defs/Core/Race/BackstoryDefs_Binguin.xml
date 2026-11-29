@@ -6,7 +6,7 @@
     <slot>Childhood</slot>
     <title>冰鹅·冰原渔童</title>
     <titleShort>冰鹅·渔童</titleShort>
-    <baseDesc>冰鹅族的童年大多在冰湖上度过，[PAWN_nameDef] 也不例外：跟着渔队凿洞、守竿、收网，一年里大半时间都待在冰面上。</baseDesc>
+    <baseDesc>[PAWN_nameDef] 的个头还没凿冰锥高，就跟着渔队从入冬守到开春：凿洞、盯竿、帮着收网，冰湖上的日子一天不落。[PAWN_possessive] 指尖裂着口子，闻见鱼腥才踏实；[PAWN_pronoun] 说不清自己哪天算长大，只记得网一次比一次沉。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
@@ -21,7 +21,7 @@
     <slot>Childhood</slot>
     <title>冰鹅·雪屋搭建工</title>
     <titleShort>冰鹅·雪屋工</titleShort>
-    <baseDesc>冰鹅族习惯抱团取暖，住的地方也得保温才行。[PAWN_nameDef] 从小给各家搭雪屋，如今已经是高手了。</baseDesc>
+    <baseDesc>雪砖要压得多实、门洞朝哪边开才不灌风，[PAWN_nameDef] 闭着眼都能比划。[PAWN_pronoun] 给左邻右舍搭雪屋，一冬能垒起半条街，[PAWN_possessive] 手掌磨出的茧比大人还厚；[PAWN_pronoun] 总说屋子挤一点好，挤一点才暖。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
@@ -35,7 +35,7 @@
     <slot>Childhood</slot>
     <title>冰鹅·冰钓学徒</title>
     <titleShort>冰鹅·钓徒</titleShort>
-    <baseDesc>[PAWN_nameDef] 给老渔夫看了好几年竿。冰钓不需要力气，只需要一整天不动地方——[PAWN_pronoun] 恰好擅长这个。</baseDesc>
+    <baseDesc>老渔夫的竿子一守就是一整天，别的孩子坐不住，[PAWN_nameDef] 能盯着冰洞口连眨眼都省了。[PAWN_pronoun] 从帮师傅搓饵、看漂做起，一季一季磨下来，[PAWN_possessive] 耐心比冰层还厚；师傅说 [PAWN_pronoun] 不是手巧，是沉得住。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
@@ -50,7 +50,7 @@
     <slot>Childhood</slot>
     <title>冰鹅·霜牙幼崽</title>
     <titleShort>冰鹅·霜牙崽</titleShort>
-    <baseDesc>[PAWN_nameDef] 在霜牙的营地长大，从会走路起就被教着挥拳和闭嘴。</baseDesc>
+    <baseDesc>霜牙的营地里没有摇篮曲，只有口令。[PAWN_nameDef] 刚站稳就被教着挥拳、挨打、把哭声咽回去，[PAWN_possessive] 乳牙是在雪地里磕掉的。[PAWN_pronoun] 如今话比谁都少，先看对方的手，再看对方的脸。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
@@ -65,7 +65,7 @@
     <slot>Childhood</slot>
     <title>冰鹅·雪地信使</title>
     <titleShort>冰鹅·信使</titleShort>
-    <baseDesc>冰鹅族的观察站之间靠信使联系，[PAWN_nameDef] 就是跑这条线的孩子。雪埋过的小路、断过的桥、哪户人家养狗，[PAWN_pronoun] 都记在脑子里，也从不多问信里写了什么。</baseDesc>
+    <baseDesc>哪条小路会被雪埋、哪座桥开春会断、哪户人家的狗拴得不牢，[PAWN_nameDef] 都刻在脑子里。[PAWN_pronoun] 替观察站之间跑腿送信，[PAWN_possessive] 鞋底磨穿了一双又一双，却从不打听信里写了什么——[PAWN_pronoun] 说嘴严的人才跑得长。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
@@ -80,7 +80,7 @@
     <slot>Childhood</slot>
     <title>冰鹅·搬运工</title>
     <titleShort>冰鹅·搬运童</titleShort>
-    <baseDesc>冻港是母星少有的不冻水域，码头上永远缺人。[PAWN_nameDef] 在那里扛了几年货。</baseDesc>
+    <baseDesc>冻港是母星少有的不冻水域，码头上的鱼筐和陨石矿块都等着人扛。[PAWN_nameDef] 天不亮就上工，[PAWN_possessive] 肩膀压出一边高一边低；[PAWN_pronoun] 卸完货总要多站一会儿，看船进港才肯走。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
@@ -95,7 +95,7 @@
     <slot>Childhood</slot>
     <title>冰鹅·机械小工</title>
     <titleShort>冰鹅·小工</titleShort>
-    <baseDesc>[PAWN_nameDef] 从小拆家里的机器，装回去时总多出几个零件；奇怪的是机器还能转，[PAWN_pronoun] 也就懒得深究。</baseDesc>
+    <baseDesc>家里的排污发电机、旧收音机，没有 [PAWN_nameDef] 没拆过的。装回去时总多出几个零件，机器却照转不误，[PAWN_pronoun] 耸耸肩懒得深究。[PAWN_possessive] 口袋里常年装着螺丝刀，见着会转的东西就手痒。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
@@ -110,7 +110,7 @@
     <slot>Childhood</slot>
     <title>冰鹅·冰面滑行者</title>
     <titleShort>冰鹅·滑行者</titleShort>
-    <baseDesc>冰鹅族的猎场大多在冰面上，追雪兔靠的是脚下功夫，而[PAWN_nameDef] 追了好几年。</baseDesc>
+    <baseDesc>追雪兔不能跑，得滑。[PAWN_nameDef] 在猎场的冰面上磨了一冬又一冬，[PAWN_possessive] 脚底像长了眼睛，急停转身不带一点声响。摔过的跤数不清，膝盖一到变天就疼，可 [PAWN_pronoun] 说疼总比饿着强。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
@@ -125,7 +125,7 @@
     <slot>Childhood</slot>
     <title>冰鹅·渔网修补匠</title>
     <titleShort>冰鹅·补网童</titleShort>
-    <baseDesc>网破了总得有人补，这活计落到了 [PAWN_nameDef] 头上。补得久了，[PAWN_pronoun] 的线头都藏在里面，摸上去是平的；[PAWN_pronoun] 说做人和补网一样，别让人一眼看出补过哪儿。</baseDesc>
+    <baseDesc>渔队收网回来，破口子都归 [PAWN_nameDef] 收拾。[PAWN_pronoun] 补的网摸上去是平的，线头全藏在里侧，[PAWN_possessive] 手指被尼龙线勒出一道道白印。[PAWN_pronoun] 说做人和补网一个理：别让人一眼看出补过哪儿。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
@@ -139,7 +139,7 @@
     <slot>Childhood</slot>
     <title>冰鹅·极光观测员</title>
     <titleShort>冰鹅·观星童</titleShort>
-    <baseDesc>冰鹅族盯着星空，最初是为了躲陨石。[PAWN_nameDef] 从记事的年纪就开始上雪原看极光，北天的星位记得比家门前的小路还熟；[PAWN_pronoun] 说星星比人可靠，因为星星不会说谎。</baseDesc>
+    <baseDesc>最早盯星空是为了躲陨石，[PAWN_nameDef] 却盯出了别的滋味。[PAWN_pronoun] 从记事起就夜夜上雪原，北天的星位记得比家门前的路还熟，[PAWN_possessive] 睫毛上常挂着霜。[PAWN_pronoun] 说星星比人可靠——星星不会说谎。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
@@ -153,7 +153,7 @@
     <slot>Childhood</slot>
     <title>冰鹅·暴风雪幸存者</title>
     <titleShort>冰鹅·幸存童</titleShort>
-    <baseDesc>母星的暴风雪会埋人，[PAWN_nameDef] 就被埋过一回。</baseDesc>
+    <baseDesc>那场白毛风把 [PAWN_nameDef] 埋了整整一夜，[PAWN_pronoun] 靠怀里一条冻鱼撑到救援挖开雪壳。如今 [PAWN_possessive] 背包里永远多带一根绳、一块干粮，睡觉也留半只耳朵听风声。[PAWN_pronoun] 从不信「差不多安全了」这句话。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
@@ -168,7 +168,7 @@
     <slot>Childhood</slot>
     <title>冰鹅·冰湖游泳手</title>
     <titleShort>冰鹅·泳手</titleShort>
-    <baseDesc>冰鹅族的温泉带养出了不少水性好的人，[PAWN_nameDef] 是其中最不怕冷的一个。冰窟窿也敢跳下去捞东西；[PAWN_pronoun] 说冷水能让人清醒，旁人只看见 [PAWN_pronoun] 上岸后抖个不停。</baseDesc>
+    <baseDesc>温泉带养出的好水性里，[PAWN_nameDef] 是最不怕冷的那个：东西掉进冰窟窿，[PAWN_pronoun] 二话不说扎下去捞。[PAWN_possessive] 嘴唇常年泛着青紫，上岸后抖得像筛子，[PAWN_pronoun] 却咧嘴说冷水让人清醒，抖一抖就暖和了。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
@@ -183,7 +183,7 @@
     <slot>Childhood</slot>
     <title>冰鹅·白毛鼠饲养</title>
     <titleShort>冰鹅·鼠童</titleShort>
-    <baseDesc>"冰鹅族的鱼以外的蛋白来源不多，白鼠算一种。[PAWN_nameDef] 养了好几年,会挑最肥的那只先起名字——不过有了名字就不舍得吃。"</baseDesc>
+    <baseDesc>鱼之外的荤腥不多，白毛鼠算一样。[PAWN_nameDef] 把鼠笼摆在灶边最暖的角落，一窝一窝接生地喂，[PAWN_possessive] 袖口总沾着垫草。[PAWN_pronoun] 有个改不掉的毛病：总先给最肥的那只起名字，起了名字就舍不得下锅。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
@@ -198,7 +198,7 @@
     <slot>Childhood</slot>
     <title>冰鹅·寒门小卫士</title>
     <titleShort>冰鹅·小卫士</titleShort>
-    <baseDesc>商队需要人看门，孩子也能顶一阵。[PAWN_nameDef] 从那时候起就替人站岗，从不打瞌睡；报酬常常只是一顿热饭，但 [PAWN_pronoun] 记得每支商队的旗号。</baseDesc>
+    <baseDesc>商队夜里要有人守门，孩子也能顶一班。[PAWN_nameDef] 就从那时候站起，报酬常常只是一顿热饭，[PAWN_pronoun] 却从没打过瞌睡。[PAWN_possessive] 脑子里记着每支商队的旗号，谁家的货几时到、谁爱赊账，[PAWN_pronoun] 门儿清。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
@@ -213,7 +213,7 @@
     <slot>Childhood</slot>
     <title>冰鹅·陨石拾荒童</title>
     <titleShort>冰鹅·矿童</titleShort>
-    <baseDesc>冰鹅族的孩子大多在陨石坑边长大。[PAWN_nameDef] 跟着大人捡了好几年矿块，没上过几天学。</baseDesc>
+    <baseDesc>学堂的窗子 [PAWN_nameDef] 没进过几回，陨石坑倒是爬遍了。[PAWN_pronoun] 跟着大人从坑沿捡到坑底，认矿块比认字快，[PAWN_possessive] 指甲缝里嵌着洗不掉的黑灰。捡到带寒气的铁块 [PAWN_pronoun] 会先攥一会儿，说那是天上掉下来的运气。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
@@ -228,7 +228,7 @@
     <slot>Adulthood</slot>
     <title>冰鹅·霜牙巡猎者</title>
     <titleShort>冰鹅·巡猎者</titleShort>
-    <baseDesc>霜牙的猎队不养闲人。[PAWN_nameDef] 的雪原伏击是拿手好戏。</baseDesc>
+    <baseDesc>霜牙的猎队不养闲人，[PAWN_nameDef] 靠一手雪原伏击站稳了脚。[PAWN_pronoun] 能在雪窝里趴到眉毛结霜，等猎物走到十步内才起身，[PAWN_possessive] 寒铁矛尖从不先露出雪面。队里人说 [PAWN_pronoun] 下手前安静得吓人，下手后话更少。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
@@ -244,7 +244,7 @@
     <slot>Adulthood</slot>
     <title>冰鹅·冻港商人</title>
     <titleShort>冰鹅·商人</titleShort>
-    <baseDesc>冻港的铺子开在码头拐角，[PAWN_nameDef] 从学徒做到掌柜，账比谁都清，一眼就能看出谁在虚报货价。铺子从不挂招牌，熟客却从没错过门。</baseDesc>
+    <baseDesc>码头拐角那间不挂招牌的铺子，[PAWN_nameDef] 从学徒做到了掌柜。[PAWN_pronoun] 掂一掂鱼干、扫一眼货单就知道谁在虚报价，[PAWN_possessive] 账本比冻港的潮汐还准。熟客从没错过门，[PAWN_pronoun] 也从不少找一枚钱，说买卖要做得久，先得让人放心。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
@@ -259,7 +259,7 @@
     <slot>Adulthood</slot>
     <title>冰鹅·冰原钓手</title>
     <titleShort>冰鹅·钓手</titleShort>
-    <baseDesc>[PAWN_nameDef] 打小就在冰湖上凿洞，看水色就知道鱼群在哪一层。冰钓洞从不让外人靠近，收徒也只收两个；[PAWN_pronoun] 说钓鱼教人的不是耐心，是别贪。</baseDesc>
+    <baseDesc>看水色就知道鱼群在哪一层，这本事 [PAWN_nameDef] 是从打小凿冰洞凿出来的。[PAWN_possessive] 钓洞从不让外人靠近，收徒只收两个，规矩比冰还硬。[PAWN_pronoun] 说冰钓教人的不是耐心，是别贪——贪的人连竿都保不住。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
@@ -274,7 +274,7 @@
     <slot>Adulthood</slot>
     <title>冰鹅·冰雕大师</title>
     <titleShort>冰鹅·雕师</titleShort>
-    <baseDesc>节庆上总要有冰雕，镇上的冰灯大多出自 [PAWN_nameDef] 之手。作品年年展出；[PAWN_pronoun] 说冰会化，但看过的人不会忘，最得意那件化了，[PAWN_pronoun] 反倒觉得正好。</baseDesc>
+    <baseDesc>镇上节庆的冰灯，大半出自 [PAWN_nameDef] 的刻刀。[PAWN_pronoun] 凿一冬、刻一冬，[PAWN_possessive] 指节冻得变了形，最得意的那件却在开春化成了水。[PAWN_pronoun] 不惋惜，反倒说正好：冰会化，看过的人不会忘。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
@@ -288,7 +288,7 @@
     <slot>Adulthood</slot>
     <title>冰鹅·雪橇车夫</title>
     <titleShort>冰鹅·车夫</titleShort>
-    <baseDesc>冰鹅族的货运靠雪橇，暴风雪里也得出车。[PAWN_nameDef] 常年往返在冻港和观察站之间，从没误过时辰；车斗里放着一床旧毛毯，是给路上冻僵的人准备的。</baseDesc>
+    <baseDesc>冻港到观察站这条线，[PAWN_nameDef] 的雪橇在暴风雪里也照跑，从没误过时辰。车斗里常年备着一床旧毛毯，留给路上冻僵的人；[PAWN_possessive] 耳朵冻缺了一角，[PAWN_pronoun] 却总说挤一挤更暖，人比货金贵。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
@@ -303,7 +303,7 @@
     <slot>Adulthood</slot>
     <title>冰鹅·寒门盾卫</title>
     <titleShort>冰鹅·盾卫</titleShort>
-    <baseDesc>商队请得起的盾卫不多，[PAWN_nameDef] 是其中一个。商队愿意多付钱，[PAWN_pronoun] 也只收说好的那份。</baseDesc>
+    <baseDesc>请得起盾卫的商队不多，[PAWN_nameDef] 是最抢手的一个：[PAWN_pronoun] 举盾时永远把雇主挡在身后半步，[PAWN_possessive] 寒铁盾面上的刀痕比话还密。雇主过意不去想多塞钱，[PAWN_pronoun] 只收说好的那份，一枚也不多拿。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
@@ -318,7 +318,7 @@
     <slot>Adulthood</slot>
     <title>冰鹅·威灵炮手</title>
     <titleShort>冰鹅·炮手</titleShort>
-    <baseDesc>。[PAWN_nameDef] 从装填手做到炮长，炮弹出膛的闷响听了几千次。</baseDesc>
+    <baseDesc>炮弹出膛的闷响，[PAWN_nameDef] 从当装填手起听到当炮长，耳朵里常年嗡着一层。[PAWN_pronoun] 校炮时肯为一指宽的偏差重来三遍，[PAWN_possessive] 口令短得像冰碴。[PAWN_pronoun] 说炮不认人，只认算得准的人。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
@@ -332,7 +332,7 @@
     <slot>Adulthood</slot>
     <title>冰鹅·冰冠技师</title>
     <titleShort>冰鹅·祭司</titleShort>
-    <baseDesc>冰冠是冰鹅族仿造智人灵能装置做出来的东西。[PAWN_nameDef] 拆过每一台能拆的冰冠，[PAWN_pronoun] 不信神，只信线路和灵气；冰冠亮起来的那一刻，[PAWN_pronoun] 总会安静下来。</baseDesc>
+    <baseDesc>冰冠是照着智人灵能装置仿出来的技术，不是圣物——这话 [PAWN_nameDef] 逢人就要讲一遍。[PAWN_pronoun] 拆过每一台弄得到手的冰冠，[PAWN_possessive] 工作台上摊满线圈和图纸。冰冠亮起的那一刻 [PAWN_pronoun] 会突然安静，那不是敬畏，是在听电流走得顺不顺。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
@@ -347,7 +347,7 @@
     <slot>Adulthood</slot>
     <title>冰鹅·极光测绘师</title>
     <titleShort>冰鹅·测绘师</titleShort>
-    <baseDesc>冰鹅族的地图靠一步一步走出来。[PAWN_nameDef] 走遍了雪原的边角，画的地图连霜牙都愿意出钱买；[PAWN_pronoun] 走路时总在数步数，睡觉时总在记方向。</baseDesc>
+    <baseDesc>雪原的边角是 [PAWN_nameDef] 一步一步走出来的，连霜牙都肯出钱买 [PAWN_possessive] 地图。[PAWN_pronoun] 走路时数步数，扎营时校星位，睡觉还在梦里记方向。靴底换了一双又一双，[PAWN_pronoun] 却说没走过的地方，画上去就是撒谎。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
@@ -361,7 +361,7 @@
     <slot>Adulthood</slot>
     <title>冰鹅·冰原医生</title>
     <titleShort>冰鹅·医生</titleShort>
-    <baseDesc>雪原上没有医院，只有走路的医生。[PAWN_pronoun] 救过霜牙的人，也被霜牙救过。</baseDesc>
+    <baseDesc>雪原上没有医院，只有背着药箱走路的医生，[PAWN_nameDef] 就是其中之一。[PAWN_pronoun] 救过霜牙的伤兵，也被霜牙从雪里挖出来过，[PAWN_possessive] 药箱上那道刀痕就是那晚留下的。[PAWN_pronoun] 问诊只问伤，不问旗号，说血的颜色都一样。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
@@ -376,7 +376,7 @@
     <slot>Adulthood</slot>
     <title>冰鹅·海藻养殖师</title>
     <titleShort>冰鹅·农夫</titleShort>
-    <baseDesc>藻田是母星留下的老手艺。[PAWN_nameDef] 就是这个手艺的传承人。</baseDesc>
+    <baseDesc>母星的地表长不出庄稼，海里的藻田却养活了整族，这门老手艺传到了 [PAWN_nameDef] 手上。[PAWN_pronoun] 每天清早划船下海，看水色、调苗绳，[PAWN_possessive] 双手常年泡得发白。[PAWN_pronoun] 说藻子娇气，差半度水温就烂给你看，所以从不肯歇一天。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
@@ -390,7 +390,7 @@
     <slot>Adulthood</slot>
     <title>冰鹅·雪屋建筑师</title>
     <titleShort>冰鹅·建筑师</titleShort>
-    <baseDesc>冰鹅族的房子是雪和骨搭的，舞台也一样。[PAWN_nameDef] 造的东西能扛住整季暴风雪；[PAWN_pronoun] 最在意的不是好看，是散场时没人挤不出去。</baseDesc>
+    <baseDesc>雪砖混着兽骨，[PAWN_nameDef] 拿这两样搭出能扛整季暴风雪的房子，连节庆的舞台也出自 [PAWN_possessive] 图纸。[PAWN_pronoun] 验收时不看雕花，先自己挤在最窄的门洞里走一遍。[PAWN_pronoun] 说房子好不好，得看散场那晚有没有人挤不出去。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
@@ -404,7 +404,7 @@
     <slot>Adulthood</slot>
     <title>冰鹅·冰湖摆渡人</title>
     <titleShort>冰鹅·摆渡人</titleShort>
-    <baseDesc>浮冰会移动，摆渡人得记住它们。[PAWN_nameDef] 记得每一块会移动的浮冰，也记得每个坐过船的人；船从没翻过。</baseDesc>
+    <baseDesc>浮冰会挪窝，航道一天一个样，[PAWN_nameDef] 却把每块会动的冰都记在心里。[PAWN_possessive] 船从没翻过，船板上刻着搭过船的名字，密密麻麻。[PAWN_pronoun] 开船前必先看三遍冰缝，说客人信的是 [PAWN_possessive] 眼睛，不是运气。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
@@ -419,7 +419,7 @@
     <slot>Adulthood</slot>
     <title>冰鹅·霜牙参谋</title>
     <titleShort>冰鹅·参谋</titleShort>
-    <baseDesc>霜牙的仗打得很粗，计划却做得很细。[PAWN_nameDef] 从不上前线，桌上永远摆着两套方案；作战图上连敌对派系都偷偷研究。</baseDesc>
+    <baseDesc>霜牙的仗打得粗，[PAWN_nameDef] 的计划却做得细：桌上永远摊着两套方案，连敌对派系的巡逻时辰都一笔笔标在图上。[PAWN_pronoun] 从不上前线，只在天亮前把改过的图交给队长。[PAWN_possessive] 睡眠浅得吓人，[PAWN_pronoun] 说梦话都在报坐标。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
@@ -434,7 +434,7 @@
     <slot>Adulthood</slot>
     <title>冰鹅·街机修理工</title>
     <titleShort>冰鹅·修理工</titleShort>
-    <baseDesc>冰鹅族的街机是从人类废墟里捡来修的。[PAWN_nameDef] 凭声音就能听出哪块电路板烧了；铺子后面堆满修不好的旧机器，留着提醒自己有些东西真修不明白。</baseDesc>
+    <baseDesc>从人类废墟里捡回来的街机，到了 [PAWN_nameDef] 手里，听一耳朵就知道哪块电路板烧了。[PAWN_possessive] 铺子后面堆满修不好的旧机器，[PAWN_pronoun] 一台也不扔。[PAWN_pronoun] 说留着它们不是为了翻本，是提醒自己：有些东西真修不明白。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
@@ -448,7 +448,7 @@
     <slot>Adulthood</slot>
     <title>冰鹅·吟游诗人</title>
     <titleShort>冰鹅·诗人</titleShort>
-    <baseDesc>[PAWN_nameDef] 的歌声比传说中的剑更有名。</baseDesc>
+    <baseDesc>[PAWN_nameDef] 的歌声比传说中的剑更有名，商队宁可绕路也要听一段。[PAWN_pronoun] 把母星被清掉的那一夜、空投仓坠地的轰鸣都编进歌里，[PAWN_possessive] 嗓子在那个冬天喊哑过，低音处至今带沙。[PAWN_pronoun] 说剑只护得住一时，歌能替一族人记住来路。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
