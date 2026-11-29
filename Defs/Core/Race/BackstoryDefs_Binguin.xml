@@ -1024,4 +1024,88 @@
       <Intellectual>2</Intellectual>
     </skillGains>
   </BackstoryDef>
+  <BackstoryDef>
+    <defName>Binguin_BS_Adult_36</defName>
+    <slot>Adulthood</slot>
+    <title>冰鹅·退役主唱</title>
+    <titleShort>冰鹅·主唱</titleShort>
+    <baseDesc>[PAWN_nameDef] 在冰鹅族社会中广受欢迎，曾在一个人气旺盛的乐队担任主唱。但随着冰鹅乐队竞争越发激烈，[PAWN_nameDef] 和乐队最终解散，不过冰鹅族社会仍然把 [PAWN_nameDef] 唱歌喘不上气而发出的奇怪声音当作流行梗玩。</baseDesc>
+    <spawnCategories>
+      <li>BinguinAdulthood</li>
+    </spawnCategories>
+    <skillGains>
+      <Artistic>8</Artistic>
+    </skillGains>
+  </BackstoryDef>
+  <BackstoryDef>
+    <defName>Binguin_BS_Adult_37</defName>
+    <slot>Adulthood</slot>
+    <title>冰鹅·穿仓者</title>
+    <titleShort>冰鹅·穿仓者</titleShort>
+    <baseDesc>[PAWN_nameDef] 曾经老实工作，后来通过买股加杠杆的方式赚了更多——「老实赚钱很枯燥吧」，这改变了这位冰鹅族的价值观。直到某次市场出了一点小小的问题，在钱全部赔光还穿仓欠钱的情况下，这位冰鹅族逃到了边缘世界。</baseDesc>
+    <spawnCategories>
+      <li>BinguinAdulthood</li>
+    </spawnCategories>
+    <skillGains>
+      <Intellectual>2</Intellectual>
+    </skillGains>
+  </BackstoryDef>
+  <BackstoryDef>
+    <defName>Binguin_BS_Adult_38</defName>
+    <slot>Adulthood</slot>
+    <title>冰鹅·垃圾倾倒员</title>
+    <titleShort>冰鹅·倾倒员</titleShort>
+    <baseDesc>[PAWN_nameDef] 成年后从事于有毒垃圾倾倒的工作，但经常摸鱼，时常往同一个地方倾倒垃圾，导致养活了不少虫族。</baseDesc>
+    <spawnCategories>
+      <li>BinguinAdulthood</li>
+    </spawnCategories>
+    <skillGains>
+      <Animals>4</Animals>
+      <Intellectual>-2</Intellectual>
+    </skillGains>
+  </BackstoryDef>
+  <BackstoryDef>
+    <defName>Binguin_BS_Adult_39</defName>
+    <slot>Adulthood</slot>
+    <title>冰鹅·载具杀手</title>
+    <titleShort>冰鹅·载具杀手</titleShort>
+    <baseDesc>[PAWN_nameDef] 乘坐过的所有载具都会莫名其妙地出事故，途经边缘世界的这一次也不例外。</baseDesc>
+    <spawnCategories>
+      <li>BinguinAdulthood</li>
+    </spawnCategories>
+  </BackstoryDef>
+  <BackstoryDef>
+    <defName>Binguin_BS_Adult_40</defName>
+    <slot>Adulthood</slot>
+    <title>冰鹅·游戏设计师</title>
+    <titleShort>冰鹅·策划</titleShort>
+    <baseDesc>[PAWN_nameDef] 因为长时间摆烂出换皮载具，被玩家绑架塞进空投仓发射到边缘世界。</baseDesc>
+    <spawnCategories>
+      <li>BinguinAdulthood</li>
+    </spawnCategories>
+  </BackstoryDef>
+  <BackstoryDef>
+    <defName>Binguin_BS_Adult_41</defName>
+    <slot>Adulthood</slot>
+    <title>冰鹅·up主</title>
+    <titleShort>冰鹅·up主</titleShort>
+    <baseDesc>[PAWN_nameDef] 因为做的缘神实况太烂，被其他网友看不下去，绑架丢到边缘世界了。</baseDesc>
+    <spawnCategories>
+      <li>BinguinAdulthood</li>
+    </spawnCategories>
+  </BackstoryDef>
+  <BackstoryDef>
+    <defName>Binguin_BS_Adult_42</defName>
+    <slot>Adulthood</slot>
+    <title>冰鹅·科技公司高管</title>
+    <titleShort>冰鹅·高管</titleShort>
+    <baseDesc>[PAWN_nameDef] 就职于一家网络科技公司，今天也在致力于从客户手中赚取更多的白银。</baseDesc>
+    <spawnCategories>
+      <li>BinguinAdulthood</li>
+    </spawnCategories>
+    <skillGains>
+      <Social>7</Social>
+      <Intellectual>3</Intellectual>
+    </skillGains>
+  </BackstoryDef>
 </Defs>
