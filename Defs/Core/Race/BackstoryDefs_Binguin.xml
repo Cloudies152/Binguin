@@ -1005,4 +1005,18 @@
       <Melee>3</Melee>
     </skillGains>
   </BackstoryDef>
+  <BackstoryDef>
+    <defName>Binguin_BS_Adult_61</defName>
+    <slot>Adulthood</slot>
+    <title>冰鹅·有鱼无鱼乐队成员</title>
+    <titleShort>冰鹅·有鱼无鱼</titleShort>
+    <baseDesc>为了伟大音乐梦想而辍学的冰鹅们，[PAWN_pronoun] 踏上了一条有去无回的旅程。致从不妥协从不停止的正论怪物们。</baseDesc>
+    <spawnCategories>
+      <li>BinguinAdulthood</li>
+    </spawnCategories>
+    <skillGains>
+      <Artistic>9</Artistic>
+      <Intellectual>-3</Intellectual>
+    </skillGains>
+  </BackstoryDef>
 </Defs>
