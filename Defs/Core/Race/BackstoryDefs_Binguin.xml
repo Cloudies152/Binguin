@@ -5,532 +5,541 @@
     <defName>Binguin_BS_Child_01</defName>
     <slot>Childhood</slot>
     <title>冰鹅·冰原渔童</title>
-    <titleShort>冰鹅·冰原渔童</titleShort>
-    <baseDesc>在结冰的湖面上凿洞钓鱼长大。</baseDesc>
+    <titleShort>冰鹅·渔童</titleShort>
+    <baseDesc>[PAWN_nameDef] 在结冰的湖面上凿洞钓鱼长大，[PAWN_pronoun] 很小就学会了从冰层的裂纹判断哪里能站人。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
     <skillGains>
-      <Animals>4</Animals>
+      <Animals>2</Animals>
       <Cooking>2</Cooking>
+      <Intellectual>-1</Intellectual>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Child_02</defName>
     <slot>Childhood</slot>
     <title>冰鹅·驯鹿放牧童</title>
-    <titleShort>冰鹅·驯鹿放牧童</titleShort>
-    <baseDesc>跟着鹿群迁徙，学会了看云识天气。</baseDesc>
+    <titleShort>冰鹅·牧鹿童</titleShort>
+    <baseDesc>[PAWN_nameDef] 跟着鹿群在雪原上迁徙，学会了看风和云的走向决定第二天往哪走。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
     <skillGains>
-      <Animals>5</Animals>
-      <Plants>2</Plants>
+      <Animals>3</Animals>
+      <Plants>1</Plants>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Child_03</defName>
     <slot>Childhood</slot>
     <title>冰鹅·雪屋搭建工</title>
-    <titleShort>冰鹅·雪屋搭建工</titleShort>
-    <baseDesc>用雪块和兽骨搭临时住处。</baseDesc>
+    <titleShort>冰鹅·雪屋工</titleShort>
+    <baseDesc>[PAWN_nameDef] 用雪块和兽骨搭临时住处，[PAWN_pronoun] 造的房子在暴风雪里救过好几个人的命。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
     <skillGains>
-      <Construction>4</Construction>
-      <Crafting>2</Crafting>
+      <Construction>3</Construction>
+      <Crafting>1</Crafting>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Child_04</defName>
     <slot>Childhood</slot>
     <title>冰鹅·冰钓学徒</title>
-    <titleShort>冰鹅·冰钓学徒</titleShort>
-    <baseDesc>替老渔夫看竿，练出了耐心。</baseDesc>
+    <titleShort>冰鹅·钓徒</titleShort>
+    <baseDesc>[PAWN_nameDef] 替老渔夫看竿，一坐就是一整天，练出了常人没有的耐心。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
     <skillGains>
-      <Animals>3</Animals>
+      <Animals>2</Animals>
       <Cooking>3</Cooking>
+      <Intellectual>-1</Intellectual>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Child_05</defName>
     <slot>Childhood</slot>
     <title>冰鹅·霜牙幼崽</title>
-    <titleShort>冰鹅·霜牙幼崽</titleShort>
-    <baseDesc>在敌对派系营地长大，早早学会挥拳。</baseDesc>
+    <titleShort>冰鹅·霜牙崽</titleShort>
+    <baseDesc>[PAWN_nameDef] 在霜牙营地长大，能走路起就学着挥拳，[PAWN_pronoun] 不太会说软话。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
     <skillGains>
-      <Melee>5</Melee>
+      <Melee>3</Melee>
       <Shooting>2</Shooting>
+      <Social>-2</Social>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Child_06</defName>
     <slot>Childhood</slot>
     <title>冰鹅·冰雕学徒</title>
-    <titleShort>冰鹅·冰雕学徒</titleShort>
-    <baseDesc>用冰刀刻出会发光的冰灯。</baseDesc>
+    <titleShort>冰鹅·冰雕童</titleShort>
+    <baseDesc>[PAWN_nameDef] 跟着师傅用冰刀刻会发光的冰灯，手上全是被冻伤留下的疤。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
     <skillGains>
-      <Artistic>5</Artistic>
-      <Crafting>3</Crafting>
+      <Artistic>3</Artistic>
+      <Crafting>2</Crafting>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Child_07</defName>
     <slot>Childhood</slot>
     <title>冰鹅·雪地信使</title>
-    <titleShort>冰鹅·雪地信使</titleShort>
-    <baseDesc>在暴风雪里送信，认路极准。</baseDesc>
+    <titleShort>冰鹅·信使</titleShort>
+    <baseDesc>[PAWN_nameDef] 在暴风雪里替人送信，[PAWN_pronoun] 记得每一条被雪埋过的小路。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
     <skillGains>
       <Animals>2</Animals>
-      <Intellectual>3</Intellectual>
       <Social>2</Social>
+      <Intellectual>1</Intellectual>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Child_08</defName>
     <slot>Childhood</slot>
     <title>冰鹅·冻港搬运工</title>
-    <titleShort>冰鹅·冻港搬运工</titleShort>
-    <baseDesc>在码头扛货，力气很大。</baseDesc>
+    <titleShort>冰鹅·搬运童</titleShort>
+    <baseDesc>[PAWN_nameDef] 在冻港码头扛了几年货，力气大得能一个人搬动整箱寒铁。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
     <skillGains>
-      <Construction>3</Construction>
-      <Melee>3</Melee>
+      <Construction>2</Construction>
+      <Melee>2</Melee>
+      <Intellectual>-2</Intellectual>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Child_09</defName>
     <slot>Childhood</slot>
     <title>冰鹅·歌声传人</title>
-    <titleShort>冰鹅·歌声传人</titleShort>
-    <baseDesc>跟长辈学唱冰原长调。</baseDesc>
+    <titleShort>冰鹅·歌童</titleShort>
+    <baseDesc>[PAWN_nameDef] 跟长辈学唱冰原长调，[PAWN_pronoun] 的歌声能让吵闹的雪橇犬安静下来。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
     <skillGains>
-      <Artistic>4</Artistic>
-      <Social>3</Social>
+      <Artistic>3</Artistic>
+      <Social>1</Social>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Child_10</defName>
     <slot>Childhood</slot>
     <title>冰鹅·机械小工</title>
-    <titleShort>冰鹅·机械小工</titleShort>
-    <baseDesc>把破旧机器拆了装、装了拆。</baseDesc>
+    <titleShort>冰鹅·小工</titleShort>
+    <baseDesc>[PAWN_nameDef] 把家里能拆的机器都拆了，装回去时总多出几个零件。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
     <skillGains>
-      <Crafting>4</Crafting>
-      <Intellectual>3</Intellectual>
+      <Crafting>2</Crafting>
+      <Intellectual>2</Intellectual>
+      <Social>-1</Social>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Child_11</defName>
     <slot>Childhood</slot>
     <title>冰鹅·冰面滑行者</title>
-    <titleShort>冰鹅·冰面滑行者</titleShort>
-    <baseDesc>在冰面上追兔子，平衡感极好。</baseDesc>
+    <titleShort>冰鹅·滑行者</titleShort>
+    <baseDesc>[PAWN_nameDef] 在冰面上追雪兔长大，[PAWN_pronoun] 的脚步轻得几乎不留痕。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
     <skillGains>
-      <Shooting>3</Shooting>
-      <Animals>2</Animals>
+      <Shooting>2</Shooting>
       <Melee>2</Melee>
+      <Animals>1</Animals>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Child_12</defName>
     <slot>Childhood</slot>
     <title>冰鹅·雪原猎兔</title>
-    <titleShort>冰鹅·雪原猎兔</titleShort>
-    <baseDesc>设陷阱抓雪兔。</baseDesc>
+    <titleShort>冰鹅·猎兔童</titleShort>
+    <baseDesc>[PAWN_nameDef] 设陷阱抓雪兔，[PAWN_pronoun] 熟悉每一种动物的脚印。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
     <skillGains>
-      <Animals>3</Animals>
-      <Shooting>2</Shooting>
-      <Cooking>2</Cooking>
+      <Animals>2</Animals>
+      <Cooking>1</Cooking>
+      <Shooting>1</Shooting>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Child_13</defName>
     <slot>Childhood</slot>
     <title>冰鹅·渔网修补匠</title>
-    <titleShort>冰鹅·渔网修补匠</titleShort>
-    <baseDesc>补网搓绳，手很巧。</baseDesc>
+    <titleShort>冰鹅·补网童</titleShort>
+    <baseDesc>[PAWN_nameDef] 补网搓绳，手指比同龄人灵活得多。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
     <skillGains>
-      <Crafting>4</Crafting>
-      <Animals>2</Animals>
+      <Crafting>3</Crafting>
+      <Animals>1</Animals>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Child_14</defName>
     <slot>Childhood</slot>
     <title>冰鹅·冰窖看守</title>
-    <titleShort>冰鹅·冰窖看守</titleShort>
-    <baseDesc>守着存鱼的冰窖，怕被人偷。</baseDesc>
+    <titleShort>冰鹅·窖童</titleShort>
+    <baseDesc>[PAWN_nameDef] 守着存鱼的冰窖，[PAWN_pronoun] 学会了分辨食物还能不能吃。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
     <skillGains>
-      <Melee>2</Melee>
-      <Intellectual>2</Intellectual>
       <Cooking>2</Cooking>
+      <Melee>1</Melee>
+      <Intellectual>-1</Intellectual>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Child_15</defName>
     <slot>Childhood</slot>
     <title>冰鹅·极光观测员</title>
-    <titleShort>冰鹅·极光观测员</titleShort>
-    <baseDesc>夜里看极光，学会了认星。</baseDesc>
+    <titleShort>冰鹅·观星童</titleShort>
+    <baseDesc>[PAWN_nameDef] 夜里看极光，[PAWN_pronoun] 记住了整片北天的星位。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
     <skillGains>
-      <Intellectual>5</Intellectual>
-      <Artistic>2</Artistic>
+      <Intellectual>3</Intellectual>
+      <Artistic>1</Artistic>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Child_16</defName>
     <slot>Childhood</slot>
     <title>冰鹅·暴风雪幸存者</title>
-    <titleShort>冰鹅·暴风雪幸存者</titleShort>
-    <baseDesc>被埋进雪里过，命很硬。</baseDesc>
+    <titleShort>冰鹅·幸存童</titleShort>
+    <baseDesc>[PAWN_nameDef] 被埋进雪里过，被挖出来时手脚都冻僵了，却活了下来。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
     <skillGains>
-      <Melee>2</Melee>
       <Medicine>2</Medicine>
-      <Animals>2</Animals>
+      <Melee>1</Melee>
+      <Animals>-1</Animals>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Child_17</defName>
     <slot>Childhood</slot>
     <title>冰鹅·冰湖游泳手</title>
-    <titleShort>冰鹅·冰湖游泳手</titleShort>
-    <baseDesc>敢跳进冰窟窿里捞东西。</baseDesc>
+    <titleShort>冰鹅·泳手</titleShort>
+    <baseDesc>[PAWN_nameDef] 敢跳进冰窟窿里捞东西，[PAWN_pronoun] 说冷水能让人清醒。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
     <skillGains>
-      <Melee>3</Melee>
-      <Animals>2</Animals>
+      <Melee>2</Melee>
       <Medicine>2</Medicine>
+      <Intellectual>-1</Intellectual>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Child_18</defName>
     <slot>Childhood</slot>
     <title>冰鹅·驯鹰少女</title>
-    <titleShort>冰鹅·驯鹰少女</titleShort>
-    <baseDesc>养雪鸮帮她捕猎。</baseDesc>
+    <titleShort>冰鹅·鹰女</titleShort>
+    <baseDesc>[PAWN_nameDef] 养了一只雪鸮，它替 [PAWN_pronoun] 捕猎，也替 [PAWN_pronoun] 放哨。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
     <skillGains>
-      <Animals>5</Animals>
-      <Shooting>3</Shooting>
+      <Animals>3</Animals>
+      <Shooting>2</Shooting>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Child_19</defName>
     <slot>Childhood</slot>
     <title>冰鹅·雪橇犬倌</title>
-    <titleShort>冰鹅·雪橇犬倌</titleShort>
-    <baseDesc>照顾整队雪橇犬。</baseDesc>
+    <titleShort>冰鹅·犬倌</titleShort>
+    <baseDesc>[PAWN_nameDef] 照顾整队雪橇犬，[PAWN_pronoun] 叫得出每一条狗的名字。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
     <skillGains>
-      <Animals>5</Animals>
-      <Medicine>2</Medicine>
+      <Animals>3</Animals>
+      <Medicine>1</Medicine>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Child_20</defName>
     <slot>Childhood</slot>
     <title>冰鹅·篝火故事员</title>
-    <titleShort>冰鹅·篝火故事员</titleShort>
-    <baseDesc>在火边给小孩讲雪怪故事。</baseDesc>
+    <titleShort>冰鹅·故事童</titleShort>
+    <baseDesc>[PAWN_nameDef] 在火边给小孩讲雪怪的故事，[PAWN_pronoun] 讲故事时总是先把自己逗笑。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
     <skillGains>
-      <Social>4</Social>
-      <Artistic>3</Artistic>
+      <Social>3</Social>
+      <Artistic>2</Artistic>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Child_21</defName>
     <slot>Childhood</slot>
     <title>冰鹅·白毛鼠饲养</title>
-    <titleShort>冰鹅·白毛鼠饲养</titleShort>
-    <baseDesc>养白鼠当宠物，也当口粮。</baseDesc>
+    <titleShort>冰鹅·鼠童</titleShort>
+    <baseDesc>[PAWN_nameDef] 养白鼠当宠物，也当口粮，[PAWN_pronoun] 对此没有太多心理负担。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
     <skillGains>
-      <Animals>3</Animals>
-      <Cooking>2</Cooking>
+      <Animals>2</Animals>
+      <Cooking>1</Cooking>
+      <Social>-1</Social>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Child_22</defName>
     <slot>Childhood</slot>
     <title>冰鹅·冻土农童</title>
-    <titleShort>冰鹅·冻土农童</titleShort>
-    <baseDesc>在冻土上种耐寒作物。</baseDesc>
+    <titleShort>冰鹅·农童</titleShort>
+    <baseDesc>[PAWN_nameDef] 在冻土上种耐寒作物，[PAWN_pronoun] 知道哪块地能化开、哪块永远冻着。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
     <skillGains>
-      <Plants>5</Plants>
-      <Cooking>2</Cooking>
+      <Plants>3</Plants>
+      <Cooking>1</Cooking>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Child_23</defName>
     <slot>Childhood</slot>
     <title>冰鹅·冰晶采集童</title>
-    <titleShort>冰鹅·冰晶采集童</titleShort>
-    <baseDesc>去冰川挖晶石换钱。</baseDesc>
+    <titleShort>冰鹅·晶童</titleShort>
+    <baseDesc>[PAWN_nameDef] 去冰川挖晶石换钱，[PAWN_pronoun] 的镐头比同龄人先用坏。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
     <skillGains>
-      <Mining>5</Mining>
-      <Construction>2</Construction>
+      <Mining>3</Mining>
+      <Construction>1</Construction>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Child_24</defName>
     <slot>Childhood</slot>
     <title>冰鹅·破冰船学徒</title>
-    <titleShort>冰鹅·破冰船学徒</titleShort>
-    <baseDesc>跟船在浮冰里开道。</baseDesc>
+    <titleShort>冰鹅·船徒</titleShort>
+    <baseDesc>[PAWN_nameDef] 跟船在浮冰里开道，[PAWN_pronoun] 学会了听船体被冰挤压时发出的声音。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
     <skillGains>
-      <Construction>3</Construction>
-      <Intellectual>2</Intellectual>
-      <Melee>2</Melee>
+      <Construction>2</Construction>
+      <Intellectual>1</Intellectual>
+      <Melee>-1</Melee>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Child_25</defName>
     <slot>Childhood</slot>
     <title>冰鹅·雪原迷路儿</title>
-    <titleShort>冰鹅·雪原迷路儿</titleShort>
-    <baseDesc>走丢过三天，靠吃雪活下来。</baseDesc>
+    <titleShort>冰鹅·迷路童</titleShort>
+    <baseDesc>[PAWN_nameDef] 走丢过三天，靠吃雪和挖雪洞活了下来，从此不再怕黑。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
     <skillGains>
-      <Animals>2</Animals>
-      <Medicine>3</Medicine>
-      <Intellectual>2</Intellectual>
+      <Animals>1</Animals>
+      <Medicine>2</Medicine>
+      <Intellectual>1</Intellectual>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Child_26</defName>
     <slot>Childhood</slot>
     <title>冰鹅·冰壳拾荒</title>
-    <titleShort>冰鹅·冰壳拾荒</titleShort>
-    <baseDesc>在冰壳下捡沉船货。</baseDesc>
+    <titleShort>冰鹅·拾荒童</titleShort>
+    <baseDesc>[PAWN_nameDef] 在冰壳下捡沉船货，[PAWN_pronoun] 总能从垃圾里挑出还能用的东西。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
     <skillGains>
-      <Mining>2</Mining>
+      <Mining>1</Mining>
       <Crafting>2</Crafting>
-      <Animals>2</Animals>
+      <Social>-1</Social>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Child_27</defName>
     <slot>Childhood</slot>
     <title>冰鹅·寒门小卫士</title>
-    <titleShort>冰鹅·寒门小卫士</titleShort>
-    <baseDesc>替商队看门，学会了站岗。</baseDesc>
+    <titleShort>冰鹅·小卫士</titleShort>
+    <baseDesc>[PAWN_nameDef] 替商队看门，[PAWN_pronoun] 站岗时从不打瞌睡。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
     <skillGains>
-      <Shooting>3</Shooting>
-      <Melee>3</Melee>
+      <Shooting>2</Shooting>
+      <Melee>2</Melee>
+      <Social>-1</Social>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Child_28</defName>
     <slot>Childhood</slot>
     <title>冰鹅·街头弹唱</title>
-    <titleShort>冰鹅·街头弹唱</titleShort>
-    <baseDesc>在冻港街头卖唱换饭吃。</baseDesc>
+    <titleShort>冰鹅·卖唱童</titleShort>
+    <baseDesc>[PAWN_nameDef] 在冻港街头卖唱换饭吃，[PAWN_pronoun] 学会了看人下菜碟。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
     <skillGains>
-      <Artistic>4</Artistic>
-      <Social>4</Social>
+      <Artistic>3</Artistic>
+      <Social>2</Social>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Child_29</defName>
     <slot>Childhood</slot>
     <title>冰鹅·雪洞探险</title>
-    <titleShort>冰鹅·雪洞探险</titleShort>
-    <baseDesc>钻雪洞找冰腔。</baseDesc>
+    <titleShort>冰鹅·探险童</titleShort>
+    <baseDesc>[PAWN_nameDef] 钻雪洞找冰腔，[PAWN_pronoun] 有一次在里面迷路了整整一夜。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
     <skillGains>
-      <Mining>3</Mining>
-      <Melee>2</Melee>
+      <Mining>2</Mining>
       <Intellectual>2</Intellectual>
+      <Melee>-1</Melee>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Child_30</defName>
     <slot>Childhood</slot>
     <title>冰鹅·矿洞童工</title>
-    <titleShort>冰鹅·矿洞童工</titleShort>
-    <baseDesc>在矿洞里搬石头。</baseDesc>
+    <titleShort>冰鹅·矿童</titleShort>
+    <baseDesc>[PAWN_nameDef] 在矿洞里搬石头，[PAWN_pronoun] 没上过几天学，但知道怎么在塌方前跑出来。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
     <skillGains>
-      <Mining>4</Mining>
-      <Construction>2</Construction>
+      <Mining>3</Mining>
+      <Construction>1</Construction>
+      <Intellectual>-2</Intellectual>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Adult_01</defName>
     <slot>Adulthood</slot>
     <title>冰鹅·霜牙巡猎者</title>
-    <titleShort>冰鹅·霜牙巡猎者</titleShort>
-    <baseDesc>敌对派系的猎手，擅长雪原突袭。</baseDesc>
+    <titleShort>冰鹅·巡猎者</titleShort>
+    <baseDesc>[PAWN_nameDef] 是霜牙的猎手，擅长在雪原上伏击，[PAWN_pronoun] 从不为敌人留活口。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
     <skillGains>
-      <Shooting>5</Shooting>
-      <Melee>4</Melee>
-      <Animals>2</Animals>
+      <Shooting>4</Shooting>
+      <Melee>3</Melee>
+      <Animals>1</Animals>
+      <Social>-2</Social>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Adult_02</defName>
     <slot>Adulthood</slot>
     <title>冰鹅·冻港商人</title>
-    <titleShort>冰鹅·冻港商人</titleShort>
-    <baseDesc>在冻港码头做买卖。</baseDesc>
+    <titleShort>冰鹅·商人</titleShort>
+    <baseDesc>[PAWN_nameDef] 在冻港做买卖，[PAWN_pronoun] 能一眼看出谁在虚报货价。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
     <skillGains>
-      <Social>5</Social>
-      <Intellectual>3</Intellectual>
-      <Cooking>2</Cooking>
+      <Social>4</Social>
+      <Intellectual>2</Intellectual>
+      <Cooking>1</Cooking>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Adult_03</defName>
     <slot>Adulthood</slot>
     <title>冰鹅·冰原钓手</title>
-    <titleShort>冰鹅·冰原钓手</titleShort>
-    <baseDesc>职业渔夫，看水色就知道鱼在哪。</baseDesc>
+    <titleShort>冰鹅·钓手</titleShort>
+    <baseDesc>[PAWN_nameDef] 是职业渔夫，[PAWN_pronoun] 看水色就知道鱼群在哪一层。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
     <skillGains>
-      <Animals>4</Animals>
-      <Cooking>4</Cooking>
-      <Intellectual>2</Intellectual>
+      <Animals>3</Animals>
+      <Cooking>3</Cooking>
+      <Intellectual>1</Intellectual>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Adult_04</defName>
     <slot>Adulthood</slot>
     <title>冰鹅·冰雕大师</title>
-    <titleShort>冰鹅·冰雕大师</titleShort>
-    <baseDesc>作品会在节庆上展出。</baseDesc>
+    <titleShort>冰鹅·雕师</titleShort>
+    <baseDesc>[PAWN_nameDef] 的冰雕会在节庆上展出，[PAWN_pronoun] 说冰会化，但看过的人不会忘。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
     <skillGains>
-      <Artistic>6</Artistic>
-      <Crafting>4</Crafting>
+      <Artistic>4</Artistic>
+      <Crafting>3</Crafting>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Adult_05</defName>
     <slot>Adulthood</slot>
     <title>冰鹅·雪橇车夫</title>
-    <titleShort>冰鹅·雪橇车夫</titleShort>
-    <baseDesc>驾驶雪橇队送货。</baseDesc>
+    <titleShort>冰鹅·车夫</titleShort>
+    <baseDesc>[PAWN_nameDef] 驾驶雪橇队送货，[PAWN_pronoun] 能在暴风雪里把货准时送到。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
     <skillGains>
-      <Animals>4</Animals>
-      <Construction>2</Construction>
-      <Melee>2</Melee>
+      <Animals>3</Animals>
+      <Construction>1</Construction>
+      <Melee>1</Melee>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Adult_06</defName>
     <slot>Adulthood</slot>
     <title>冰鹅·寒门盾卫</title>
-    <titleShort>冰鹅·寒门盾卫</titleShort>
-    <baseDesc>持盾护送商队穿过雪原。</baseDesc>
+    <titleShort>冰鹅·盾卫</titleShort>
+    <baseDesc>[PAWN_nameDef] 持寒门盾护着商队穿过雪原，[PAWN_pronoun] 的盾面上刻满了挡下的箭痕。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
     <skillGains>
-      <Melee>5</Melee>
-      <Shooting>3</Shooting>
-      <Medicine>2</Medicine>
+      <Melee>4</Melee>
+      <Shooting>2</Shooting>
+      <Medicine>1</Medicine>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Adult_07</defName>
     <slot>Adulthood</slot>
     <title>冰鹅·威灵炮手</title>
-    <titleShort>冰鹅·威灵炮手</titleShort>
-    <baseDesc>操作威灵大炮的炮手。</baseDesc>
+    <titleShort>冰鹅·炮手</titleShort>
+    <baseDesc>[PAWN_nameDef] 操作威灵大炮，[PAWN_pronoun] 喜欢听炮弹出膛那一声闷响。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
     <skillGains>
-      <Shooting>6</Shooting>
+      <Shooting>4</Shooting>
       <Intellectual>2</Intellectual>
     </skillGains>
   </BackstoryDef>
@@ -538,15 +547,15 @@
     <defName>Binguin_BS_Adult_08</defName>
     <slot>Adulthood</slot>
     <title>冰鹅·冰冠祭司</title>
-    <titleShort>冰鹅·冰冠祭司</titleShort>
-    <baseDesc>主持冰冠仪式。</baseDesc>
+    <titleShort>冰鹅·祭司</titleShort>
+    <baseDesc>[PAWN_nameDef] 主持冰冠仪式，[PAWN_pronoun] 相信寒能会记住每一个名字。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
     <skillGains>
-      <Social>5</Social>
-      <Artistic>3</Artistic>
-      <Intellectual>3</Intellectual>
+      <Social>3</Social>
+      <Artistic>2</Artistic>
+      <Intellectual>2</Intellectual>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
@@ -554,318 +563,318 @@
     <slot>Adulthood</slot>
     <title>冰鹅·渔场主</title>
     <titleShort>冰鹅·渔场主</titleShort>
-    <baseDesc>管理鱼池与渔获。</baseDesc>
+    <baseDesc>[PAWN_nameDef] 管着几口鱼池，[PAWN_pronoun] 对每条鱼的来历都心里有数。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
     <skillGains>
-      <Animals>4</Animals>
-      <Plants>3</Plants>
-      <Social>2</Social>
+      <Animals>3</Animals>
+      <Plants>2</Plants>
+      <Social>1</Social>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Adult_10</defName>
     <slot>Adulthood</slot>
     <title>冰鹅·极光测绘师</title>
-    <titleShort>冰鹅·极光测绘师</titleShort>
-    <baseDesc>绘制冰原地图。</baseDesc>
+    <titleShort>冰鹅·测绘师</titleShort>
+    <baseDesc>[PAWN_nameDef] 绘制冰原地图，[PAWN_pronoun] 画的地图连霜牙都愿意出钱买。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
     <skillGains>
-      <Intellectual>6</Intellectual>
-      <Artistic>2</Artistic>
+      <Intellectual>4</Intellectual>
+      <Artistic>1</Artistic>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Adult_11</defName>
     <slot>Adulthood</slot>
     <title>冰鹅·雪原斥候</title>
-    <titleShort>冰鹅·雪原斥候</titleShort>
-    <baseDesc>侦察霜牙动向。</baseDesc>
+    <titleShort>冰鹅·斥候</titleShort>
+    <baseDesc>[PAWN_nameDef] 侦察霜牙的动向，[PAWN_pronoun] 能在雪地里趴上一整天不动。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
     <skillGains>
-      <Shooting>4</Shooting>
-      <Animals>3</Animals>
-      <Intellectual>2</Intellectual>
+      <Shooting>3</Shooting>
+      <Animals>2</Animals>
+      <Intellectual>1</Intellectual>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Adult_12</defName>
     <slot>Adulthood</slot>
     <title>冰鹅·破冰船长</title>
-    <titleShort>冰鹅·破冰船长</titleShort>
-    <baseDesc>指挥破冰船在浮冰间穿行。</baseDesc>
+    <titleShort>冰鹅·船长</titleShort>
+    <baseDesc>[PAWN_nameDef] 指挥破冰船，[PAWN_pronoun] 的船在浮冰间走过最险的航道。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
     <skillGains>
-      <Construction>4</Construction>
-      <Intellectual>4</Intellectual>
-      <Social>2</Social>
+      <Construction>3</Construction>
+      <Intellectual>3</Intellectual>
+      <Social>1</Social>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Adult_13</defName>
     <slot>Adulthood</slot>
     <title>冰鹅·冰原医生</title>
-    <titleShort>冰鹅·冰原医生</titleShort>
-    <baseDesc>在雪原上行医。</baseDesc>
+    <titleShort>冰鹅·医生</titleShort>
+    <baseDesc>[PAWN_nameDef] 在雪原上行医，[PAWN_pronoun] 的药箱里一半是药，一半是酒。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
     <skillGains>
-      <Medicine>6</Medicine>
-      <Plants>2</Plants>
-      <Cooking>2</Cooking>
+      <Medicine>4</Medicine>
+      <Plants>1</Plants>
+      <Cooking>1</Cooking>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Adult_14</defName>
     <slot>Adulthood</slot>
     <title>冰鹅·机械装配师</title>
-    <titleShort>冰鹅·机械装配师</titleShort>
-    <baseDesc>装配冰鹅族机械。</baseDesc>
+    <titleShort>冰鹅·装配师</titleShort>
+    <baseDesc>[PAWN_nameDef] 装配冰鹅族的机械，[PAWN_pronoun] 听声音就能判断哪颗齿轮要换。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
     <skillGains>
-      <Crafting>6</Crafting>
-      <Intellectual>3</Intellectual>
+      <Crafting>4</Crafting>
+      <Intellectual>2</Intellectual>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Adult_15</defName>
     <slot>Adulthood</slot>
     <title>冰鹅·街头乐手</title>
-    <titleShort>冰鹅·街头乐手</titleShort>
-    <baseDesc>在街机旁弹唱。</baseDesc>
+    <titleShort>冰鹅·乐手</titleShort>
+    <baseDesc>[PAWN_nameDef] 在街机旁弹唱，[PAWN_pronoun] 的听众一半是来打游戏的。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
     <skillGains>
-      <Artistic>5</Artistic>
-      <Social>4</Social>
+      <Artistic>3</Artistic>
+      <Social>3</Social>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Adult_16</defName>
     <slot>Adulthood</slot>
     <title>冰鹅·演唱会主办</title>
-    <titleShort>冰鹅·演唱会主办</titleShort>
-    <baseDesc>筹办冰鹅族演唱会。</baseDesc>
+    <titleShort>冰鹅·主办</titleShort>
+    <baseDesc>[PAWN_nameDef] 筹办冰鹅族演唱会，[PAWN_pronoun] 最擅长把紧张的新人哄上台。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
     <skillGains>
-      <Social>5</Social>
-      <Artistic>4</Artistic>
-      <Intellectual>2</Intellectual>
+      <Social>4</Social>
+      <Artistic>2</Artistic>
+      <Intellectual>1</Intellectual>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Adult_17</defName>
     <slot>Adulthood</slot>
     <title>冰鹅·外交信使</title>
-    <titleShort>冰鹅·外交信使</titleShort>
-    <baseDesc>往来各派系送信。</baseDesc>
+    <titleShort>冰鹅·信使</titleShort>
+    <baseDesc>[PAWN_nameDef] 往来各派系送信，[PAWN_pronoun] 记得每个派系讨厌什么称呼。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
     <skillGains>
-      <Social>6</Social>
-      <Intellectual>3</Intellectual>
+      <Social>4</Social>
+      <Intellectual>2</Intellectual>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Adult_18</defName>
     <slot>Adulthood</slot>
     <title>冰鹅·冰窖管理员</title>
-    <titleShort>冰鹅·冰窖管理员</titleShort>
-    <baseDesc>管理全城的口粮储备。</baseDesc>
+    <titleShort>冰鹅·窖管</titleShort>
+    <baseDesc>[PAWN_nameDef] 管理全城口粮，[PAWN_pronoun] 能在一次盘点里发现少了三条鱼。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
     <skillGains>
-      <Cooking>4</Cooking>
-      <Intellectual>3</Intellectual>
-      <Social>2</Social>
+      <Cooking>3</Cooking>
+      <Intellectual>2</Intellectual>
+      <Social>1</Social>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Adult_19</defName>
     <slot>Adulthood</slot>
     <title>冰鹅·冻土农夫</title>
-    <titleShort>冰鹅·冻土农夫</titleShort>
-    <baseDesc>种耐寒作物。</baseDesc>
+    <titleShort>冰鹅·农夫</titleShort>
+    <baseDesc>[PAWN_nameDef] 种耐寒作物，[PAWN_pronoun] 的手一年四季都是裂的。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
     <skillGains>
-      <Plants>6</Plants>
-      <Cooking>2</Cooking>
+      <Plants>4</Plants>
+      <Cooking>1</Cooking>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Adult_20</defName>
     <slot>Adulthood</slot>
     <title>冰鹅·渔网编织师</title>
-    <titleShort>冰鹅·渔网编织师</titleShort>
-    <baseDesc>编织高级渔网。</baseDesc>
+    <titleShort>冰鹅·织网师</titleShort>
+    <baseDesc>[PAWN_nameDef] 编织高级渔网，[PAWN_pronoun] 织的网连冰湖里最大的鱼都挣不脱。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
     <skillGains>
-      <Crafting>5</Crafting>
-      <Animals>3</Animals>
+      <Crafting>3</Crafting>
+      <Animals>2</Animals>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Adult_21</defName>
     <slot>Adulthood</slot>
     <title>冰鹅·雪橇犬训练师</title>
-    <titleShort>冰鹅·雪橇犬训练师</titleShort>
-    <baseDesc>训练成群雪橇犬。</baseDesc>
+    <titleShort>冰鹅·训犬师</titleShort>
+    <baseDesc>[PAWN_nameDef] 训练雪橇犬队，[PAWN_pronoun] 说狗比人更懂什么叫忠诚。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
     <skillGains>
-      <Animals>6</Animals>
-      <Melee>2</Melee>
+      <Animals>4</Animals>
+      <Melee>1</Melee>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Adult_22</defName>
     <slot>Adulthood</slot>
     <title>冰鹅·寒地铁匠</title>
-    <titleShort>冰鹅·寒地铁匠</titleShort>
-    <baseDesc>打造寒铁武器。</baseDesc>
+    <titleShort>冰鹅·铁匠</titleShort>
+    <baseDesc>[PAWN_nameDef] 打造寒铁武器，[PAWN_pronoun] 打的刀能劈开冻硬的兽骨。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
     <skillGains>
-      <Crafting>6</Crafting>
-      <Melee>3</Melee>
+      <Crafting>4</Crafting>
+      <Melee>2</Melee>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Adult_23</defName>
     <slot>Adulthood</slot>
     <title>冰鹅·冰面走私客</title>
-    <titleShort>冰鹅·冰面走私客</titleShort>
-    <baseDesc>走私稀缺货物。</baseDesc>
+    <titleShort>冰鹅·走私客</titleShort>
+    <baseDesc>[PAWN_nameDef] 走私稀缺货物，[PAWN_pronoun] 的路线连巡逻队都摸不清。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
     <skillGains>
-      <Social>4</Social>
-      <Intellectual>3</Intellectual>
-      <Shooting>2</Shooting>
+      <Social>3</Social>
+      <Intellectual>2</Intellectual>
+      <Shooting>1</Shooting>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Adult_24</defName>
     <slot>Adulthood</slot>
     <title>冰鹅·雪原向导</title>
-    <titleShort>冰鹅·雪原向导</titleShort>
-    <baseDesc>带人穿越雪原。</baseDesc>
+    <titleShort>冰鹅·向导</titleShort>
+    <baseDesc>[PAWN_nameDef] 带人穿越雪原，[PAWN_pronoun] 从没让客人冻掉过一根手指。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
     <skillGains>
-      <Animals>4</Animals>
-      <Intellectual>4</Intellectual>
-      <Shooting>2</Shooting>
+      <Animals>3</Animals>
+      <Intellectual>2</Intellectual>
+      <Shooting>1</Shooting>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Adult_25</defName>
     <slot>Adulthood</slot>
     <title>冰鹅·冰川矿工</title>
-    <titleShort>冰鹅·冰川矿工</titleShort>
-    <baseDesc>在冰川下采矿。</baseDesc>
+    <titleShort>冰鹅·矿工</titleShort>
+    <baseDesc>[PAWN_nameDef] 在冰川下采矿，[PAWN_pronoun] 的矿灯从没在塌方前熄灭过。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
     <skillGains>
-      <Mining>6</Mining>
-      <Construction>3</Construction>
+      <Mining>4</Mining>
+      <Construction>2</Construction>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Adult_26</defName>
     <slot>Adulthood</slot>
     <title>冰鹅·雪屋建筑师</title>
-    <titleShort>冰鹅·雪屋建筑师</titleShort>
-    <baseDesc>设计冰屋与舞台。</baseDesc>
+    <titleShort>冰鹅·建筑师</titleShort>
+    <baseDesc>[PAWN_nameDef] 设计冰屋和舞台，[PAWN_pronoun] 的作品能扛住整季的暴风雪。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
     <skillGains>
-      <Construction>6</Construction>
-      <Artistic>2</Artistic>
+      <Construction>4</Construction>
+      <Artistic>1</Artistic>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Adult_27</defName>
     <slot>Adulthood</slot>
     <title>冰鹅·冰湖摆渡人</title>
-    <titleShort>冰鹅·冰湖摆渡人</titleShort>
-    <baseDesc>在浮冰间摆渡。</baseDesc>
+    <titleShort>冰鹅·摆渡人</titleShort>
+    <baseDesc>[PAWN_nameDef] 在浮冰间摆渡，[PAWN_pronoun] 的船从没翻过。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
     <skillGains>
-      <Animals>3</Animals>
-      <Melee>3</Melee>
-      <Intellectual>2</Intellectual>
+      <Animals>2</Animals>
+      <Melee>2</Melee>
+      <Intellectual>1</Intellectual>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Adult_28</defName>
     <slot>Adulthood</slot>
     <title>冰鹅·霜牙参谋</title>
-    <titleShort>冰鹅·霜牙参谋</titleShort>
-    <baseDesc>为敌对派系出谋划策。</baseDesc>
+    <titleShort>冰鹅·参谋</titleShort>
+    <baseDesc>[PAWN_nameDef] 替霜牙出谋划策，[PAWN_pronoun] 的作战图连敌对派系都偷偷研究过。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
     <skillGains>
-      <Intellectual>5</Intellectual>
-      <Social>3</Social>
-      <Shooting>2</Shooting>
+      <Intellectual>4</Intellectual>
+      <Social>2</Social>
+      <Shooting>1</Shooting>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Adult_29</defName>
     <slot>Adulthood</slot>
     <title>冰鹅·街机修理工</title>
-    <titleShort>冰鹅·街机修理工</titleShort>
-    <baseDesc>修电子游戏机。</baseDesc>
+    <titleShort>冰鹅·修理工</titleShort>
+    <baseDesc>[PAWN_nameDef] 修电子游戏机，[PAWN_pronoun] 能凭声音听出哪块电路板烧了。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
     <skillGains>
-      <Crafting>5</Crafting>
-      <Intellectual>4</Intellectual>
+      <Crafting>3</Crafting>
+      <Intellectual>3</Intellectual>
     </skillGains>
   </BackstoryDef>
   <BackstoryDef>
     <defName>Binguin_BS_Adult_30</defName>
     <slot>Adulthood</slot>
     <title>冰鹅·吟游诗人</title>
-    <titleShort>冰鹅·吟游诗人</titleShort>
-    <baseDesc>四处传唱冰鹅史诗。</baseDesc>
+    <titleShort>冰鹅·诗人</titleShort>
+    <baseDesc>[PAWN_nameDef] 四处传唱冰鹅史诗，[PAWN_pronoun] 的琴声比他的剑更有名。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
     <skillGains>
-      <Artistic>5</Artistic>
-      <Social>5</Social>
-      <Animals>2</Animals>
+      <Artistic>4</Artistic>
+      <Social>3</Social>
+      <Animals>1</Animals>
     </skillGains>
   </BackstoryDef>
 </Defs>
