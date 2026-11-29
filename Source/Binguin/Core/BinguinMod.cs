@@ -80,6 +80,7 @@ namespace Binguin.Core
 
     public class BinguinMod : Mod
     {
+        private Vector2 settingsScroll;
         public static BinguinSettings Settings;
 
         public BinguinMod(ModContentPack content) : base(content)
@@ -122,8 +123,11 @@ namespace Binguin.Core
 
         public override void DoSettingsWindowContents(Rect inRect)
         {
+            // ★ 2026-11-29：条目越来越多，低分辨率下末尾按钮会超出窗口 → 加滚动容器
+            Rect viewRect = new Rect(0f, 0f, inRect.width - 20f, 1500f);
+            Widgets.BeginScrollView(inRect, ref settingsScroll, viewRect);
             Listing_Standard ls = new Listing_Standard();
-            ls.Begin(inRect);
+            ls.Begin(viewRect);
             ls.Label("Binguin_Interface_002".Translate().ToString());
             ls.Gap(2f);
             ls.Label("Binguin_Interface_003".Translate().ToString());
@@ -212,7 +216,7 @@ namespace Binguin.Core
             ls.Label("Binguin_Arcade_SongFolderPath".Translate().ToString() + BinguinRhythmSongs.FolderPath);
 
             ls.End();
-
+            Widgets.EndScrollView();
         }
     }
 }

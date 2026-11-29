@@ -315,7 +315,17 @@ namespace Binguin.Feature.Band
     {
         static BinguinBandPatches()
         {
-            Harmony harmony = new Harmony("zengbing.binguin.band");
+            Harmony harmony;
+            try
+            {
+                harmony = new Harmony("zengbing.binguin.band");
+            }
+            catch (Exception e)
+            {
+                BinguinLogUtility.Log("Harmony 实例化失败，本类补丁全部跳过：" + e.Message,
+                    severity: 2, isDebug: false);
+                return;
+            }
             int ok = 0;
 
             // ① 地标可选任意材料（用户要求：桌子随意材料）

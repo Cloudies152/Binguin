@@ -75,10 +75,16 @@ namespace Binguin.Patch
                 }
                 HarmonyMethod pre = HM(prefixType, prefixMethod);
                 HarmonyMethod post = HM(postfixType, postfixMethod);
-                if (pre == null && post == null)
+                // 只要调用方声明了 pre 或 post，就必须真的找到；
+                // 只挂上一半也算失败（原来 pre/post 都空才报错，半挂会静默漏掉）
+                bool needPre = prefixType != null && !prefixMethod.NullOrEmpty();
+                bool needPost = postfixType != null && !postfixMethod.NullOrEmpty();
+                if ((needPre && pre == null) || (needPost && post == null))
                 {
                     patchFail++;
-                    BinguinLogUtility.Log("补丁方法未找到，补丁未挂载：" + label, severity: 1, isDebug: false);
+                    BinguinLogUtility.Log("补丁方法部分未找到（pre=" + (pre != null)
+                        + ", post=" + (post != null) + "），补丁未挂载：" + label,
+                        severity: 1, isDebug: false);
                     return;
                 }
                 harmony.Patch(target, prefix: pre, postfix: post);
@@ -95,7 +101,17 @@ namespace Binguin.Patch
 
         static HarmonyPatches_Binguin()
         {
-            Harmony harmony = new Harmony("binguin.race");
+            Harmony harmony;
+            try
+            {
+                harmony = new Harmony("binguin.race");
+            }
+            catch (Exception e)
+            {
+                BinguinLogUtility.Log("Harmony 实例化失败，本类补丁全部跳过：" + e.Message,
+                    severity: 2, isDebug: false);
+                return;
+            }
 
             SafePatch(harmony, AccessTools.Method(typeof(Thing), "DynamicDrawPhase", new Type[] { typeof(DrawPhase) }),
                 "冰鹅族实体：主线程预绘制（1.7）",

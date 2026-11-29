@@ -133,6 +133,7 @@ namespace Binguin.Feature.Raids
             if (parms.raidStrategy != null) return false;      // 剧本/任务已指定策略 → 不插手
             if (parms.silent) return false;
             if (parms.customLetterLabel != null) return false; // 已被别人定制过
+            if (Binguin.Feature.Band.BinguinConcert.Active) return false; // 演唱会期间交给拦袭击补丁
             if (!(parms.target is Map)) return false;
             return true;
         }
@@ -187,8 +188,11 @@ namespace Binguin.Feature.Raids
         // ==================== 主流程 ====================
 
         private static bool TryExecuteWorkerPrefix(IncidentWorker_RaidEnemy __instance,
-            IncidentParms parms, ref bool __result)
+            IncidentParms parms, ref bool __result, bool __runOriginal)
         {
+            // 前面的 prefix（如演唱会拦袭击）已经把原方法拦下时，这里不能再插手，
+            // 否则会「当场照打一份 + 再加一场延时队列」。
+            if (!__runOriginal) return true;
             if (inProgress) return true;          // 第二遍（以及任何重入）走原版
             try
             {

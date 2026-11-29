@@ -101,6 +101,9 @@ namespace Binguin.Feature.Band
             BinguinConcertSongs.ResetCache();
         }
 
+        /// <summary>本进程内由扫描器创建过的曲目名（跨重扫保留，用于统计"已载入"）</summary>
+        private static readonly HashSet<string> createdNames = new HashSet<string>();
+
         private static void Scan()
         {
             LoadedNames.Clear();
@@ -126,6 +129,7 @@ namespace Binguin.Feature.Band
 
             int added = 0;
             int skipped = 0;
+            HashSet<string> present = new HashSet<string>();
             for (int i = 0; i < files.Length; i++)
             {
                 string full = files[i];
@@ -147,6 +151,11 @@ namespace Binguin.Feature.Band
                 //   判据用 **clipPath**（比 defName 可靠：玩家可能改了文件名）。
                 if (AlreadyDefined(relPath))
                 {
+                    // 上一次扫描创建的 def 仍在（重扫时必然命中），计入"已载入"里
+                    if (createdNames.Contains(nameNoExt))
+                    {
+                        present.Add(nameNoExt);
+                    }
                     continue;
                 }
 
@@ -155,7 +164,8 @@ namespace Binguin.Feature.Band
                     if (CreateOne(nameNoExt, relPath, full))
                     {
                         added++;
-                        LoadedNames.Add(nameNoExt);
+                        createdNames.Add(nameNoExt);
+                        present.Add(nameNoExt);
                     }
                     else
                     {
@@ -170,6 +180,12 @@ namespace Binguin.Feature.Band
                 }
             }
 
+            // LoadedNames = 本次目录里仍然存在的"扫描器创建过的"曲目（删除的自动消失）
+            LoadedNames.Clear();
+            foreach (string n in present)
+            {
+                LoadedNames.Add(n);
+            }
             LastResult = "Binguin_Interface_058".Translate().ToString() + added + "Binguin_Interface_059".Translate().ToString() + skipped + "Binguin_Interface_060".Translate().ToString();
             BinguinLogUtility.Log("自定义歌曲库：" + LastResult + "（目录 " + FolderPath + "）",
                 isDebug: false);

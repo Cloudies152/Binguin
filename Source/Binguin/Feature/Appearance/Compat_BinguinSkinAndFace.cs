@@ -105,7 +105,17 @@ namespace Binguin.Feature.Appearance
 
         static Compat_BinguinSkinAndFace()
         {
-            Harmony harmony = new Harmony("binguin.race.compat");
+            Harmony harmony;
+            try
+            {
+                harmony = new Harmony("binguin.race.compat");
+            }
+            catch (Exception e)
+            {
+                BinguinLogUtility.Log("Harmony 实例化失败，本类补丁全部跳过：" + e.Message,
+                    severity: 2, isDebug: false);
+                return;
+            }
             PatchWhiteSkin(harmony);
             PatchFacialAnimation(harmony);
             PatchHeadDiagnostic(harmony);

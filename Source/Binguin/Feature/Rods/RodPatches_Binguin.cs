@@ -27,7 +27,17 @@ namespace Binguin.Feature.Rods
     {
         static RodPatches_Binguin()
         {
-            Harmony harmony = new Harmony("binguin.race.rod");
+            Harmony harmony;
+            try
+            {
+                harmony = new Harmony("binguin.race.rod");
+            }
+            catch (Exception e)
+            {
+                BinguinLogUtility.Log("Harmony 实例化失败，本类补丁全部跳过：" + e.Message,
+                    severity: 2, isDebug: false);
+                return;
+            }
 
             // 1) 击杀心情（人肉饵）——★ 每个 patch 独立 try/catch：
             //    一个失败不能连累另一个（之前 prefix 参数名写错导致两个全没挂）
