@@ -497,7 +497,23 @@ namespace Binguin.Feature.Diplomacy
                 {
                     return;
                 }
-                LordMaker.MakeNewLord(Faction.OfPlayer,
+                // ★ 参考绮罗「后勤支援」（QuestPart_Leave）的做法：
+                //   离开前先把派系改回冰鹅族，这样走人不会触发原版
+                //   「殖民者离开」的提示/心情，也不会走难民逻辑。
+                Faction home = PeacefulFaction();
+                for (int i = 0; i < alive.Count; i++)
+                {
+                    Pawn p = alive[i];
+                    if (p.GetLord() != null)
+                    {
+                        p.GetLord().Notify_PawnLost(p, PawnLostCondition.ForcedByQuest);
+                    }
+                    if (home != null && p.Faction != home)
+                    {
+                        p.SetFaction(home);
+                    }
+                }
+                LordMaker.MakeNewLord(home != null ? home : Faction.OfPlayer,
                     new LordJob_ExitMapBest(LocomotionUrgency.Jog, false, true), map, alive);
                 Messages.Message("Binguin_Aid_Leaving".Translate(), MessageTypeDefOf.NeutralEvent, false);
             }
