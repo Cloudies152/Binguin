@@ -1024,7 +1024,7 @@
     <slot>Adulthood</slot>
     <title>冰鹅·摇滚巨星</title>
     <titleShort>冰鹅·摇滚巨星</titleShort>
-    <baseDesc>[PAWN_nameDef] 是冻港冰舞台上最亮的那一个：四声部的嗓子、半截麦克风立杆、把整座剧场的观众教成合唱团。[PAWN_pronoun] 唱到高音时会张开双臂，像要把屋顶掀掉；有人问 [PAWN_pronoun] 为什么不肯唱慢歌，[PAWN_pronoun] 说慢歌留给散场以后。</baseDesc>
+    <baseDesc>[PAWN_nameDef] 给自己改过名字，也给乐队设计过纹章；领口开到场灯都嫌晃眼，半截麦克风举得像一把剑。写歌时 [PAWN_pronoun] 从不听劝，硬把歌剧、合唱和摇滚塞进同一首里，录完最后一段高音，棚里半天没人说话。棚里还养着一群猫，据说它们只肯在 [PAWN_pronoun] 开嗓时安静下来。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
