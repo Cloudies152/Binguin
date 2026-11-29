@@ -136,7 +136,7 @@
             <li>ComponentIndustrial</li>
           </thingDefs>
         </filter>
-        <count>12</count>
+        <count>8</count>
       </li>
       <li>
         <filter>
@@ -152,7 +152,7 @@
             <li>Steel</li>
           </thingDefs>
         </filter>
-        <count>100</count>
+        <count>75</count>
       </li>
     </ingredients>
     <products>
