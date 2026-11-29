@@ -1125,4 +1125,18 @@
       <li>Intellectual</li>
     </workDisables>
   </BackstoryDef>
+  <BackstoryDef>
+    <defName>Binguin_BS_Child_34</defName>
+    <slot>Childhood</slot>
+    <title>冰鹅·海藻球收藏家</title>
+    <titleShort>冰鹅·海藻球</titleShort>
+    <baseDesc>[PAWN_nameDef] 是一位很喜欢海藻球的小冰鹅，[PAWN_pronoun] 的房间里堆满了从母星带过来的各类海藻球样本。虽说其他同族对 [PAWN_pronoun] 的爱好都不怎么看好，但 [PAWN_pronoun] 还是在跟一位苍白的、流着黑血的异族达成了共识。</baseDesc>
+    <spawnCategories>
+      <li>BinguinChildhood</li>
+    </spawnCategories>
+    <skillGains>
+      <Plants>4</Plants>
+      <Intellectual>4</Intellectual>
+    </skillGains>
+  </BackstoryDef>
 </Defs>
