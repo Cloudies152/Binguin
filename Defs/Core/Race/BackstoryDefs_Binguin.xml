@@ -947,4 +947,18 @@
       <Artistic>3</Artistic>
     </skillGains>
   </BackstoryDef>
+  <BackstoryDef>
+    <defName>Binguin_BS_Adult_57</defName>
+    <slot>Adulthood</slot>
+    <title>冰鹅·宗教改革者</title>
+    <titleShort>冰鹅·改革者</titleShort>
+    <baseDesc>[PAWN_nameDef] 喜欢吹捧冰鹅已经全然败坏，喜欢吹捧只有有限的人得救，喜欢吹捧 [PAWN_pronoun] 家的神学最正统。遇到不喜欢 [PAWN_pronoun] 这一套的其他宗教改革者，[PAWN_pronoun] 也很乐意和旧宗一起吃冰鹅烧烤。</baseDesc>
+    <spawnCategories>
+      <li>BinguinAdulthood</li>
+    </spawnCategories>
+    <skillGains>
+      <Social>5</Social>
+      <Shooting>5</Shooting>
+    </skillGains>
+  </BackstoryDef>
 </Defs>
