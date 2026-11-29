@@ -721,4 +721,5 @@
   <Binguin_ConcertScene_Lights>灯光 {0}</Binguin_ConcertScene_Lights>
   <Binguin_ConcertScene_Audience>观众 {0}</Binguin_ConcertScene_Audience>
   <Binguin_ConcertScene_NoBand>乐手还没上场</Binguin_ConcertScene_NoBand>
+  <Binguin_AlgaeBox_Progress>藻类产出进度：</Binguin_AlgaeBox_Progress>
 </LanguageData>

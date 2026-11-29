@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  冰鹅族【藻类】与【藻类种植箱】（2026-11-29）
+
+  用户需求：
+  · 2x2、钢铁建造、放下即自动产出
+  · 每 3 天 50 藻类，每份 0.05 营养，素食
+  · 含藻类的食物吃下去 -2 心情
+  · 科技：增冰鹅鹅
+-->
+<Defs>
+
+  <!-- ============ 藻类（生食素材） ============ -->
+  <ThingDef ParentName="PlantFoodRawBase">
+    <defName>Binguin_Algae</defName>
+    <label>藻类</label>
+    <description>从冰层下捞上来的黏滑藻团，是冰鹅族母星海洋里最常见的东西。能吃，但味道实在谈不上好。</description>
+    <graphicData>
+      <texPath>Things/Item/Resource/Binguin_Algae</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>0.6</MarketValue>
+      <Mass>0.02</Mass>
+      <Nutrition>0.05</Nutrition>
+      <DeteriorationRate>2</DeteriorationRate>
+      <Flammability>0.2</Flammability>
+    </statBases>
+    <ingestible>
+      <foodType>VegetableOrFruit</foodType>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>15</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ============ 藻类种植箱 ============ -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>Binguin_AlgaeBox</defName>
+    <label>藻类种植箱</label>
+    <description>一个灌满海水的冰玻璃箱子，藻类在里面自行生长。放下去就不用管，每三天能收一茬。</description>
+    <thingClass>Building</thingClass>
+    <tickerType>Normal</tickerType>
+    <graphicData>
+      <texPath>Things/Building/Binguin/AlgaeBox</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+      <shadowData>
+        <volume>(1.8, 0.3, 1.8)</volume>
+      </shadowData>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.35</fillPercent>
+    <blockWind>false</blockWind>
+    <size>(2,2)</size>
+    <designationCategory>BinguinBuilding</designationCategory>
+    <uiOrder>185</uiOrder>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <WorkToBuild>1200</WorkToBuild>
+      <Mass>20</Mass>
+      <Flammability>0.2</Flammability>
+      <Beauty>-2</Beauty>
+    </statBases>
+    <costList>
+      <Steel>75</Steel>
+    </costList>
+    <comps>
+      <li Class="Binguin.Feature.Production.CompProperties_BinguinAlgaeBox, Binguin">
+        <produceInterval>180000</produceInterval>
+        <produceCount>50</produceCount>
+        <productDef>Binguin_Algae</productDef>
+      </li>
+    </comps>
+    <researchPrerequisites>
+      <li>Binguin_ResearchIcyPeaks</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <!-- ============ 吃了含藻类的食物 ============ -->
+  <ThoughtDef>
+    <defName>Binguin_AteAlgae</defName>
+    <durationDays>1</durationDays>
+    <stages>
+      <li>
+        <label>吃了藻类</label>
+        <description>那股滑腻的味道还留在嘴里。</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
