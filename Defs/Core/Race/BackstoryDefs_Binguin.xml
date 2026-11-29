@@ -1040,4 +1040,19 @@
       </li>
     </forcedTraits>
   </BackstoryDef>
+  <BackstoryDef>
+    <defName>Binguin_BS_Adult_63</defName>
+    <slot>Adulthood</slot>
+    <title>冰鹅·小号掌控者</title>
+    <titleShort>冰鹅·小号手</titleShort>
+    <baseDesc>最喜欢的乐器？小号吧。虽然也称不上是精通就是了（笑）。不过音乐还挺不错的对吧，希望能一直做下去。</baseDesc>
+    <spawnCategories>
+      <li>BinguinAdulthood</li>
+    </spawnCategories>
+    <skillGains>
+      <Artistic>5</Artistic>
+      <Crafting>5</Crafting>
+      <Intellectual>5</Intellectual>
+    </skillGains>
+  </BackstoryDef>
 </Defs>
