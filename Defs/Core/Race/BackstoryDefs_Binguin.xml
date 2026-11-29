@@ -976,4 +976,18 @@
       <Intellectual>-2</Intellectual>
     </skillGains>
   </BackstoryDef>
+  <BackstoryDef>
+    <defName>Binguin_BS_Adult_59</defName>
+    <slot>Adulthood</slot>
+    <title>冰鹅·伪史论传播者</title>
+    <titleShort>冰鹅·伪史论者</titleShort>
+    <baseDesc>[PAWN_nameDef] 坚信冰鹅族其实是「神族羊人」的后裔：母星根本没有被巨舰清理，是羊人用星门把整颗星球搬走了。[PAWN_pronoun] 常年蹲在冻港码头散发手抄小册子，逢人便讲这段被「官方观察站」掩盖的真相，还说自己手里有一块羊人留下的星图碎片——其实是鱼市捡的碎冰。</baseDesc>
+    <spawnCategories>
+      <li>BinguinAdulthood</li>
+    </spawnCategories>
+    <skillGains>
+      <Social>3</Social>
+      <Intellectual>-2</Intellectual>
+    </skillGains>
+  </BackstoryDef>
 </Defs>
