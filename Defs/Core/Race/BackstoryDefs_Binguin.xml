@@ -1174,4 +1174,18 @@
       <Melee>12</Melee>
     </skillGains>
   </BackstoryDef>
+  <BackstoryDef>
+    <defName>Binguin_BS_Child_37</defName>
+    <slot>Childhood</slot>
+    <title>冰鹅·鼠鼠</title>
+    <titleShort>冰鹅·鼠鼠</titleShort>
+    <baseDesc>[PAWN_nameDef] 长这么高可能是贴图错误……</baseDesc>
+    <spawnCategories>
+      <li>BinguinChildhood</li>
+    </spawnCategories>
+    <skillGains>
+      <Mining>4</Mining>
+      <Plants>4</Plants>
+    </skillGains>
+  </BackstoryDef>
 </Defs>
