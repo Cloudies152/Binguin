@@ -103,6 +103,9 @@ namespace Binguin.Feature.Band
         /// <summary>取消原因（非空表示这场已经废了，等 Tick 清理）。</summary>
         public string cancelReason;
 
+        /// <summary>乐队彩蛋是否已经判定过（每场只掷一次）。</summary>
+        public bool bandCameoDone;
+
         // ── 运行时缓存（不进存档）──
         private Map cachedMap;
 
@@ -191,6 +194,7 @@ namespace Binguin.Feature.Band
             Scribe_Values.Look<int>(ref mapId, "binguinBookingMap", -1, false);
             Scribe_Values.Look<string>(ref cancelReason, "binguinBookingCancel", null, false);
             Scribe_Values.Look<bool>(ref awaitingStart, "binguinBookingAwaiting", false, false);
+            Scribe_Values.Look<bool>(ref bandCameoDone, "binguinBookingBandCameo", false, false);
             Scribe_Values.Look<int>(ref assembledTick, "binguinBookingAssembledTick", 0, false);
             Scribe_Collections.Look<string, Pawn>(ref musicians, "binguinBookingMusicians",
                 LookMode.Value, LookMode.Reference);

@@ -1270,8 +1270,9 @@
     <titleShort>冰鹅·贝斯手</titleShort>
     <baseDesc>「.......」</baseDesc>
     <spawnCategories>
-      <li>BinguinAdulthood</li>
+      <li>BinguinBand</li>
     </spawnCategories>
+    <shuffleable>false</shuffleable>
     <skillGains>
       <Artistic>6</Artistic>
     </skillGains>
@@ -1283,8 +1284,9 @@
     <titleShort>冰鹅·吉他手</titleShort>
     <baseDesc>「怎么样，姐的这 c 和弦。」</baseDesc>
     <spawnCategories>
-      <li>BinguinAdulthood</li>
+      <li>BinguinBand</li>
     </spawnCategories>
+    <shuffleable>false</shuffleable>
     <skillGains>
       <Artistic>6</Artistic>
     </skillGains>
@@ -1296,8 +1298,9 @@
     <titleShort>冰鹅·鼓手</titleShort>
     <baseDesc>「竟然无使镫？」</baseDesc>
     <spawnCategories>
-      <li>BinguinAdulthood</li>
+      <li>BinguinBand</li>
     </spawnCategories>
+    <shuffleable>false</shuffleable>
     <skillGains>
       <Artistic>6</Artistic>
       <Melee>4</Melee>
@@ -1310,8 +1313,9 @@
     <titleShort>冰鹅·键盘手</titleShort>
     <baseDesc>「我，无畏遗忘。」</baseDesc>
     <spawnCategories>
-      <li>BinguinAdulthood</li>
+      <li>BinguinBand</li>
     </spawnCategories>
+    <shuffleable>false</shuffleable>
     <skillGains>
       <Artistic>6</Artistic>
     </skillGains>
@@ -1323,8 +1327,9 @@
     <titleShort>冰鹅·主唱</titleShort>
     <baseDesc>「你愿意和我组一辈子乐队吗？」</baseDesc>
     <spawnCategories>
-      <li>BinguinAdulthood</li>
+      <li>BinguinBand</li>
     </spawnCategories>
+    <shuffleable>false</shuffleable>
     <skillGains>
       <Artistic>8</Artistic>
       <Social>-2</Social>

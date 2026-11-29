@@ -148,6 +148,22 @@ namespace Binguin.Feature.Band
                     GiveGuestsLord(guests, map, b.venueCenter);
                 }
 
+                // ★ 彩蛋：本场邀请了冰鹅派系 → 5% 概率整支乐队到场
+                List<Pawn> band = BinguinBandCameo.TrySpawn(b, map, b.venueCenter);
+                if (band != null && band.Count > 0)
+                {
+                    if (b.guests == null) b.guests = new List<Pawn>();
+                    for (int bi = 0; bi < band.Count; bi++)
+                    {
+                        Pawn bg = band[bi];
+                        if (bg == null) continue;
+                        SendWatchJob(bg, b.venueCenter, map, mic);
+                        b.guests.Add(bg);
+                        Audience.Add(bg);
+                    }
+                    GiveGuestsLord(band, map, b.venueCenter);
+                }
+
                 // 诊断用：观众里"殖民者 / 贵宾"各多少（2026-10-22 排查"只来一个派系"）
                 int guestInAudience = 0;
                 if (b.guests != null)
