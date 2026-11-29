@@ -64,7 +64,7 @@ namespace Binguin.Feature.Band
     public static class Patch_ConcertBlockRaid
     {
         [HarmonyPriority(Priority.First)]
-        public static bool Prefix(IncidentWorker __instance, IncidentParms parms)
+        public static bool Prefix(IncidentWorker __instance, IncidentParms parms, ref bool __result)
         {
             try
             {
@@ -82,6 +82,8 @@ namespace Binguin.Feature.Band
                 Messages.Message("Binguin_Concert_EnemyWatching".Translate(),
                     MessageTypeDefOf.NeutralEvent);
                 BinguinLogUtility.Log("演唱会期间拦下一场袭击，延后 8 小时。");
+                // 原方法被跳过时 __result 是默认值，显式给 true 防止后续 postfix 误读
+                __result = true;
                 return false;   // 本次不执行
             }
             catch (Exception e)
