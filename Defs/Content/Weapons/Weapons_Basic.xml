@@ -251,7 +251,7 @@
             <li>Steel</li>
           </thingDefs>
         </filter>
-        <count>120</count>
+        <count>90</count>
       </li>
       <li>
         <filter>
@@ -269,7 +269,15 @@
         </filter>
         <count>1</count>
       </li>
-    </ingredients>
+          <li>
+        <filter>
+          <thingDefs>
+            <li>Binguin_FrostIron</li>
+          </thingDefs>
+        </filter>
+        <count>30</count>
+      </li>
+</ingredients>
     <products>
       <Binguin_Shotgun>1</Binguin_Shotgun>
     </products>

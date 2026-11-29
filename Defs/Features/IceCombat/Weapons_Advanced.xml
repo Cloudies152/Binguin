@@ -156,7 +156,7 @@
             <li>Steel</li>
           </thingDefs>
         </filter>
-        <count>160</count>
+        <count>130</count>
       </li>
       <li>
         <filter>
@@ -174,7 +174,15 @@
         </filter>
         <count>1</count>
       </li>
-    </ingredients>
+          <li>
+        <filter>
+          <thingDefs>
+            <li>Binguin_FrostIron</li>
+          </thingDefs>
+        </filter>
+        <count>30</count>
+      </li>
+</ingredients>
     <products>
       <Binguin_AssaultRifle>1</Binguin_AssaultRifle>
     </products>
@@ -302,7 +310,7 @@
             <li>Steel</li>
           </thingDefs>
         </filter>
-        <count>160</count>
+        <count>130</count>
       </li>
       <li>
         <filter>
@@ -320,7 +328,15 @@
         </filter>
         <count>1</count>
       </li>
-    </ingredients>
+          <li>
+        <filter>
+          <thingDefs>
+            <li>Binguin_FrostIron</li>
+          </thingDefs>
+        </filter>
+        <count>30</count>
+      </li>
+</ingredients>
     <products>
       <Binguin_PrecisionRifle>1</Binguin_PrecisionRifle>
     </products>
