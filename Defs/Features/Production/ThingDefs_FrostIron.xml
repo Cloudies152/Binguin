@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  冰鹅族【寒铁】材料（2026-11-29）
+
+  用户设定：寒铁由天外陨石开采而得，会产生冷冻的灵能。
+  · 只能通过陨石引导器（Binguin_MeteorGuide）引下寒铁矿陨石获得，每颗陨石 15 寒铁
+  · 或用 75 钢铁 + 25 冰岩砖 在原版锻造台合成 60 寒铁
+  · 属性参考铀，数值由用户确定：
+      市场价 8 / 重量 1 / 钝器伤害 1.6 / 利器伤害 1.1 / 近战冷却 1.15
+      / 美观 1 / 御寒 10 / 耐久 3
+-->
+<Defs>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>Binguin_FrostIron</defName>
+    <label>寒铁</label>
+    <description>从坠落陨石中开采出的深蓝色金属，摸上去像握住一块未化的冰。它能在被打磨时缓慢释放冷冻的灵能，是冰鹅族武器与护甲的根本材料。</description>
+    <graphicData>
+      <texPath>Things/Item/Resource/Binguin_FrostIron</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <useHitPoints>false</useHitPoints>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Metal_Drop</soundDrop>
+    <statBases>
+      <MarketValue>8</MarketValue>
+      <Mass>1</Mass>
+      <StuffPower_Armor_Sharp>1.15</StuffPower_Armor_Sharp>
+      <StuffPower_Armor_Blunt>0.55</StuffPower_Armor_Blunt>
+      <StuffPower_Armor_Heat>0.45</StuffPower_Armor_Heat>
+      <StuffPower_Insulation_Cold>10</StuffPower_Insulation_Cold>
+      <StuffPower_Insulation_Heat>0</StuffPower_Insulation_Heat>
+      <SharpDamageMultiplier>1.1</SharpDamageMultiplier>
+      <BluntDamageMultiplier>1.6</BluntDamageMultiplier>
+    </statBases>
+    <thingCategories>
+      <li>ResourcesRaw</li>
+    </thingCategories>
+    <burnableByRecipe>false</burnableByRecipe>
+    <smeltable>true</smeltable>
+    <stuffProps>
+      <categories>
+        <li>Metallic</li>
+      </categories>
+      <appearance>Metal</appearance>
+      <commonality>0.05</commonality>
+      <color>(150,190,215)</color>
+      <constructEffect>ConstructMetal</constructEffect>
+      <isAirtight>true</isAirtight>
+      <soundImpactBullet>BulletImpact_Metal</soundImpactBullet>
+      <soundMeleeHitSharp>MeleeHit_Metal_Sharp</soundMeleeHitSharp>
+      <soundMeleeHitBlunt>MeleeHit_Metal_Blunt</soundMeleeHitBlunt>
+      <soundImpactMelee>Pawn_Melee_Punch_HitBuilding_Metal</soundImpactMelee>
+      <statFactors>
+        <MaxHitPoints>3</MaxHitPoints>
+        <WorkToMake>2.2</WorkToMake>
+        <WorkToBuild>2.2</WorkToBuild>
+        <Beauty>1</Beauty>
+        <Flammability>0.0</Flammability>
+        <DoorOpenSpeed>0.7</DoorOpenSpeed>
+        <MeleeWeapon_CooldownMultiplier>1.15</MeleeWeapon_CooldownMultiplier>
+      </statFactors>
+    </stuffProps>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+  </ThingDef>
+
+  <!-- 寒铁矿陨石：由陨石引导器引下，每颗 1 块，可采 15 寒铁 -->
+  <ThingDef ParentName="RockBase">
+    <defName>Binguin_MineableFrostIron</defName>
+    <label>寒铁矿陨石</label>
+    <description>一颗冻得发蓝的陨石。砸开外层冰壳，里面是能提炼寒铁的矿脉。</description>
+    <graphicData>
+      <texPath>Things/Building/Linked/RockFlecked_Atlas</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <color>(120,150,175)</color>
+      <colorTwo>(190,225,240)</colorTwo>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>4000</MaxHitPoints>
+    </statBases>
+    <building>
+      <isResourceRock>true</isResourceRock>
+      <mineableThing>Binguin_FrostIron</mineableThing>
+      <mineableYield>15</mineableYield>
+      <mineableScatterCommonality>0</mineableScatterCommonality>
+      <veinMineable>false</veinMineable>
+    </building>
+  </ThingDef>
+
+  <!-- 原版锻造台合成：75 钢铁 + 25 冰岩砖 → 60 寒铁 -->
+  <RecipeDef>
+    <defName>Binguin_MakeFrostIron</defName>
+    <label>冶炼寒铁</label>
+    <description>把钢铁与冰岩砖一起熔炼，得到能承载冷冻灵能的寒铁。</description>
+    <jobString>正在冶炼寒铁……</jobString>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <workAmount>1200</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>75</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Binguin_IceRockBrick</li>
+          </thingDefs>
+        </filter>
+        <count>25</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>Binguin_IceRockBrick</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <Binguin_FrostIron>60</Binguin_FrostIron>
+    </products>
+    <recipeUsers>
+      <li>FueledSmithy</li>
+      <li>ElectricSmithy</li>
+    </recipeUsers>
+  </RecipeDef>
+
+</Defs>

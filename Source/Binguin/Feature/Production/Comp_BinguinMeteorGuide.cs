@@ -9,7 +9,7 @@
 //   - 进度每前进 10% 判定一次发现陨石，发现概率 = 当前进度百分比
 //   - 进度到 100% 保底发现（100% 需要 180,000 tick 基础工作量）
 //   - 发现的陨石存入仪器（最多 20 颗），10 天后过期
-//   - 陨石类型概率：铁60% / 铀15% / 玻璃钢10% / 零部件10% / 银2% / 金2% / 翡翠1%
+//   - 陨石类型概率：铁50% / 铀15% / 玻璃钢10% / 寒铁10% / 零部件10% / 银2% / 金2% / 翡翠1%
 //   - ★ v2：发现陨石时弹出信件（Letter）
 //   - 点击「引导陨石」→ 地图选点 → 1-2 小时内（3600~7200 tick）坠落
 //   - ★ v2：dev 按钮「立即发现陨石」
@@ -187,19 +187,20 @@ namespace Binguin.Feature.Production
             }
         }
 
-        // 陨石类型权重：铁60/铀15/玻璃钢10/零部件10/银2/金2/翡翠1（总 100）
+        // 陨石类型权重：铁50/铀15/玻璃钢10/寒铁10/零部件10/银2/金2/翡翠1（总 100）
         // ★ v3：key 改为"资源岩"（MineableXxx）——原版 MeteoriteImpact 的陨石
         //   就是可挖掘的资源岩（ThingSetMaker_Meteorite 生成 8~20 块 Mineable）
         private static readonly List<KeyValuePair<string, int>> MeteorTable =
             new List<KeyValuePair<string, int>>
             {
-                new KeyValuePair<string, int>("MineableSteel", 60),
+                new KeyValuePair<string, int>("MineableSteel", 50),
                 new KeyValuePair<string, int>("MineableUranium", 15),
                 new KeyValuePair<string, int>("MineablePlasteel", 10),
                 new KeyValuePair<string, int>("MineableComponentsIndustrial", 10),
                 new KeyValuePair<string, int>("MineableSilver", 2),
                 new KeyValuePair<string, int>("MineableGold", 2),
-                new KeyValuePair<string, int>("MineableJade", 1)
+                new KeyValuePair<string, int>("MineableJade", 1),
+                new KeyValuePair<string, int>("Binguin_MineableFrostIron", 10)
             };
 
         private static string RollMineral()
@@ -356,7 +357,10 @@ namespace Binguin.Feature.Production
                     BinguinLogUtility.Log("陨石资源岩 def 不存在: " + rec.mineralDefName, severity: 1, isDebug: false);
                     return;
                 }
-                int count = Rand.RangeInclusive(8, 20);
+                // ★ 寒铁矿陨石：每颗只落 1 块，可采 15 寒铁（其余矿物仍是 8~20 块）
+                int count = rec.mineralDefName == "Binguin_MineableFrostIron"
+                    ? 1
+                    : Rand.RangeInclusive(8, 20);
                 List<Thing> contents = new List<Thing>();
                 for (int i = 0; i < count; i++)
                 {
