@@ -401,12 +401,28 @@ namespace Binguin.Feature.Fishing
 
         // ================= 组信息（BFS：相邻 且 LeaderComp 相同） =================
 
+        private static Texture2D pondGizmoIcon;
+
+        private static Texture2D PondGizmoIcon
+        {
+            get
+            {
+                if (pondGizmoIcon == null)
+                {
+                    pondGizmoIcon = ContentFinder<Texture2D>.Get(
+                        "Things/Building/Binguin/FishPond", false);
+                }
+                return pondGizmoIcon;
+            }
+        }
+
         public List<Thing> GetGroupThings()
         {
             List<Thing> result = new List<Thing>();
             if (parent == null || parent.Map == null || PondDef == null)
             {
-                result.Add(parent);
+                // 不能把 null 塞进列表：后续 GroupFeedNutritionOf / ConsumeGroupFeedOf
+                // 会对每个元素调 TryGetComp，会直接 NRE。
                 return result;
             }
             Thing myLead = LeaderComp != null ? LeaderComp.parent : parent;
@@ -838,7 +854,7 @@ namespace Binguin.Feature.Fishing
             }
 
             // 放苗（★ 2026-10-22 作者要求：只有空池才能放苗）
-            Texture2D pondIcon = ContentFinder<Texture2D>.Get("Things/Building/Binguin/FishPond", false);
+            Texture2D pondIcon = PondGizmoIcon;
             bool canStock = lead.CanStockNow();
             Command_Action stock = new Command_Action();
             stock.defaultLabel = "Binguin_CompFishPond_02".Translate();
@@ -904,7 +920,7 @@ namespace Binguin.Feature.Fishing
             Command_Toggle heater = new Command_Toggle();
             heater.defaultLabel = "Binguin_CompFishPond_33".Translate();
             heater.defaultDesc = "Binguin_CompFishPond_34".Translate();
-            heater.icon = ContentFinder<Texture2D>.Get("Things/Building/Binguin/FishPond", false);
+            heater.icon = PondGizmoIcon;
             heater.isActive = delegate { return lead.heaterOn; };
             heater.toggleAction = delegate
             {

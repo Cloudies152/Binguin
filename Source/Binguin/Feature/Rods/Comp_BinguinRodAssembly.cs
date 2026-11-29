@@ -697,7 +697,18 @@ namespace Binguin.Feature.Rods
 
             if (absorbed != 4 || spacersAbsorbed != 4)
             {
-                if (comp.RollbackAssembly(map, parent.Position)) rod.Destroy(DestroyMode.Vanish);
+                bool refunded = comp.RollbackAssembly(map, parent.Position);
+                if (rod != null && !rod.Destroyed)
+                {
+                    // 回滚退款失败（周围没地方放）也必须销毁半成品，
+                    // 否则地图上留下配件不全、又不能再续做的坏杆。
+                    rod.Destroy(DestroyMode.Vanish);
+                }
+                if (!refunded)
+                {
+                    BinguinLogUtility.Log("装配回滚退款失败（周围无空位），半成品已销毁，材料未退还。",
+                        severity: 1, isDebug: false);
+                }
                 ClearPending();
                 return null;
             }

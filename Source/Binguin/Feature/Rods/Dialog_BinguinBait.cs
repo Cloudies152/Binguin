@@ -1,7 +1,7 @@
 // ============================================================================
 // 制作鱼饵对话框 —— 选择 1~2 种食材效果，消耗对应食物生成鱼饵
 //
-// 每种效果消耗 20 营养的对应食物（素=植物食品、肉=普通肉、虫肉=虫肉、
+// 每种效果消耗 1 营养的对应食物（素=植物食品、肉=普通肉、虫肉=虫肉、
 // 扭曲肉=扭曲肉、人肉=人肉、虫胶=虫胶、无忌口=任意食物）。
 // ============================================================================
 
@@ -84,9 +84,9 @@ namespace Binguin.Feature.Rods
                 "Binguin_DialogBait_02".Translate() + NutritionPerEffect.ToString("0.#") + "Binguin_DialogBait_03".Translate());
 
             float y = inRect.y + 66f;
-            DrawEffectSelector(inRect, y, "Binguin_DialogBait_04".Translate(), ref effect1);
+            DrawEffectSelector(inRect, y, "Binguin_DialogBait_04".Translate(), ref effect1, effect2);
             y += 136f;
-            DrawEffectSelector(inRect, y, "Binguin_DialogBait_05".Translate(), ref effect2);
+            DrawEffectSelector(inRect, y, "Binguin_DialogBait_05".Translate(), ref effect2, effect1);
             y += 136f;
 
             // 消耗预览
@@ -111,7 +111,7 @@ namespace Binguin.Feature.Rods
             }
         }
 
-        private void DrawEffectSelector(Rect inRect, float y, string label, ref BinguinBaitEffect current)
+        private void DrawEffectSelector(Rect inRect, float y, string label, ref BinguinBaitEffect current, BinguinBaitEffect other)
         {
             Widgets.Label(new Rect(inRect.x, y, inRect.width, 22f), label);
             float x = inRect.x;
@@ -132,7 +132,15 @@ namespace Binguin.Feature.Rods
                 Text.Font = GameFont.Small;
                 if (Widgets.ButtonInvisible(r))
                 {
-                    current = current == e ? BinguinBaitEffect.None : e;
+                    if (e == other)
+                    {
+                        // 另一个槽已经选了这个效果：不能再选（营养会重复扣、效果重复）
+                        Messages.Message("Binguin_DialogBait_17".Translate(), table, MessageTypeDefOf.RejectInput, false);
+                    }
+                    else
+                    {
+                        current = current == e ? BinguinBaitEffect.None : e;
+                    }
                 }
                 x += 66f;
             }
@@ -173,6 +181,20 @@ namespace Binguin.Feature.Rods
             if (map == null) return;
             ThingDef baitDef = DefDatabase<ThingDef>.GetNamedSilentFail(BinguinRodUtility.Bait);
             if (baitDef == null) return;
+
+            // 先校验再扣：避免扣到一半才发现另一种食物不够，留下半份消耗
+            if (effect1 != BinguinBaitEffect.None
+                && BinguinRodUtility.AvailableNutritionFor(map, effect1) < NutritionPerEffect - 0.01f)
+            {
+                Messages.Message("Binguin_DialogBait_15".Translate(), table, MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+            if (effect2 != BinguinBaitEffect.None
+                && BinguinRodUtility.AvailableNutritionFor(map, effect2) < NutritionPerEffect - 0.01f)
+            {
+                Messages.Message("Binguin_DialogBait_15".Translate(), table, MessageTypeDefOf.RejectInput, false);
+                return;
+            }
 
             List<BinguinBaitEffect> effects = new List<BinguinBaitEffect>();
             if (effect1 != BinguinBaitEffect.None)

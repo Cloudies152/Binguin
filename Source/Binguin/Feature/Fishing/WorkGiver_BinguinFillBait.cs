@@ -57,6 +57,11 @@ namespace Binguin.Feature.Fishing
 
         public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn)
         {
+            // 运输/空投等状态下 pawn.Map 可能为 null
+            if (pawn == null || pawn.Map == null)
+            {
+                yield break;
+            }
             ThingDef baitDef = BaitDef;
             foreach (Thing t in pawn.Map.listerThings.ThingsInGroup(ThingRequestGroup.BuildingArtificial))
             {

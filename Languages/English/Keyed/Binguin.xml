@@ -275,6 +275,7 @@ The ultimate creation of the Frostspeaker: an eight-barrel laser gatling. Once i
   <Binguin_DialogBait_14                   >You will get:</Binguin_DialogBait_14>
   <Binguin_DialogBait_15                   >Not enough food to make fish bait.</Binguin_DialogBait_15>
   <Binguin_DialogBait_16                   >Fish bait complete!</Binguin_DialogBait_16>
+  <Binguin_DialogBait_17>The other slot already uses this effect. Pick another.</Binguin_DialogBait_17>
   <Binguin_DialogManageFish_01             >Manage fish</Binguin_DialogManageFish_01>
   <Binguin_DialogManageFish_02             >Fish in this water:  </Binguin_DialogManageFish_02>
   <Binguin_DialogManageFish_03             >Manually add or remove fish (equivalent to stocking/catching):</Binguin_DialogManageFish_03>
