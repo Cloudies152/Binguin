@@ -1146,4 +1146,32 @@
       <Intellectual>4</Intellectual>
     </skillGains>
   </BackstoryDef>
+  <BackstoryDef>
+    <defName>Binguin_BS_Adult_44</defName>
+    <slot>Adulthood</slot>
+    <title>冰鹅·寿命论作家</title>
+    <titleShort>冰鹅·寿命论</titleShort>
+    <baseDesc>[PAWN_nameDef] 经常写寿命论刀子，[PAWN_pronoun] 也因此经常被一个满身肌肉的黄毛冰鹅族揍。</baseDesc>
+    <spawnCategories>
+      <li>BinguinAdulthood</li>
+    </spawnCategories>
+    <skillGains>
+      <Intellectual>4</Intellectual>
+      <Artistic>8</Artistic>
+      <Melee>2</Melee>
+    </skillGains>
+  </BackstoryDef>
+  <BackstoryDef>
+    <defName>Binguin_BS_Child_36</defName>
+    <slot>Childhood</slot>
+    <title>冰鹅·黄发小女孩</title>
+    <titleShort>冰鹅·黄发小女孩</titleShort>
+    <baseDesc>[PAWN_nameDef] 宣称爱的力量是无限的。</baseDesc>
+    <spawnCategories>
+      <li>BinguinChildhood</li>
+    </spawnCategories>
+    <skillGains>
+      <Melee>12</Melee>
+    </skillGains>
+  </BackstoryDef>
 </Defs>
