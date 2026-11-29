@@ -108,7 +108,7 @@
     <slot>Childhood</slot>
     <title>冰鹅·冻港搬运工</title>
     <titleShort>冰鹅·搬运童</titleShort>
-    <baseDesc>在冻港码头扛了几年货，力气大到能一个人搬动整箱寒铁。[PAWN_pronoun] 的账从来算不清，但没人敢欠他工钱。</baseDesc>
+    <baseDesc>在冻港码头扛了几年货，力气大到能一个人搬动整箱寒铁。[PAWN_pronoun] 的账从来算不清，但没人敢欠 [PAWN_pronoun] 工钱。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
@@ -240,7 +240,7 @@
     <slot>Childhood</slot>
     <title>冰鹅·冰湖游泳手</title>
     <titleShort>冰鹅·泳手</titleShort>
-    <baseDesc>在冰湖里泡了好几年，敢跳进冰窟窿捞东西。[PAWN_pronoun] 说冷水能让人清醒，旁人只看见他上岸后抖个不停。</baseDesc>
+    <baseDesc>在冰湖里泡了好几年，敢跳进冰窟窿捞东西。[PAWN_pronoun] 说冷水能让人清醒，旁人只看见 [PAWN_pronoun] 上岸后抖个不停。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
@@ -385,7 +385,7 @@
     <slot>Childhood</slot>
     <title>冰鹅·寒门小卫士</title>
     <titleShort>冰鹅·小卫士</titleShort>
-    <baseDesc>替商队看了几年门，站岗时从不打瞌睡。[PAWN_pronoun] 的报酬常常只是一顿热饭，但他记得每支商队的旗号。</baseDesc>
+    <baseDesc>替商队看了几年门，站岗时从不打瞌睡。[PAWN_pronoun] 的报酬常常只是一顿热饭，但 [PAWN_pronoun] 记得每支商队的旗号。</baseDesc>
     <spawnCategories>
       <li>BinguinChildhood</li>
     </spawnCategories>
@@ -444,7 +444,7 @@
     <slot>Adulthood</slot>
     <title>冰鹅·霜牙巡猎者</title>
     <titleShort>冰鹅·巡猎者</titleShort>
-    <baseDesc>在霜牙的猎队里干了十几年，雪原伏击是他的老本行。[PAWN_pronoun] 的名声传得很远，商队宁愿绕三天路。</baseDesc>
+    <baseDesc>在霜牙的猎队里干了十几年，雪原伏击是 [PAWN_pronoun] 的老本行。[PAWN_pronoun] 的名声传得很远，商队宁愿绕三天路。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
@@ -490,7 +490,7 @@
     <slot>Adulthood</slot>
     <title>冰鹅·冰雕大师</title>
     <titleShort>冰鹅·雕师</titleShort>
-    <baseDesc>刻了十几年冰雕，作品年年上节庆。[PAWN_pronoun] 说冰会化，但看过的人不会忘；最得意那件化了，他反倒觉得正好。</baseDesc>
+    <baseDesc>刻了十几年冰雕，作品年年上节庆。[PAWN_pronoun] 说冰会化，但看过的人不会忘；最得意那件化了，[PAWN_pronoun] 反倒觉得正好。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
@@ -519,7 +519,7 @@
     <slot>Adulthood</slot>
     <title>冰鹅·寒门盾卫</title>
     <titleShort>冰鹅·盾卫</titleShort>
-    <baseDesc>护了十几年商队，盾面上的箭痕一道都没补。[PAWN_pronoun] 说每一道痕都是一条命，商队愿意多付钱，他只收说好的那份。</baseDesc>
+    <baseDesc>护了十几年商队，盾面上的箭痕一道都没补。[PAWN_pronoun] 说每一道痕都是一条命，商队愿意多付钱，[PAWN_pronoun] 只收说好的那份。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
@@ -548,7 +548,7 @@
     <slot>Adulthood</slot>
     <title>冰鹅·冰冠技师</title>
     <titleShort>冰鹅·祭司</titleShort>
-    <baseDesc>修了十几年冰冠，把智人的灵能装置拆了又装。[PAWN_pronoun] 不信神，只信线路和灵气；冰冠亮起来的那一刻，他比谁都安静。</baseDesc>
+    <baseDesc>修了十几年冰冠，把智人的灵能装置拆了又装。[PAWN_pronoun] 不信神，只信线路和灵气；冰冠亮起来的那一刻，[PAWN_pronoun] 比谁都安静。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
@@ -592,7 +592,7 @@
     <slot>Adulthood</slot>
     <title>冰鹅·雪原斥候</title>
     <titleShort>冰鹅·斥候</titleShort>
-    <baseDesc>在雪原上做了十几年斥候，能趴一整天不动。[PAWN_pronoun] 带回来的情报只有事实，没有猜测——他说猜测会害死人。</baseDesc>
+    <baseDesc>在雪原上做了十几年斥候，能趴一整天不动。[PAWN_pronoun] 带回来的情报只有事实，没有猜测——[PAWN_pronoun] 说猜测会害死人。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
@@ -607,7 +607,7 @@
     <slot>Adulthood</slot>
     <title>冰鹅·破冰船长</title>
     <titleShort>冰鹅·船长</titleShort>
-    <baseDesc>指挥了十几年破冰船，最险的航道走过好几趟。[PAWN_pronoun] 从不下“没事”这种命令，船员怕他的沉默胜过怕暴风雪。</baseDesc>
+    <baseDesc>指挥了十几年破冰船，最险的航道走过好几趟。[PAWN_pronoun] 从不下“没事”这种命令，船员怕 [PAWN_pronoun] 的沉默胜过怕暴风雪。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
@@ -680,7 +680,7 @@
     <slot>Adulthood</slot>
     <title>冰鹅·外交信使</title>
     <titleShort>冰鹅·信使</titleShort>
-    <baseDesc>跑了十几年外交信使，记得每个派系讨厌什么称呼。[PAWN_pronoun] 的记性救过两次谈判，也害他被赶出过一次会场。</baseDesc>
+    <baseDesc>跑了十几年外交信使，记得每个派系讨厌什么称呼。[PAWN_pronoun] 的记性救过两次谈判，也害 [PAWN_pronoun] 被赶出过一次会场。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
@@ -867,7 +867,7 @@
     <slot>Adulthood</slot>
     <title>冰鹅·吟游诗人</title>
     <titleShort>冰鹅·诗人</titleShort>
-    <baseDesc>四处传唱了十几年冰鹅史诗，琴声比剑更有名。[PAWN_pronoun] 的曲子里一半是自己编的，有人问哪些是真的，他说你愿意信的就是真的。</baseDesc>
+    <baseDesc>四处传唱了十几年冰鹅史诗，琴声比剑更有名。[PAWN_pronoun] 的曲子里一半是自己编的，有人问哪些是真的，[PAWN_pronoun] 说愿意信的就是真的。</baseDesc>
     <spawnCategories>
       <li>BinguinAdulthood</li>
     </spawnCategories>
