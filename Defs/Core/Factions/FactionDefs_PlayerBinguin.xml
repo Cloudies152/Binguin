@@ -12,7 +12,7 @@
   <FactionDef ParentName="PlayerFactionBase">
     <defName>Binguin_PlayerColony</defName>
     <label>冰鹅</label>
-    <description>来自寒冬星球的冰鹅族观测者们。她们乘逃生舱坠落于此，将在陌生的边缘世界建立新的观察站。</description>
+    <description>来自冰封星球的冰鹅族观测者们。她们乘逃生舱坠落于此，将在陌生的边缘世界建立新的观察站。</description>
     <isPlayer>true</isPlayer>
     <basicMemberKind>Binguin_Colonist</basicMemberKind>
     <pawnSingular>冰鹅族人</pawnSingular>
