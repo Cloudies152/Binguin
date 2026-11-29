@@ -425,6 +425,16 @@ namespace Binguin.Feature.Diplomacy
                     string weapon = slot.weapons[Rand.Range(0, slot.weapons.Length)];
                     GiveWeapon(pawn, weapon);
                 }
+                // ★ 用户需求：自带 1~3 份食物，别去翻殖民地的口粮
+                int meals = Rand.Range(1, 4);
+                for (int i = 0; i < meals; i++)
+                {
+                    Thing meal = ThingMaker.MakeThing(ThingDefOf.MealSurvivalPack);
+                    if (meal != null && pawn.inventory != null)
+                    {
+                        pawn.inventory.innerContainer.TryAdd(meal, 1);
+                    }
+                }
             }
             catch (Exception e)
             {
