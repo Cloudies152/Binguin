@@ -106,8 +106,12 @@ namespace Binguin.Feature.Appearance
                 {
                     return;
                 }
-                // ★ 用户要求：征召状态下不画特效，避免遮挡操作
+                // ★ 用户要求：征召 / 被选中时不画特效，避免遮挡操作
                 if (pawn.Drafted)
+                {
+                    return;
+                }
+                if (Find.Selector != null && Find.Selector.IsSelected(pawn))
                 {
                     return;
                 }

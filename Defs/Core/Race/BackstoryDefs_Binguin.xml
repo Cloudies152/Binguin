@@ -1019,4 +1019,18 @@
       <Intellectual>-3</Intellectual>
     </skillGains>
   </BackstoryDef>
+  <BackstoryDef>
+    <defName>Binguin_BS_Adult_62</defName>
+    <slot>Adulthood</slot>
+    <title>冰鹅·摇滚巨星</title>
+    <titleShort>冰鹅·摇滚巨星</titleShort>
+    <baseDesc>[PAWN_nameDef] 是冻港冰舞台上最亮的那一个：四声部的嗓子、半截麦克风立杆、把整座剧场的观众教成合唱团。[PAWN_pronoun] 唱到高音时会张开双臂，像要把屋顶掀掉；有人问 [PAWN_pronoun] 为什么不肯唱慢歌，[PAWN_pronoun] 说慢歌留给散场以后。</baseDesc>
+    <spawnCategories>
+      <li>BinguinAdulthood</li>
+    </spawnCategories>
+    <skillGains>
+      <Artistic>9</Artistic>
+      <Social>6</Social>
+    </skillGains>
+  </BackstoryDef>
 </Defs>
