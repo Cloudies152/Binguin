@@ -1055,4 +1055,43 @@
       <Intellectual>5</Intellectual>
     </skillGains>
   </BackstoryDef>
+  <BackstoryDef>
+    <defName>Binguin_BS_Adult_64</defName>
+    <slot>Adulthood</slot>
+    <title>冰鹅·一郎</title>
+    <titleShort>冰鹅·一郎</titleShort>
+    <baseDesc>明明 [PAWN_pronoun] 做出来的音乐都相当好听和流行，但是却不知道为什么经常被迫害，导致散发着雪味……大概是冰鹅们散发的思乡之情吧（存疑）。</baseDesc>
+    <spawnCategories>
+      <li>BinguinAdulthood</li>
+    </spawnCategories>
+    <skillGains>
+      <Artistic>6</Artistic>
+    </skillGains>
+  </BackstoryDef>
+  <BackstoryDef>
+    <defName>Binguin_BS_Adult_65</defName>
+    <slot>Adulthood</slot>
+    <title>冰鹅·草冬乐队成员</title>
+    <titleShort>冰鹅·草冬</titleShort>
+    <baseDesc>从草根中挺拔出的乐队，曾在冰鹅族最迷茫最无力的时候，发出最愤怒的声音。[PAWN_pronoun] 曾在过去辉煌过，但从未想过停在过去，于是 [PAWN_pronoun] 继续向海里走去。躲在冬里取笑着雪。</baseDesc>
+    <spawnCategories>
+      <li>BinguinAdulthood</li>
+    </spawnCategories>
+    <skillGains>
+      <Artistic>6</Artistic>
+    </skillGains>
+  </BackstoryDef>
+  <BackstoryDef>
+    <defName>Binguin_BS_Adult_66</defName>
+    <slot>Adulthood</slot>
+    <title>冰鹅·旅店店长</title>
+    <titleShort>冰鹅·店长</titleShort>
+    <baseDesc>虽然很奇怪，但 [PAWN_pronoun] 并不是一个旅店的店长。来自海北诗大附中的 [PAWN_pronoun] 将过去的一切记录在歌中，只为了证明那些一切都存在过。</baseDesc>
+    <spawnCategories>
+      <li>BinguinAdulthood</li>
+    </spawnCategories>
+    <skillGains>
+      <Artistic>6</Artistic>
+    </skillGains>
+  </BackstoryDef>
 </Defs>
