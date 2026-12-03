@@ -409,6 +409,10 @@
       <WorkToMake>6000</WorkToMake>
       <Mass>2.5</Mass>
     </statBases>
+    <equippedStatOffsets>
+      <FishingSpeed>0.3</FishingSpeed>
+    </equippedStatOffsets>
+
     <tools>
       <li>
         <label>竿刃（割）</label>
@@ -469,6 +473,10 @@
       <WorkToMake>6000</WorkToMake>
       <Mass>3</Mass>
     </statBases>
+    <equippedStatOffsets>
+      <FishingSpeed>0.3</FishingSpeed>
+    </equippedStatOffsets>
+
     <tools>
       <li>
         <label>竿锤（钝击）</label>
