@@ -15,7 +15,7 @@
     <rulePack>
       <rulesStrings>
         <!-- 根规则：名 / 姓 / 名（第三段是昵称） -->
-        <li>name->[first] [last]</li>
+        <li>name->[first] [last] [first]</li>
 
         <!-- ===== 冒险家 ===== -->
         <li>first->阿蒙森</li>
