@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  冰鹅族【人名规则】（2026-12-04）
+
+  用户设定：
+    · 名 = 冒险家名 + 企鹅种类 + 鱼类 + 藻类 混合
+    · 姓 = 地点/观察站 + 单字寒象姓
+    · 昵称直接复用「名」
+  生成结果形如：阿德利 冻港（First=名, Last=姓, Nick=名）
+  由 Patch_BinguinNameMaker.cs 在冰鹅族小人命名时调用。
+-->
+<Defs>
+  <RulePackDef>
+    <defName>Binguin_PersonNameMaker</defName>
+    <rulePack>
+      <rulesStrings>
+        <!-- 根规则：名 / 姓 / 名（第三段是昵称） -->
+        <li>name->[first] [last]</li>
+
+        <!-- ===== 冒险家 ===== -->
+        <li>first->阿蒙森</li>
+        <li>first->斯科特</li>
+        <li>first->南森</li>
+        <li>first->沙克尔顿</li>
+        <li>first->白令</li>
+        <li>first->巴伦支</li>
+        <li>first->库克</li>
+        <li>first->德雷克</li>
+        <li>first->马可</li>
+        <li>first->哥伦布</li>
+        <li>first->达伽马</li>
+        <li>first->斯坦利</li>
+        <li>first->利文斯通</li>
+        <li>first->洪堡</li>
+        <li>first->拉佩鲁兹</li>
+        <li>first->麦哲伦</li>
+        <li>first->骞</li>
+        <li>first->霞客</li>
+        <li>first->纯顺</li>
+
+        <!-- ===== 企鹅种类 ===== -->
+        <li>first->帝企</li>
+        <li>first->王企</li>
+        <li>first->阿德利</li>
+        <li>first->帽带</li>
+        <li>first->巴布亚</li>
+        <li>first->小蓝</li>
+        <li>first->跳岩</li>
+        <li>first->马可罗尼</li>
+        <li>first->加岛环</li>
+        <li>first->黄眼</li>
+        <li>first->白鳍</li>
+        <li>first->石跳</li>
+
+        <!-- ===== 鱼类 ===== -->
+        <li>first->鳕</li>
+        <li>first->鲑</li>
+        <li>first->鲱</li>
+        <li>first->鲟</li>
+        <li>first->鲷</li>
+        <li>first->鲈</li>
+        <li>first->鳗</li>
+        <li>first->鲳</li>
+        <li>first->鲽</li>
+        <li>first->鲀</li>
+        <li>first->鳐</li>
+        <li>first->鲭</li>
+        <li>first->鲂</li>
+        <li>first->鲻</li>
+        <li>first->鳓</li>
+        <li>first->鲅</li>
+        <li>first->鲇</li>
+        <li>first->鳜</li>
+        <li>first->鲮</li>
+        <li>first->鳝</li>
+
+        <!-- ===== 藻类 ===== -->
+        <li>first->海带</li>
+        <li>first->紫菜</li>
+        <li>first->裙带</li>
+        <li>first->石花</li>
+        <li>first->鹿角</li>
+        <li>first->马尾</li>
+        <li>first->浒苔</li>
+        <li>first->水绵</li>
+        <li>first->螺旋</li>
+        <li>first->硅藻</li>
+        <li>first->红藻</li>
+        <li>first->绿藻</li>
+        <li>first->褐藻</li>
+        <li>first->墨角</li>
+        <li>first->江蓠</li>
+        <li>first->石莼</li>
+        <li>first->轮藻</li>
+        <li>first->念珠</li>
+
+        <!-- ===== 姓：地点 / 观察站 ===== -->
+        <li>last->冻港</li>
+        <li>last->长夜</li>
+        <li>last->极光</li>
+        <li>last->温泉带</li>
+        <li>last->三号站</li>
+        <li>last->七号站</li>
+        <li>last->九号站</li>
+        <li>last->冰窖</li>
+        <li>last->渔队</li>
+        <li>last->破冰船</li>
+        <li>last->冰湖</li>
+        <li>last->浮冰</li>
+        <li>last->雪原</li>
+        <li>last->观测环</li>
+        <li>last->旧码头</li>
+        <li>last->寒港</li>
+        <li>last->白潮</li>
+        <li>last->霜庭</li>
+        <li>last->南岸</li>
+        <li>last->北岬</li>
+
+        <!-- ===== 姓：单字（寒象 / 渔） ===== -->
+        <li>last->霜</li>
+        <li>last->凛</li>
+        <li>last->凇</li>
+        <li>last->雪</li>
+        <li>last->冰</li>
+        <li>last->汐</li>
+        <li>last->潮</li>
+        <li>last->澜</li>
+        <li>last->曜</li>
+        <li>last->极</li>
+        <li>last->岚</li>
+        <li>last->霁</li>
+        <li>last->澪</li>
+        <li>last->渔</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+</Defs>
