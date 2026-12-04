@@ -93,6 +93,13 @@
         <li>first->石莼</li>
         <li>first->轮藻</li>
         <li>first->念珠</li>
+        <li>first->米沙</li>
+        <li>first->海星</li>
+        <li>first->寒冰弹</li>
+        <li>first->涝菊</li>
+        <li>first->海豹</li>
+        <li>first->茉莉</li>
+        <li>first->毛钩</li>
 
         <!-- ===== 姓：地点 / 观察站 ===== -->
         <li>last->冻港</li>
@@ -100,8 +107,8 @@
         <li>last->极光</li>
         <li>last->温泉带</li>
         <li>last->三号站</li>
-        <li>last->七号站</li>
-        <li>last->九号站</li>
+        <li>last->七号厅</li>
+        <li>last->九号线</li>
         <li>last->冰窖</li>
         <li>last->渔队</li>
         <li>last->破冰船</li>
@@ -131,6 +138,16 @@
         <li>last->霁</li>
         <li>last->澪</li>
         <li>last->渔</li>
+        <li>last->蓝</li>
+        <li>last->白</li>
+        <li>last->灰</li>
+        <li>last->洋流</li>
+        <li>last->白洋</li>
+        <li>last->蓝洋</li>
+        <li>last->冰菓</li>
+        <li>last->风</li>
+        <li>last->玳</li>
+        <li>last->绘空</li>
       </rulesStrings>
     </rulePack>
   </RulePackDef>
