@@ -56,16 +56,17 @@ namespace Binguin.Feature.Raids
             "Binguin_DropCenter",          // 中心空投
             "ImmediateAttackBreaching",    // 破墙
             "Siege",                       // 围攻（原版迫击炮）
+            "Binguin_CryoSiege",           // 低温围攻（与普通围攻均分）
             "ImmediateAttackSappers",      // 工兵
             "ImmediateAttack",             // 直接进攻
         };
 
         private static readonly string[] StrategyLabels =
         {
-            "中心空投", "破墙", "围攻", "工兵", "直接进攻",
+            "中心空投", "破墙", "围攻", "低温围攻", "工兵", "直接进攻",
         };
         /// <summary>组合里每种策略的权重（顺序与 StrategyPool 对应）。中心空投权重最低。</summary>
-        private static readonly int[] StrategyWeights = { 2, 10, 10, 10, 10 };
+        private static readonly int[] StrategyWeights = { 2, 10, 5, 5, 10, 10 };
 
 
         // ---------------- 运行期状态（主线程同步，静态字段足够） ----------------
