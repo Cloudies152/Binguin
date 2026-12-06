@@ -64,6 +64,9 @@ namespace Binguin.Feature.Raids
         {
             "中心空投", "破墙", "围攻", "工兵", "直接进攻",
         };
+        /// <summary>组合里每种策略的权重（顺序与 StrategyPool 对应）。中心空投权重最低。</summary>
+        private static readonly int[] StrategyWeights = { 1, 2, 2, 2, 2 };
+
 
         // ---------------- 运行期状态（主线程同步，静态字段足够） ----------------
         private static bool inProgress;
@@ -169,6 +172,25 @@ namespace Binguin.Feature.Raids
             return (float)AdjustedRaidPointsMethod.Invoke(worker, args);
         }
 
+        /// <summary>按 StrategyWeights 加权抽一个策略下标；exclude 用于排除已抽中的。</summary>
+        private static int PickStrategyIndex(int exclude)
+        {
+            int total = 0;
+            for (int i = 0; i < StrategyWeights.Length; i++)
+            {
+                if (i != exclude) total += StrategyWeights[i];
+            }
+            if (total <= 0) return -1;
+            int roll = Rand.Range(0, total);
+            for (int i = 0; i < StrategyWeights.Length; i++)
+            {
+                if (i == exclude) continue;
+                roll -= StrategyWeights[i];
+                if (roll < 0) return i;
+            }
+            return -1;
+        }
+
         private static int IndexOf(string defName)
         {
             if (defName == null) return -1;
@@ -201,10 +223,10 @@ namespace Binguin.Feature.Raids
                 if (TryExecuteWorkerMethod == null) return true;
                 if (parms.pawnGroupKind == null) return true;
 
-                // ---- 抽两个互不相同的策略 ----
-                int ia = Rand.Range(0, StrategyPool.Length);
-                int ib = Rand.Range(0, StrategyPool.Length - 1);
-                if (ib >= ia) ib++;
+                // ---- 抽两个互不相同的策略（加权：中心空投权重最低）----
+                int ia = PickStrategyIndex(-1);
+                int ib = PickStrategyIndex(ia);
+                if (ia < 0 || ib < 0) return true;
                 RaidStrategyDef stA = DefAt(ia);
                 RaidStrategyDef stB = DefAt(ib);
                 if (stA == null || stB == null) return true;
