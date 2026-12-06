@@ -65,7 +65,7 @@ namespace Binguin.Feature.Raids
             "中心空投", "破墙", "围攻", "工兵", "直接进攻",
         };
         /// <summary>组合里每种策略的权重（顺序与 StrategyPool 对应）。中心空投权重最低。</summary>
-        private static readonly int[] StrategyWeights = { 1, 2, 2, 2, 2 };
+        private static readonly int[] StrategyWeights = { 2, 10, 10, 10, 10 };
 
 
         // ---------------- 运行期状态（主线程同步，静态字段足够） ----------------
