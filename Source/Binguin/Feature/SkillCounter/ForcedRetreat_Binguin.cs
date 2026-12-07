@@ -19,6 +19,7 @@ namespace Binguin.Feature.SkillCounter
     /// <summary>
     /// 强制撤退：三层结构。① 人形有派系 → 组撤离领主（可砸墙）；
     /// ② 动物 / 实体 / 散兵 → 个体离场 Job；③ 走不到 → 移出地图。
+    /// 2026-12-07 修复：S1/S2/M1/M2/M4（+M5/L2/L4）。
     /// </summary>
     public static class ForcedRetreat_Binguin
     {
@@ -36,8 +37,10 @@ namespace Binguin.Feature.SkillCounter
         private const int DefaultSuppress = 1500;    // 默认压制 30 秒
         private const int SuppressScan = 60;         // 压制期间每秒扫一次
         private const int MaxRemovedIds = 5000;
+        private const int IssueFailsToRelease = 3;   // L2：连续下发失败达到此数 → 放手
 
-        private sealed class Entry
+        // M4：条目随存档序列化
+        private sealed class Entry : IExposable
         {
             public Pawn pawn;
             public Map map;
@@ -51,13 +54,41 @@ namespace Binguin.Feature.SkillCounter
             public int lastMoveTick;
             public bool done;
             public bool waitUntilEdge;   // 异象实体：必须到边缘才移除
+            public int issueFails;       // L2：连续下发失败计数
+
+            public void ExposeData()
+            {
+                Scribe_References.Look<Pawn>(ref pawn, "pawn");
+                Scribe_References.Look<Map>(ref map, "map");
+                Scribe_Values.Look<IntVec3>(ref target, "target");
+                int m = (int)mode;
+                Scribe_Values.Look<int>(ref m, "mode", 0);
+                mode = (RetreatMode)m;
+                Scribe_Values.Look<int>(ref startTick, "startTick");
+                Scribe_Values.Look<int>(ref lastIssueTick, "lastIssueTick", -999);
+                Scribe_Values.Look<int>(ref modeStartTick, "modeStartTick");
+                Scribe_Values.Look<int>(ref steals, "steals");
+                Scribe_Values.Look<IntVec3>(ref lastPos, "lastPos");
+                Scribe_Values.Look<int>(ref lastMoveTick, "lastMoveTick");
+                Scribe_Values.Look<bool>(ref done, "done");
+                Scribe_Values.Look<bool>(ref waitUntilEdge, "waitUntilEdge");
+                Scribe_Values.Look<int>(ref issueFails, "issueFails");
+            }
         }
 
-        private sealed class LordGroup
+        // M4：撤离组随存档序列化
+        private sealed class LordGroup : IExposable
         {
             public Lord lord;
             public List<Pawn> pawns = new List<Pawn>();
             public int startTick;
+
+            public void ExposeData()
+            {
+                Scribe_References.Look<Lord>(ref lord, "lord");
+                Scribe_Collections.Look<Pawn>(ref pawns, "pawns", LookMode.Reference);
+                Scribe_Values.Look<int>(ref startTick, "startTick");
+            }
         }
 
         private static readonly List<Entry> active = new List<Entry>();
@@ -120,12 +151,58 @@ namespace Binguin.Feature.SkillCounter
             return total;
         }
 
-        /// <summary>读档后：窗口未过就重新扫一遍（条目自动重建）。</summary>
+        /// <summary>读档后：清理跨局残留（S1），校验恢复的撤退条目（M4），窗口未过就重新扫一遍。</summary>
         public static void ResumeAfterLoad()
         {
-            active.Clear();
-            lordGroups.Clear();
+            // S1：ID / 缓存 / 派系都是每局独立的，无条件清，避免撞号或挂到旧局派系
+            suppressMaps.Clear();   // L4：早退前也要清
+            removedIds.Clear();
+            farthestCache.Clear();
+            refugeeFaction = null;
             stuckIds.Clear();
+
+            // M4：校验读档恢复的条目，失效的丢弃（pawn 引用此时已解析）
+            for (int i = active.Count - 1; i >= 0; i--)
+            {
+                Entry e = active[i];
+                if (e == null || e.pawn == null || e.pawn.Destroyed || e.pawn.Dead
+                    || e.map == null || (e.pawn.Spawned && e.pawn.Map != e.map))
+                {
+                    active.RemoveAt(i);
+                }
+            }
+
+            // M4：校验撤离组；lord 失效但成员还在的，置空 lord 交给 TickLords 转个体
+            for (int i = lordGroups.Count - 1; i >= 0; i--)
+            {
+                LordGroup g = lordGroups[i];
+                if (g == null)
+                {
+                    lordGroups.RemoveAt(i);
+                    continue;
+                }
+
+                // lord 是否仍在 lordManager 由 TickLords 在运行时校验，这里只处理引用已失效的
+                // （1.7 的 Lord 没有 Destroyed 属性，只能用 Map / lordManager 判断）
+                if (g.lord != null && g.lord.Map == null)
+                {
+                    g.lord = null;
+                }
+
+                for (int j = g.pawns.Count - 1; j >= 0; j--)
+                {
+                    Pawn p = g.pawns[j];
+                    if (p == null || p.Destroyed || p.Dead)
+                    {
+                        g.pawns.RemoveAt(j);
+                    }
+                }
+
+                if (g.pawns.Count == 0)
+                {
+                    lordGroups.RemoveAt(i);
+                }
+            }
 
             if (Find.TickManager == null || suppressUntil <= Find.TickManager.TicksGame)
             {
@@ -133,7 +210,6 @@ namespace Binguin.Feature.SkillCounter
             }
 
             nextScan = Find.TickManager.TicksGame;
-            suppressMaps.Clear();
             List<Map> maps = Find.Maps;
             for (int i = 0; i < maps.Count; i++)
             {
@@ -150,12 +226,15 @@ namespace Binguin.Feature.SkillCounter
             if (suppressMaps.Count > 0 && now <= suppressUntil && now >= nextScan)
             {
                 nextScan = now + SuppressScan;
-                for (int i = 0; i < suppressMaps.Count; i++)
+                for (int i = suppressMaps.Count - 1; i >= 0; i--)
                 {
-                    if (Find.Maps.Contains(suppressMaps[i]))
+                    // L4：剔除已销毁的地图，避免长期持有旧引用
+                    if (!Find.Maps.Contains(suppressMaps[i]))
                     {
-                        Sweep(suppressMaps[i], now);
+                        suppressMaps.RemoveAt(i);
+                        continue;
                     }
+                    Sweep(suppressMaps[i], now);
                 }
             }
 
@@ -187,6 +266,33 @@ namespace Binguin.Feature.SkillCounter
             suppressMaps.Clear();
             suppressUntil = -1;
             nextScan = 0;
+            refugeeFaction = null;   // S1：派系缓存每局独立，必须一并清
+        }
+
+        /// <summary>M4：撤退条目 / 撤离组随存档序列化（由 GameComponent.ExposeData 调用）。</summary>
+        public static void ExposeRetreatData()
+        {
+            List<Entry> entries = active;
+            Scribe_Collections.Look<Entry>(ref entries, "binguinRetreatActive", LookMode.Deep);
+            if (Scribe.mode == LoadSaveMode.LoadingVars)
+            {
+                active.Clear();
+                if (entries != null)
+                {
+                    active.AddRange(entries);
+                }
+            }
+
+            List<LordGroup> groups = lordGroups;
+            Scribe_Collections.Look<LordGroup>(ref groups, "binguinRetreatLords", LookMode.Deep);
+            if (Scribe.mode == LoadSaveMode.LoadingVars)
+            {
+                lordGroups.Clear();
+                if (groups != null)
+                {
+                    lordGroups.AddRange(groups);
+                }
+            }
         }
 
         // ---------------- 领主路径 ----------------
@@ -196,40 +302,61 @@ namespace Binguin.Feature.SkillCounter
             for (int i = lordGroups.Count - 1; i >= 0; i--)
             {
                 LordGroup g = lordGroups[i];
-                bool anyLeft = false;
-                for (int j = 0; j < g.pawns.Count; j++)
+
+                // M1：及时清掉死亡 / 离场成员
+                for (int j = g.pawns.Count - 1; j >= 0; j--)
                 {
                     Pawn p = g.pawns[j];
-                    if (p != null && p.Spawned && !p.Dead)
+                    if (p == null || p.Dead || p.Destroyed || !p.Spawned)
                     {
-                        anyLeft = true;
-                        break;
+                        g.pawns.RemoveAt(j);
                     }
                 }
 
-                if (!anyLeft)
+                if (g.pawns.Count == 0)
                 {
+                    lordGroups.RemoveAt(i);
+                    continue;
+                }
+
+                // M1：lord 失效（被原版销毁 / 不在管理器）→ 立刻把剩余 pawn 转个体
+                bool lordValid = g.lord != null && g.lord.Map != null
+                    && g.lord.Map.lordManager.lords.Contains(g.lord);
+                if (!lordValid)
+                {
+                    ConvertToSolo(g, now, "撤离领主失效");
                     lordGroups.RemoveAt(i);
                     continue;
                 }
 
                 if (now - g.startTick > MaxLordTicks)
                 {
-                    // 领主送不走：剩下的转个体
-                    for (int j = 0; j < g.pawns.Count; j++)
-                    {
-                        if (g.pawns[j] != null && g.pawns[j].Spawned)
-                        {
-                            StartEntry(g.pawns[j], now);
-                        }
-                    }
+                    // 领主送不走：剩下的转个体（startTick 不再被重建刷新，超时仍有效）
+                    ConvertToSolo(g, now, "撤离队伍超时");
                     lordGroups.RemoveAt(i);
-                    Log("撤离队伍超时，剩余单位转个体处理。");
                 }
             }
         }
 
-        /// <summary>同派系合并成一支撤离领主；canDig 让原版逻辑砸墙砸门。</summary>
+        /// <summary>M1/M5/M7：把组内剩余 pawn 转个体路径；跳过倒地 / 非敌对 / 不可处理的。</summary>
+        private static void ConvertToSolo(LordGroup g, int now, string reason)
+        {
+            int n = 0;
+            for (int j = 0; j < g.pawns.Count; j++)
+            {
+                Pawn p = g.pawns[j];
+                if (p != null && p.Spawned && !p.Dead && !p.Downed && IsTarget(p) && CanHandle(p))
+                {
+                    if (StartEntry(p, now))
+                    {
+                        n++;
+                    }
+                }
+            }
+            Log(reason + "，剩余 " + n + " 个单位转个体处理。");
+        }
+
+        /// <summary>同派系合并成一支撤离领主；canDig 让原版逻辑挖墙开路（砸门由个体路径 Job 负责）。</summary>
         private static int StartLords(Map map, List<Pawn> pawns, int now)
         {
             Dictionary<Faction, List<Pawn>> groups = new Dictionary<Faction, List<Pawn>>();
@@ -253,6 +380,25 @@ namespace Binguin.Feature.SkillCounter
             int count = 0;
             foreach (KeyValuePair<Faction, List<Pawn>> kv in groups)
             {
+                // M1：同派系已有有效撤离组 → 只增量加入新成员，不重建 lord（保留 startTick，超时仍有效）
+                LordGroup existing = FindOurGroup(map, kv.Key);
+                if (existing != null)
+                {
+                    for (int i = 0; i < kv.Value.Count; i++)
+                    {
+                        Pawn p = kv.Value[i];
+                        if (existing.pawns.Contains(p))
+                        {
+                            continue;   // 避免重复 AddPawn
+                        }
+                        Detach(p);
+                        existing.lord.AddPawn(p);
+                        existing.pawns.Add(p);
+                        count++;
+                    }
+                    continue;
+                }
+
                 for (int i = 0; i < kv.Value.Count; i++)
                 {
                     Detach(kv.Value[i]);
@@ -286,6 +432,52 @@ namespace Binguin.Feature.SkillCounter
             return count;
         }
 
+        /// <summary>M1：找本模块在该地图、该派系下仍有效的撤离组。</summary>
+        private static LordGroup FindOurGroup(Map map, Faction f)
+        {
+            for (int i = 0; i < lordGroups.Count; i++)
+            {
+                LordGroup g = lordGroups[i];
+                if (g.lord != null && g.lord.faction == f
+                    && g.lord.Map == map && map.lordManager.lords.Contains(g.lord))
+                {
+                    return g;
+                }
+            }
+            return null;
+        }
+
+        /// <summary>M1：pawn 是否已在本模块创建的撤离 lord 里。</summary>
+        private static bool InOurLord(Pawn p)
+        {
+            Lord lord = p.GetLord();
+            if (lord == null)
+            {
+                return false;
+            }
+            for (int i = 0; i < lordGroups.Count; i++)
+            {
+                if (lordGroups[i].lord == lord)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        /// <summary>M1：pawn 是否已在个体跟踪里。</summary>
+        private static bool IsTracked(Pawn p)
+        {
+            for (int i = 0; i < active.Count; i++)
+            {
+                if (active[i].pawn == p)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
         // ---------------- 个体路径 ----------------
 
         /// <returns>true 表示该条目结束（已移出 / 已放手）。</returns>
@@ -293,15 +485,22 @@ namespace Binguin.Feature.SkillCounter
         {
             Pawn p = e.pawn;
 
-            if (p.Downed)
-            {
-                return now - e.startTick > MaxDownedTicks;
-            }
-
+            // M5：到边缘判定放在倒地判定之前，倒在出口旁的也能移出
             if (p.Position.InHorDistOf(e.target, EdgeRadius))
             {
                 Remove(e);
                 return true;
+            }
+
+            if (p.Downed)
+            {
+                // M5：倒地超时明确移出，不再只是放手
+                if (now - e.startTick > MaxDownedTicks)
+                {
+                    Remove(e);
+                    return true;
+                }
+                return false;
             }
 
             if (!p.health.capacities.CapableOf(PawnCapacityDefOf.Moving))
@@ -376,7 +575,9 @@ namespace Binguin.Feature.SkillCounter
 
             if (def == null)
             {
-                Remove(e);
+                // L2：def 缺失属配置错误，警告一次并放弃条目，不移出地图
+                Warn("撤退 JobDef 缺失（ExitMapBest/ExitMap），放弃该条目。", 962220);
+                e.done = true;
                 return true;
             }
 
@@ -431,7 +632,8 @@ namespace Binguin.Feature.SkillCounter
             for (int i = 0; i < all.Count; i++)
             {
                 Pawn p = all[i];
-                if (p == null || p.Dead || !p.Spawned || p.Destroyed)
+                // M5：倒地的不收集（恢复后再入正常流程）
+                if (p == null || p.Dead || !p.Spawned || p.Destroyed || p.Downed)
                 {
                     continue;
                 }
@@ -441,9 +643,15 @@ namespace Binguin.Feature.SkillCounter
                     continue;
                 }
 
-                // 被移出过又刷回来：转难民阵营再撤
+                // 被移出过又刷回来：只处理敌对的（M2）
                 if (removedIds.Contains(p.thingIDNumber))
                 {
+                    if (!IsTarget(p))
+                    {
+                        // M2：非敌对回归者（商队 / 任务 / 访客），移除记录并放行
+                        removedIds.Remove(p.thingIDNumber);
+                        continue;
+                    }
                     if (CanHandle(p) && Neutralize(p))
                     {
                         if (StartEntry(p, now))
@@ -461,7 +669,11 @@ namespace Binguin.Feature.SkillCounter
 
                 if (p.Faction != null && !IsEntity(p) && IsHumanlike(p))
                 {
-                    lordable.Add(p);
+                    // M1：已在己方撤离 lord / 已个体跟踪的跳过，避免每 60 tick 重建
+                    if (!InOurLord(p) && !IsTracked(p))
+                    {
+                        lordable.Add(p);
+                    }
                 }
                 else if (StartEntry(p, now))
                 {
@@ -479,12 +691,9 @@ namespace Binguin.Feature.SkillCounter
 
         private static bool StartEntry(Pawn p, int now)
         {
-            for (int i = 0; i < active.Count; i++)
+            if (IsTracked(p))
             {
-                if (active[i].pawn == p)
-                {
-                    return false;
-                }
+                return false;
             }
 
             Entry e = new Entry();
@@ -682,7 +891,8 @@ namespace Binguin.Feature.SkillCounter
         {
             if (def == null)
             {
-                Remove(e);
+                // L2：def 缺失警告一次并放弃条目，让原版 AI 接管，不移出地图
+                Warn("撤退 JobDef 缺失（ExitMapBest/ExitMap），放弃该条目。", 962220);
                 e.done = true;
                 return;
             }
@@ -711,12 +921,19 @@ namespace Binguin.Feature.SkillCounter
                 p.jobs.StartJob(job, JobCondition.InterruptForced, null, false, true);
                 p.mindState.enemyTarget = null;
                 e.lastIssueTick = now;
+                e.issueFails = 0;   // L2：成功即清零失败计数
             }
             catch (Exception ex)
             {
                 Warn("下发撤退 Job 失败：" + ex.Message, 962214);
-                Remove(e);
-                e.done = true;
+                // L2：计数重试，连续失败达到上限才放手，不再一异常就移出
+                e.issueFails++;
+                e.lastIssueTick = now;
+                if (e.issueFails >= IssueFailsToRelease)
+                {
+                    Release(p);
+                    e.done = true;
+                }
             }
         }
 
@@ -767,18 +984,31 @@ namespace Binguin.Feature.SkillCounter
                     removedIds.Clear();
                 }
 
-                Lord lord = p.Spawned ? p.GetLord() : null;
+                // S2：先处理携带物，避免被背着的殖民者随载体一起消失
+                if (p.Spawned && p.carryTracker != null && p.carryTracker.CarriedThing != null)
+                {
+                    Thing carried;
+                    if (!p.carryTracker.TryDropCarriedThing(p.Position, ThingPlaceMode.Near, out carried))
+                    {
+                        Warn("移出前放下携带物失败：" + p.LabelShort, 962219);
+                    }
+                }
+
+                // S2：征召中的先解除征召
+                if (p.Drafted && p.drafter != null)
+                {
+                    p.drafter.Drafted = false;
+                }
+
+                // S2：走原版离场通道，lord 通知 / world pawn 接收与丢弃判定由原版统一完成
                 if (p.Spawned)
                 {
-                    p.DeSpawn(DestroyMode.Vanish);
+                    p.ExitMap(false, Rot4.Invalid);
                 }
-                if (!p.Destroyed)
+                else if (!p.Destroyed)
                 {
+                    // 已不在地图上的，确保进入 world pawn 池
                     Find.WorldPawns.PassToWorld(p);
-                }
-                if (lord != null)
-                {
-                    lord.Notify_PawnLost(p, PawnLostCondition.Undefined);
                 }
 
                 Log("已将 " + p.LabelShort + " 移出地图。");
@@ -795,6 +1025,12 @@ namespace Binguin.Feature.SkillCounter
             if (!IsHumanlike(p))
             {
                 return true;
+            }
+
+            // M2：转派系前再确认一次敌意，避免误改友好回归者
+            if (!IsTarget(p))
+            {
+                return false;
             }
 
             try
@@ -892,12 +1128,31 @@ namespace Binguin.Feature.SkillCounter
         }
     }
 
-    /// <summary>逐帧驱动 + 存档压制窗口。</summary>
+    /// <summary>逐帧驱动 + 存档压制窗口与撤退条目（M4）。</summary>
     public class GameComponent_BinguinForcedRetreat : GameComponent
     {
+        // S1：标记本次是读档（LoadingVars 置位），FinalizeInit 据此跳过全量清理
+        private bool loadedFromSave;
+
         public GameComponent_BinguinForcedRetreat(Game game)
             : base()
         {
+        }
+
+        /// <summary>
+        /// S1：新开游戏时全量清理静态残留（含 refugeeFaction）。
+        /// 读档时 ResumeAfterLoad 已完成同等清理并重建条目，且 FinalizeInit 在 PostLoadInit 之后运行，
+        /// 此时再 Clear 会抹掉刚恢复的窗口与条目，故读档路径跳过。
+        /// </summary>
+        public override void FinalizeInit()
+        {
+            base.FinalizeInit();
+            if (loadedFromSave)
+            {
+                loadedFromSave = false;
+                return;
+            }
+            ForcedRetreat_Binguin.Clear();
         }
 
         public override void GameComponentUpdate()
@@ -914,7 +1169,15 @@ namespace Binguin.Feature.SkillCounter
             if (Scribe.mode == LoadSaveMode.LoadingVars)
             {
                 ForcedRetreat_Binguin.SuppressUntilTick = until;
+                loadedFromSave = true;
             }
+
+            // M4：撤退条目 / 撤离组随存档保存与恢复
+            if (Scribe.mode == LoadSaveMode.Saving || Scribe.mode == LoadSaveMode.LoadingVars)
+            {
+                ForcedRetreat_Binguin.ExposeRetreatData();
+            }
+
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 ForcedRetreat_Binguin.ResumeAfterLoad();
