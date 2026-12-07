@@ -20,6 +20,7 @@ namespace Binguin.Feature.SkillCounter
     /// 强制撤退：三层结构。① 人形有派系 → 组撤离领主（可砸墙）；
     /// ② 动物 / 实体 / 散兵 → 个体离场 Job；③ 走不到 → 移出地图。
     /// 2026-12-07 修复：S1/S2/M1/M2/M4（+M5/L2/L4）。
+    /// 2026-12-07 第二版审查修复：S-1（lordManager 判活）/ M-1（精神状态走个体）/ M-2（suppressMaps 序列化）。
     /// </summary>
     public static class ForcedRetreat_Binguin
     {
@@ -96,6 +97,9 @@ namespace Binguin.Feature.SkillCounter
         private static readonly HashSet<int> removedIds = new HashSet<int>();
         private static readonly HashSet<int> stuckIds = new HashSet<int>();
         private static readonly List<Map> suppressMaps = new List<Map>();
+        // M-2：读档暂存——LoadingVars 时 Look 创建的引用列表（元素在 PostLoadInit 前才解析），
+        // ResumeAfterLoad 过滤回填 suppressMaps 后置 null；本身不序列化
+        private static List<Map> loadedSuppressMaps;
         private static readonly Dictionary<int, IntVec3> farthestCache = new Dictionary<int, IntVec3>();
 
         private static int suppressUntil = -1;
@@ -151,15 +155,31 @@ namespace Binguin.Feature.SkillCounter
             return total;
         }
 
-        /// <summary>读档后：清理跨局残留（S1），校验恢复的撤退条目（M4），窗口未过就重新扫一遍。</summary>
+        /// <summary>读档后：清理跨局残留（S1），恢复压制地图（M-2），校验恢复的撤退条目（M4），窗口未过就重新扫一遍。</summary>
         public static void ResumeAfterLoad()
         {
             // S1：ID / 缓存 / 派系都是每局独立的，无条件清，避免撞号或挂到旧局派系
-            suppressMaps.Clear();   // L4：早退前也要清
             removedIds.Clear();
             farthestCache.Clear();
             refugeeFaction = null;
             stuckIds.Clear();
+
+            // M-2：suppressMaps 随存档恢复（ExposeRetreatData 暂存到 loadedSuppressMaps，
+            // Map 引用此时已解析），只保留 Find.Maps 中仍存在的地图；
+            // 过滤放在早退之前，窗口已过也不长期持有失效地图引用（兼做 L4 剔除）
+            suppressMaps.Clear();
+            if (loadedSuppressMaps != null)
+            {
+                for (int i = 0; i < loadedSuppressMaps.Count; i++)
+                {
+                    Map m = loadedSuppressMaps[i];
+                    if (m != null && Find.Maps.Contains(m) && !suppressMaps.Contains(m))
+                    {
+                        suppressMaps.Add(m);
+                    }
+                }
+            }
+            loadedSuppressMaps = null;
 
             // M4：校验读档恢复的条目，失效的丢弃（pawn 引用此时已解析）
             for (int i = active.Count - 1; i >= 0; i--)
@@ -182,9 +202,9 @@ namespace Binguin.Feature.SkillCounter
                     continue;
                 }
 
-                // lord 是否仍在 lordManager 由 TickLords 在运行时校验，这里只处理引用已失效的
-                // （1.7 的 Lord 没有 Destroyed 属性，只能用 Map / lordManager 判断）
-                if (g.lord != null && g.lord.Map == null)
+                // S-1：Lord.Map 会解引用 lordManager（原版 Cleanup 会把它置 null），不能用来判活；
+                // 先短路 lordManager 判空。是否仍在 lordManager.lords 由 TickLords 在运行时校验
+                if (g.lord != null && g.lord.lordManager == null)
                 {
                     g.lord = null;
                 }
@@ -210,11 +230,7 @@ namespace Binguin.Feature.SkillCounter
             }
 
             nextScan = Find.TickManager.TicksGame;
-            List<Map> maps = Find.Maps;
-            for (int i = 0; i < maps.Count; i++)
-            {
-                suppressMaps.Add(maps[i]);
-            }
+            // M-2：只恢复存档里记录的压制地图（上面已过滤），不再扩大到 Find.Maps 全部地图
 
             Log("读档后恢复压制窗口。");
         }
@@ -264,6 +280,7 @@ namespace Binguin.Feature.SkillCounter
             removedIds.Clear();
             farthestCache.Clear();
             suppressMaps.Clear();
+            loadedSuppressMaps = null;   // M-2：读档暂存列表一并清
             suppressUntil = -1;
             nextScan = 0;
             refugeeFaction = null;   // S1：派系缓存每局独立，必须一并清
@@ -293,6 +310,16 @@ namespace Binguin.Feature.SkillCounter
                     lordGroups.AddRange(groups);
                 }
             }
+
+            // M-2：被压制地图列表随存档序列化（Map 是 ILoadReferenceable，用 Reference 模式）。
+            // 引用模式的元素在 LoadingVars 阶段还是 null（ResolvingCrossRefs 才回填到 Look 创建的列表），
+            // 不能像 Deep 列表那样立即拷贝元素，先暂存列表实例，ResumeAfterLoad（PostLoadInit）再过滤回填
+            List<Map> maps = suppressMaps;
+            Scribe_Collections.Look<Map>(ref maps, "binguinSuppressMaps", LookMode.Reference);
+            if (Scribe.mode == LoadSaveMode.LoadingVars)
+            {
+                loadedSuppressMaps = maps;
+            }
         }
 
         // ---------------- 领主路径 ----------------
@@ -320,8 +347,9 @@ namespace Binguin.Feature.SkillCounter
                 }
 
                 // M1：lord 失效（被原版销毁 / 不在管理器）→ 立刻把剩余 pawn 转个体
-                bool lordValid = g.lord != null && g.lord.Map != null
-                    && g.lord.Map.lordManager.lords.Contains(g.lord);
+                // S-1：Lord.Map 解引用可能已被 Cleanup 置 null 的 lordManager，先短路 lordManager 判空
+                bool lordValid = g.lord != null && g.lord.lordManager != null
+                    && g.lord.lordManager.lords.Contains(g.lord);
                 if (!lordValid)
                 {
                     ConvertToSolo(g, now, "撤离领主失效");
@@ -438,8 +466,12 @@ namespace Binguin.Feature.SkillCounter
             for (int i = 0; i < lordGroups.Count; i++)
             {
                 LordGroup g = lordGroups[i];
-                if (g.lord != null && g.lord.faction == f
-                    && g.lord.Map == map && map.lordManager.lords.Contains(g.lord))
+                // S-1：不调用 Lord.Map（它解引用可能已置 null 的 lordManager）；
+                // 先短路 lordManager 判空，再用 lordManager.map 比对地图、lords 校验注册
+                if (g.lord != null && g.lord.lordManager != null
+                    && g.lord.faction == f
+                    && g.lord.lordManager.map == map
+                    && g.lord.lordManager.lords.Contains(g.lord))
                 {
                     return g;
                 }
@@ -667,7 +699,9 @@ namespace Binguin.Feature.SkillCounter
                     continue;
                 }
 
-                if (p.Faction != null && !IsEntity(p) && IsHumanlike(p))
+                // M-1：精神状态（狂暴 / 猎杀人类等）的人形不走 lord 路径——lord duty 压不住精神状态，
+                // 改走个体路径（Issue 里有 RecoverFromState）；StartEntry 的 IsTracked 防重复
+                if (p.Faction != null && !IsEntity(p) && IsHumanlike(p) && !p.InMentalState)
                 {
                     // M1：已在己方撤离 lord / 已个体跟踪的跳过，避免每 60 tick 重建
                     if (!InOurLord(p) && !IsTracked(p))
