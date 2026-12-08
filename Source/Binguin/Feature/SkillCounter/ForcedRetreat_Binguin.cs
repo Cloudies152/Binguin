@@ -30,7 +30,9 @@ namespace Binguin.Feature.SkillCounter
         private const int MaxWalkTicks = 2500;       // 走路超时 1 小时
         private const int MaxExitTicks = 5000;       // 离场超时 2 小时
         private const int MaxLordTicks = 5000;       // 领主超时 2 小时
-        private const int MaxDownedTicks = 5000;     // 倒地跟踪上限
+        private const int MaxDownedTicks = 5000;
+        // M-5：条目绝对寿命上限（默认 3 倍离场超时 = 6 游戏小时）
+        private const int MaxEntryTicks = MaxExitTicks * 3;     // 倒地跟踪上限
         private const int EdgeRadius = 2;            // 到达判定
         private const int StealsToExit = 6;          // 被抢→转离场
         private const int StealsToRemove = 24;       // 被抢→移出
@@ -446,6 +448,18 @@ namespace Binguin.Feature.SkillCounter
 
                 if (lord == null)
                 {
+                    // M-3：建 lord 失败 → 降级到个体路径，避免 pawn 被 Detach 后无人接管
+                    for (int i = 0; i < kv.Value.Count; i++)
+                    {
+                        Pawn p = kv.Value[i];
+                        if (p != null && p.Spawned && !p.Dead && !p.Downed && IsTarget(p) && CanHandle(p))
+                        {
+                            if (StartEntry(p, now))
+                            {
+                                count++;
+                            }
+                        }
+                    }
                     continue;
                 }
 
@@ -520,6 +534,20 @@ namespace Binguin.Feature.SkillCounter
             // M5：到边缘判定放在倒地判定之前，倒在出口旁的也能移出
             if (p.Position.InHorDistOf(e.target, EdgeRadius))
             {
+                Remove(e);
+                return true;
+            }
+
+            // M-5：绝对寿命上限。无移动能力 / waitUntilEdge 绕圈这两类条目
+            // 原本没有任何出口，会永久被跟踪、每 15 tick 重发 Job。
+            // 到期后：异象实体放手（保留“必须到边缘”的设计），其余按设计移出。
+            if (now - e.startTick > MaxEntryTicks)
+            {
+                if (e.waitUntilEdge)
+                {
+                    Release(p);
+                    return true;
+                }
                 Remove(e);
                 return true;
             }
@@ -1189,8 +1217,9 @@ namespace Binguin.Feature.SkillCounter
             ForcedRetreat_Binguin.Clear();
         }
 
-        public override void GameComponentUpdate()
+        public override void GameComponentTick()
         {
+            // M-4：改为每 game tick 驱动（GameComponentUpdate 是每渲染帧）
             ForcedRetreat_Binguin.Tick();
         }
 
