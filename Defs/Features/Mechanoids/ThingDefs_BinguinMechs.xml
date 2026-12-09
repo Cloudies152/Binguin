@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThingDef MayRequire="Ludeon.RimWorld.Biotech" ParentName="LightMechanoid">
+    <defName>Binguin_Mech_Coral</defName>
+    <label>珊瑚</label>
+    <description>冰鹅族的小型工程机械体，负责建造与搬运。修墙速度极快，是据点的泥瓦匠。</description>
+    <tools>
+      <li>
+        <label>机械躯体</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>10</power>
+        <cooldownTime>2.9</cooldownTime>
+        <linkedBodyPartsGroup>Torso</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+      </li>
+    </tools>
+    <statBases>
+      <BandwidthCost>2</BandwidthCost>
+      <ConstructionSpeed>2.50</ConstructionSpeed>
+      <MoveSpeed>3.8</MoveSpeed>
+      <MarketValue>900</MarketValue>
+    </statBases>
+    <race>
+      <body>Mech_Light</body>
+      <mechEnabledWorkTypes>
+          <li>Construction</li>
+          <li>Hauling</li>
+      </mechEnabledWorkTypes>
+
+      <lifeStageAges>
+        <li>
+          <def>MechanoidFullyFormed</def>
+          <minAge>0</minAge>
+          <soundWounded>Pawn_Mech_Constructoid_Wounded</soundWounded>
+          <soundDeath>Pawn_Mech_Constructoid_Death</soundDeath>
+          <soundCall>Pawn_Mech_Constructoid_Call</soundCall>
+        </li>
+      </lifeStageAges>
+    </race>
+  </ThingDef>
+
+  <ThingDef MayRequire="Ludeon.RimWorld.Biotech" ParentName="LightMechanoid">
+    <defName>Binguin_Mech_Cleansweeper</defName>
+    <label>清道夫</label>
+    <description>冰鹅族的小型清洁机械体。贴着地面滑行，划过之处不留污渍。</description>
+    <tools>
+      <li>
+        <label>机械躯体</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>10</power>
+        <cooldownTime>2.9</cooldownTime>
+        <linkedBodyPartsGroup>Torso</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+      </li>
+    </tools>
+    <statBases>
+      <BandwidthCost>1</BandwidthCost>
+      <CleaningSpeed>2.00</CleaningSpeed>
+      <MoveSpeed>4.2</MoveSpeed>
+      <MarketValue>700</MarketValue>
+    </statBases>
+    <race>
+      <body>Mech_Light</body>
+      <mechEnabledWorkTypes>
+          <li>Cleaning</li>
+      </mechEnabledWorkTypes>
+
+      <lifeStageAges>
+        <li>
+          <def>MechanoidFullyFormed</def>
+          <minAge>0</minAge>
+          <soundWounded>Pawn_Mech_Constructoid_Wounded</soundWounded>
+          <soundDeath>Pawn_Mech_Constructoid_Death</soundDeath>
+          <soundCall>Pawn_Mech_Constructoid_Call</soundCall>
+        </li>
+      </lifeStageAges>
+    </race>
+  </ThingDef>
+
+  <ThingDef MayRequire="Ludeon.RimWorld.Biotech" ParentName="LightMechanoid">
+    <defName>Binguin_Mech_Damselfish</defName>
+    <label>雀鲷</label>
+    <description>冰鹅族的中型复合机械体，可在采矿与种植两种模式之间切换：采矿时用动力爪近战，种植时挂载链式霰弹枪。</description>
+    <tools>
+      <li>
+        <label>动力爪</label>
+        <labelNoLocation>claw</labelNoLocation>
+        <capacities>
+          <li>Cut</li>
+          <li>Stab</li>
+        </capacities>
+        <power>18</power>
+        <armorPenetration>0.30</armorPenetration>
+        <cooldownTime>1.6</cooldownTime>
+        <linkedBodyPartsGroup>RightBlade</linkedBodyPartsGroup>
+        <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+      </li>
+    </tools>
+    <statBases>
+      <BandwidthCost>3</BandwidthCost>
+      <MiningSpeed>2.00</MiningSpeed>
+      <PlantWorkSpeed>1.50</PlantWorkSpeed>
+      <MoveSpeed>3.2</MoveSpeed>
+      <MarketValue>1600</MarketValue>
+    </statBases>
+    <race>
+      <body>Mech_Agrihand</body>
+      <mechEnabledWorkTypes>
+          <li>Mining</li>
+          <li>Growing</li>
+          <li>PlantCutting</li>
+      </mechEnabledWorkTypes>
+
+      <lifeStageAges>
+        <li>
+          <def>MechanoidFullyFormed</def>
+          <minAge>0</minAge>
+          <soundWounded>Pawn_Mech_Constructoid_Wounded</soundWounded>
+          <soundDeath>Pawn_Mech_Constructoid_Death</soundDeath>
+          <soundCall>Pawn_Mech_Constructoid_Call</soundCall>
+        </li>
+      </lifeStageAges>
+    </race>
+  </ThingDef>
+
+  <ThingDef MayRequire="Ludeon.RimWorld.Biotech" ParentName="HeavyMechanoid">
+    <defName>Binguin_Mech_WhaleBoss</defName>
+    <label>大鲸霸</label>
+    <description>冰鹅族制造的超大型战斗机械体。机身搭载企鹅导弹与 600 点泡泡护盾，是冰鹅族工业的顶点。</description>
+    <tools>
+      <li>
+        <label>巨躯</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>30</power>
+        <cooldownTime>2.5</cooldownTime>
+        <linkedBodyPartsGroup>Torso</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+      </li>
+    </tools>
+    <statBases>
+      <BandwidthCost>6</BandwidthCost>
+      <MoveSpeed>2.2</MoveSpeed>
+      <MarketValue>6000</MarketValue>
+      <ArmorRating_Sharp>0.80</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.60</ArmorRating_Blunt>
+    </statBases>
+    <race>
+      <body>Mech_Diabolus</body>
+      <mechEnabledWorkTypes>
+
+      </mechEnabledWorkTypes>
+      <baseBodySize>3.2</baseBodySize>
+      <baseHealthScale>3.5</baseHealthScale>
+      <lifeStageAges>
+        <li>
+          <def>MechanoidFullyFormed</def>
+          <minAge>0</minAge>
+          <soundWounded>Pawn_Mech_Constructoid_Wounded</soundWounded>
+          <soundDeath>Pawn_Mech_Constructoid_Death</soundDeath>
+          <soundCall>Pawn_Mech_Constructoid_Call</soundCall>
+        </li>
+      </lifeStageAges>
+    </race>
+    <comps>
+      <!-- 600 点泡泡护盾（原版百夫长同款组件，hitPoints=600） -->
+      <li Class="CompProperties_ProjectileInterceptor">
+        <hitPoints>600</hitPoints>
+        <radius>5</radius>
+        <interceptGroundProjectiles>true</interceptGroundProjectiles>
+        <interceptAirProjectiles>false</interceptAirProjectiles>
+        <rechargeHitPointsIntervalTicks>240</rechargeHitPointsIntervalTicks>
+        <color>(0.55, 0.85, 1.00, 1)</color>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

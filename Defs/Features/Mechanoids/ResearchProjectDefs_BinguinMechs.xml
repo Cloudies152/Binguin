@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 冰鹅族机械体研究线（2026-12-09 用户设定） -->
+  <ResearchProjectDef MayRequire="Ludeon.RimWorld.Biotech" ParentName="MechtechBase">
+    <defName>Binguin_ResearchMech</defName>
+    <label>冰鹅机械体研究</label>
+    <description>把冰鹅族的寒铁工艺和机械培育技术结合起来，制造属于冰鹅族的工程机械体。</description>
+    <baseCost>200</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>BasicMechtech</li>
+    </prerequisites>
+    <researchViewX>9.00</researchViewX>
+    <researchViewY>6.60</researchViewY>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef MayRequire="Ludeon.RimWorld.Biotech" ParentName="MechtechBase">
+    <defName>Binguin_ResearchMechAnalysis</defName>
+    <label>冰鹅机械体解析</label>
+    <description>解析更复杂的机械结构，用于制造超大型战斗机械体与配套的机械师装备。</description>
+    <baseCost>600</baseCost>
+    <techLevel>Spacer</techLevel>
+    <prerequisites>
+      <li>HighMechtech</li>
+    </prerequisites>
+    <researchViewX>9.00</researchViewX>
+    <researchViewY>7.40</researchViewY>
+  </ResearchProjectDef>
+</Defs>

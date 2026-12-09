@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <RecipeDef MayRequire="Ludeon.RimWorld.Biotech" ParentName="LightMechanoidRecipe">
+    <defName>Binguin_GestateCoral</defName>
+    <label>培育珊瑚</label>
+    <description>培育一台珊瑚工程机械体。</description>
+    <researchPrerequisite>Binguin_ResearchMech</researchPrerequisite>
+    <products>
+      <Binguin_Mech_Coral>1</Binguin_Mech_Coral>
+    </products>
+    <descriptionHyperlinks>
+      <ThingDef MayRequire="Ludeon.RimWorld.Biotech">Binguin_Mech_Coral</ThingDef>
+    </descriptionHyperlinks>
+  </RecipeDef>
+
+  <RecipeDef MayRequire="Ludeon.RimWorld.Biotech" ParentName="LightMechanoidRecipe">
+    <defName>Binguin_GestateCleansweeper</defName>
+    <label>培育清道夫</label>
+    <description>培育一台清道夫清洁机械体。</description>
+    <researchPrerequisite>Binguin_ResearchMech</researchPrerequisite>
+    <products>
+      <Binguin_Mech_Cleansweeper>1</Binguin_Mech_Cleansweeper>
+    </products>
+    <descriptionHyperlinks>
+      <ThingDef MayRequire="Ludeon.RimWorld.Biotech">Binguin_Mech_Cleansweeper</ThingDef>
+    </descriptionHyperlinks>
+  </RecipeDef>
+
+  <RecipeDef MayRequire="Ludeon.RimWorld.Biotech" ParentName="MediumMechanoidRecipe">
+    <defName>Binguin_GestateDamselfish</defName>
+    <label>培育雀鲷</label>
+    <description>培育一台雀鲷复合机械体。</description>
+    <researchPrerequisite>Binguin_ResearchMech</researchPrerequisite>
+    <products>
+      <Binguin_Mech_Damselfish>1</Binguin_Mech_Damselfish>
+    </products>
+    <descriptionHyperlinks>
+      <ThingDef MayRequire="Ludeon.RimWorld.Biotech">Binguin_Mech_Damselfish</ThingDef>
+    </descriptionHyperlinks>
+  </RecipeDef>
+
+  <RecipeDef MayRequire="Ludeon.RimWorld.Biotech" ParentName="HeavyMechanoidRecipe">
+    <defName>Binguin_GestateWhaleBoss</defName>
+    <label>培育大鲸霸</label>
+    <description>培育一台大鲸霸超大型战斗机械体。</description>
+    <researchPrerequisite>Binguin_ResearchMechAnalysis</researchPrerequisite>
+    <workAmount>4000</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>300</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Plasteel</li>
+          </thingDefs>
+        </filter>
+        <count>300</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentSpacer</li>
+          </thingDefs>
+        </filter>
+        <count>2</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>SubcoreHigh</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <products>
+      <Binguin_Mech_WhaleBoss>1</Binguin_Mech_WhaleBoss>
+    </products>
+    <descriptionHyperlinks>
+      <ThingDef MayRequire="Ludeon.RimWorld.Biotech">Binguin_Mech_WhaleBoss</ThingDef>
+    </descriptionHyperlinks>
+  </RecipeDef>
+</Defs>

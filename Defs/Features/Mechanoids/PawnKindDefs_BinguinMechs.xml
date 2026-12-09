@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <PawnKindDef MayRequire="Ludeon.RimWorld.Biotech" ParentName="NonCombatLightMechanoidKind">
+    <defName>Binguin_Mech_Coral</defName>
+    <label>珊瑚</label>
+    <race>Binguin_Mech_Coral</race>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Mechanoid/Binguin/Coral</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>1.1</drawSize>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <PawnKindDef MayRequire="Ludeon.RimWorld.Biotech" ParentName="NonCombatLightMechanoidKind">
+    <defName>Binguin_Mech_Cleansweeper</defName>
+    <label>清道夫</label>
+    <race>Binguin_Mech_Cleansweeper</race>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Mechanoid/Binguin/Cleansweeper</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>1.0</drawSize>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <PawnKindDef MayRequire="Ludeon.RimWorld.Biotech" ParentName="LightMechanoidKind">
+    <defName>Binguin_Mech_Damselfish</defName>
+    <label>雀鲷</label>
+    <race>Binguin_Mech_Damselfish</race>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Mechanoid/Binguin/Damselfish</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>1.4</drawSize>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <PawnKindDef MayRequire="Ludeon.RimWorld.Biotech" ParentName="HeavyMechanoidKind">
+    <defName>Binguin_Mech_WhaleBoss</defName>
+    <label>大鲸霸</label>
+    <race>Binguin_Mech_WhaleBoss</race>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Mechanoid/Binguin/WhaleBoss</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>4.0</drawSize>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+</Defs>
