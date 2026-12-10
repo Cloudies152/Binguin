@@ -15,7 +15,7 @@
       <arcHeightFactor>1.6</arcHeightFactor>
       <shadowSize>0.4</shadowSize>
       <explosionRadius>2.4</explosionRadius>
-      <damageDef>EMP</damageDef>
+      <damageDef>Binguin_MechShockPulse</damageDef>
       <explosionDelay>60</explosionDelay>
     </projectile>
   </ThingDef>
@@ -79,7 +79,7 @@
     <comps>
       <li Class="CompProperties_Explosive">
         <explosiveRadius>2.4</explosiveRadius>
-        <explosiveDamageType>EMP</explosiveDamageType>
+        <explosiveDamageType>Binguin_MechShockPulse</explosiveDamageType>
         <requiredDamageTypeToExplode>Flame</requiredDamageTypeToExplode>
       </li>
     </comps>
