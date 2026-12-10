@@ -22,7 +22,7 @@
 
   <!-- 毒蜂冲击手雷：需要纳米结构芯片 -->
   <ThingDef ParentName="BaseMakeableGrenade" MayRequire="Ludeon.RimWorld.Biotech">
-    <defName>Binguin_Grenade_MechShock</defName>
+    <defName>Binguin_Grenade_Apocriton</defName>
     <label>毒蜂冲击手雷</label>
     <description>冰鹅族解析憎恶毒蜂后仿制的冲击手雷。爆炸时释放与憎恶毒蜂死亡时相同的电磁冲击波，能瘫痪机械体、耗尽护盾。需要纳米结构芯片才能制造。</description>
     <recipeMaker>

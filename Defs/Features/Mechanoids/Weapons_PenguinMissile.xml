@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 企鹅导弹弹体：高抛滑翔弹道（视觉），飞越掩体，落地爆炸 -->
+  <ThingDef ParentName="BaseGrenadeProjectile" MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>Binguin_Proj_PenguinMissile</defName>
+    <label>企鹅导弹</label>
+    <thingClass>Projectile_Explosive</thingClass>
+    <graphicData>
+      <texPath>Things/Projectile/Binguin/PenguinMissile</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+    <projectile>
+      <speed>16</speed>
+      <arcHeightFactor>4.2</arcHeightFactor>
+      <shadowSize>0.8</shadowSize>
+      <flyOverhead>true</flyOverhead>
+      <explosionRadius>3.9</explosionRadius>
+      <damageDef>Bomb</damageDef>
+      <explosionDelay>60</explosionDelay>
+    </projectile>
+  </ThingDef>
+
+  <!-- 企鹅导弹发射器：大鲸霸的挂载武器 -->
+  <ThingDef ParentName="BaseHumanMakeableGun" MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>Binguin_Gun_PenguinMissile</defName>
+    <label>企鹅导弹发射器</label>
+    <description>大鲸霸背部的导弹巢。发射的企鹅导弹会以高抛滑翔弹道越过掩体，落地后爆炸。</description>
+    <graphicData>
+      <texPath>Things/Item/Equipment/WeaponRanged/Binguin/PenguinMissileLauncher</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <uiIconScale>1.2</uiIconScale>
+    <weaponClasses>
+      <li>RangedHeavy</li>
+    </weaponClasses>
+    <weaponTags>
+      <li>BinguinPenguinMissile</li>
+    </weaponTags>
+    <statBases>
+      <WorkToMake>40000</WorkToMake>
+      <Mass>28</Mass>
+      <RangedWeapon_Cooldown>4.0</RangedWeapon_Cooldown>
+    </statBases>
+    <costList>
+      <Steel>150</Steel>
+      <Plasteel>120</Plasteel>
+      <ComponentSpacer>3</ComponentSpacer>
+      <Binguin_FrostIron>40</Binguin_FrostIron>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>Binguin_ResearchMechAnalysis</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>7</Crafting>
+      </skillRequirements>
+      <displayPriority>260</displayPriority>
+    </recipeMaker>
+    <verbs>
+      <li>
+        <label>发射企鹅导弹</label>
+        <verbClass>Verb_LaunchProjectile</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <range>40</range>
+        <forcedMissRadius>2.1</forcedMissRadius>
+        <warmupTime>3.0</warmupTime>
+        <noiseRadius>12</noiseRadius>
+        <ai_IsBuildingDestroyer>true</ai_IsBuildingDestroyer>
+        <soundCast>Mortar_LaunchA</soundCast>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
+        <defaultProjectile>Binguin_Proj_PenguinMissile</defaultProjectile>
+        <rangedFireRulepack>Combat_RangedFire_Thrown</rangedFireRulepack>
+      </li>
+    </verbs>
+  </ThingDef>
+</Defs>
