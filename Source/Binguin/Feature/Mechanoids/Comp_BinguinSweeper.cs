@@ -39,7 +39,7 @@ namespace Binguin.Feature.Mechanoids
         public override void CompTick()
         {
             Pawn pawn = parent as Pawn;
-            if (pawn == null || !pawn.Spawned || pawn.Map == null)
+            if (pawn == null || !pawn.Spawned || pawn.Map == null || pawn.Dead || pawn.Downed)
             {
                 return;
             }

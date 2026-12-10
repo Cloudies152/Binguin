@@ -40,12 +40,6 @@
         </li>
       </lifeStageAges>
     </race>
-    <comps>
-      <li Class="Binguin.Feature.Mechanoids.CompProperties_BinguinSweeper, Binguin">
-        <radius>1</radius>
-        <interval>15</interval>
-      </li>
-    </comps>
   </ThingDef>
 
   <ThingDef MayRequire="Ludeon.RimWorld.Biotech" ParentName="LightMechanoid">
@@ -87,10 +81,12 @@
       </lifeStageAges>
     </race>
     <comps>
-      <li Class="Binguin.Feature.Mechanoids.CompProperties_BinguinMechMode, Binguin">
-        <rangedWeapon>Gun_ChainShotgun</rangedWeapon>
+      <li Class="Binguin.Feature.Mechanoids.CompProperties_BinguinSweeper, Binguin">
+        <radius>1</radius>
+        <interval>15</interval>
       </li>
     </comps>
+
   </ThingDef>
 
   <ThingDef MayRequire="Ludeon.RimWorld.Biotech" ParentName="LightMechanoid">
@@ -108,7 +104,7 @@
         <power>18</power>
         <armorPenetration>0.30</armorPenetration>
         <cooldownTime>1.6</cooldownTime>
-        <linkedBodyPartsGroup>RightBlade</linkedBodyPartsGroup>
+        <linkedBodyPartsGroup>Blade</linkedBodyPartsGroup>
         <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
       </li>
     </tools>
@@ -137,6 +133,12 @@
         </li>
       </lifeStageAges>
     </race>
+    <comps>
+      <li Class="Binguin.Feature.Mechanoids.CompProperties_BinguinMechMode, Binguin">
+        <rangedWeapon>Gun_ChainShotgun</rangedWeapon>
+      </li>
+    </comps>
+
   </ThingDef>
 
   <ThingDef MayRequire="Ludeon.RimWorld.Biotech" ParentName="HeavyMechanoid">

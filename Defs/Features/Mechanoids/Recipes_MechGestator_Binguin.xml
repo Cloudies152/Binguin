@@ -45,7 +45,7 @@
     <description>培育一台大鲸霸超大型战斗机械体。</description>
     <researchPrerequisite>Binguin_ResearchMechAnalysis</researchPrerequisite>
     <workAmount>4000</workAmount>
-    <ingredients>
+    <ingredients Inherit="False">
       <li>
         <filter>
           <thingDefs>

@@ -82,7 +82,7 @@
     <equippedStatOffsets>
       <MechBandwidth>11</MechBandwidth>
       <ShootingAccuracyPawn>-0.02</ShootingAccuracyPawn>
-      <VacuumResistance>0.66</VacuumResistance>
+      <VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.66</VacuumResistance>
       <WorkSpeedGlobalOffsetMech>0.10</WorkSpeedGlobalOffsetMech>
     </equippedStatOffsets>
     <thingCategories>
@@ -138,7 +138,7 @@
     <equippedStatOffsets>
       <MechBandwidth>11</MechBandwidth>
       <ShootingAccuracyPawn>-0.02</ShootingAccuracyPawn>
-      <VacuumResistance>0.33</VacuumResistance>
+      <VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.33</VacuumResistance>
       <WorkSpeedGlobalOffsetMech>0.10</WorkSpeedGlobalOffsetMech>
     </equippedStatOffsets>
     <thingCategories>

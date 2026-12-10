@@ -122,7 +122,10 @@ namespace Binguin.Feature.Mechanoids
                 }
                 if (!silent)
                 {
-                    Messages.Message("雀鲷切换到种植模式：链式霰弹枪已挂载。", pawn, MessageTypeDefOf.NeutralEvent, false);
+                    string msg = Props.rangedWeapon != null
+                        ? "雀鲷切换到种植模式：" + Props.rangedWeapon.label + "已挂载。"
+                        : "雀鲷切换到种植模式。";
+                    Messages.Message(msg, pawn, MessageTypeDefOf.NeutralEvent, false);
                 }
             }
             else

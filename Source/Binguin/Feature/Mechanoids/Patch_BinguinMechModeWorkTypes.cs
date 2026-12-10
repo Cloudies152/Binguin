@@ -51,10 +51,6 @@ namespace Binguin.Feature.Mechanoids
             {
                 return;
             }
-            if (__instance.def == null || __instance.def.defName != "Binguin_Mech_Damselfish")
-            {
-                return;
-            }
             CompBinguinMechMode comp = __instance.TryGetComp<CompBinguinMechMode>();
             if (comp == null)
             {
