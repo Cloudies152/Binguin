@@ -10,8 +10,8 @@
     <prerequisites>
       <li>BasicMechtech</li>
     </prerequisites>
-    <researchViewX>9.00</researchViewX>
-    <researchViewY>6.60</researchViewY>
+    <researchViewX>4.20</researchViewX>
+    <researchViewY>1.20</researchViewY>
   </ResearchProjectDef>
 
   <ResearchProjectDef MayRequire="Ludeon.RimWorld.Biotech" ParentName="MechtechBase">
@@ -23,7 +23,7 @@
     <prerequisites>
       <li>HighMechtech</li>
     </prerequisites>
-    <researchViewX>9.00</researchViewX>
-    <researchViewY>7.40</researchViewY>
+    <researchViewX>5.60</researchViewX>
+    <researchViewY>1.20</researchViewY>
   </ResearchProjectDef>
 </Defs>

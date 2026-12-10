@@ -41,10 +41,12 @@
     </costList>
     <apparel>
       <bodyPartGroups>
-        <li>Torso</li>
+        <li>Waist</li>
       </bodyPartGroups>
-      <layer>Middle</layer>
-      <coverage>0.60</coverage>
+      <layers>
+        <li>Belt</li>
+      </layers>
+      <coverage>0.40</coverage>
       <wornGraphicPath>Things/Pawn/Humanlike/Apparel/BinguinMech/Backpack</wornGraphicPath>
       <countsAsClothingForNudity>false</countsAsClothingForNudity>
     </apparel>

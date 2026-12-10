@@ -14,6 +14,7 @@
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
+using Verse.AI;
 using UnityEngine;
 
 namespace Binguin.Feature.Mechanoids
@@ -76,7 +77,7 @@ namespace Binguin.Feature.Mechanoids
                 ? "卸下近战爪，挂载链式霰弹枪，用于种植与远程作战。"
                 : "卸下远程武器，切回动力爪，用于采矿与近战。";
             cmd.groupKey = 731001;
-            cmd.icon = ContentFinder<Texture2D>.Get("UI/Commands/Attack", false);
+            cmd.icon = TexCommand.Attack;   // L3：用原版常量，避免贴图路径不存在
             cmd.isActive = delegate { return mode == ModePlanting; };
             cmd.toggleAction = delegate { ToggleMode(); };
             yield return cmd;
@@ -90,6 +91,11 @@ namespace Binguin.Feature.Mechanoids
             {
                 // 让工作类型缓存刷新，WorkGiver 立刻按新模式筛选
                 Pawn.Notify_DisabledWorkTypesChanged();
+                // L4：当前 job 可能是旧模式下的活，直接中断让它重新选
+                if (Pawn.CurJob != null && Pawn.jobs != null)
+                {
+                    Pawn.jobs.EndCurrentJob(JobCondition.InterruptForced, false);
+                }
             }
         }
 
@@ -117,6 +123,12 @@ namespace Binguin.Feature.Mechanoids
                     ThingWithComps gun = ThingMaker.MakeThing(Props.rangedWeapon, null) as ThingWithComps;
                     if (gun != null)
                     {
+                        // L1：模式切换不保留品质，固定为「一般」
+                        CompQuality quality = gun.TryGetComp<CompQuality>();
+                        if (quality != null)
+                        {
+                            quality.SetQuality(QualityCategory.Normal, null);
+                        }
                         pawn.equipment.AddEquipment(gun);
                     }
                 }

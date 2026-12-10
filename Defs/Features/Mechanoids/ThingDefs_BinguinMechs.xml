@@ -117,6 +117,9 @@
     </statBases>
     <race>
       <body>Mech_Agrihand</body>
+      <mechWeightClass>Medium</mechWeightClass>
+      <baseBodySize>0.90</baseBodySize>
+      <baseHealthScale>1.30</baseHealthScale>
       <mechEnabledWorkTypes>
           <li>Mining</li>
           <li>Growing</li>
