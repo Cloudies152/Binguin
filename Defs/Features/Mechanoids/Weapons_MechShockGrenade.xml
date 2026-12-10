@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 毒蜂冲击手雷的弹体：爆炸时触发憎恶毒蜂（Apocriton）同款 MechBandShockwave -->
+  <ThingDef ParentName="BaseGrenadeProjectile" MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>Binguin_Proj_MechShock</defName>
+    <label>毒蜂冲击弹</label>
+    <thingClass>Projectile_Explosive</thingClass>
+    <graphicData>
+      <texPath>Things/Projectile/Binguin/MechShockGrenade</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.6</drawSize>
+    </graphicData>
+    <projectile>
+      <speed>14</speed>
+      <arcHeightFactor>1.6</arcHeightFactor>
+      <shadowSize>0.4</shadowSize>
+      <explosionRadius>4.9</explosionRadius>
+      <damageDef>MechBandShockwave</damageDef>
+      <explosionDelay>60</explosionDelay>
+    </projectile>
+  </ThingDef>
+
+  <!-- 毒蜂冲击手雷：需要纳米结构芯片 -->
+  <ThingDef ParentName="BaseMakeableGrenade" MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>Binguin_Grenade_MechShock</defName>
+    <label>毒蜂冲击手雷</label>
+    <description>冰鹅族解析憎恶毒蜂后仿制的冲击手雷。爆炸时释放与憎恶毒蜂死亡时相同的电磁冲击波，能瘫痪机械体、耗尽护盾。需要纳米结构芯片才能制造。</description>
+    <recipeMaker>
+      <researchPrerequisite>Binguin_ResearchMechAnalysis</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+      <displayPriority>250</displayPriority>
+    </recipeMaker>
+    <tickerType>Normal</tickerType>
+    <graphicData>
+      <texPath>Things/Item/Equipment/WeaponRanged/Binguin/MechShockGrenade</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <uiIconScale>1.3</uiIconScale>
+    <soundInteract>Interact_Grenade</soundInteract>
+    <techLevel>Spacer</techLevel>
+    <statBases>
+      <Mass>1</Mass>
+      <RangedWeapon_Cooldown>2.66</RangedWeapon_Cooldown>
+      <WorkToMake>16000</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>30</Steel>
+      <Plasteel>20</Plasteel>
+      <ComponentSpacer>1</ComponentSpacer>
+      <NanostructuringChip>1</NanostructuringChip>
+    </costList>
+    <weaponTags>
+      <li>GrenadeDestructive</li>
+    </weaponTags>
+    <thingCategories>
+      <li>Grenades</li>
+    </thingCategories>
+    <smeltable>true</smeltable>
+    <verbs>
+      <li>
+        <label>投掷毒蜂冲击手雷</label>
+        <verbClass>Verb_LaunchProjectile</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <range>12.9</range>
+        <forcedMissRadius>1.9</forcedMissRadius>
+        <warmupTime>1.8</warmupTime>
+        <noiseRadius>4</noiseRadius>
+        <ai_IsBuildingDestroyer>true</ai_IsBuildingDestroyer>
+        <soundCast>ThrowGrenade</soundCast>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
+        <defaultProjectile>Binguin_Proj_MechShock</defaultProjectile>
+        <rangedFireRulepack>Combat_RangedFire_Thrown</rangedFireRulepack>
+      </li>
+    </verbs>
+    <comps>
+      <li Class="CompProperties_Explosive">
+        <explosiveRadius>2.66</explosiveRadius>
+        <explosiveDamageType>MechBandShockwave</explosiveDamageType>
+        <requiredDamageTypeToExplode>Flame</requiredDamageTypeToExplode>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>
