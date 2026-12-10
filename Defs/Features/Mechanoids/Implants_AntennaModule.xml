@@ -4,7 +4,7 @@
   <ThingDef ParentName="MechanitorImplantBase" MayRequire="Ludeon.RimWorld.Biotech">
     <defName>Binguin_Implant_AntennaModule</defName>
     <label>天线信号模块</label>
-    <description>冰鹅族解析机械体后仿制的机械师植入体。植入大脑后，天线阵列会持续强化机械体控制信号：带宽 +10、控制组 +1、机械体工作速度 +20%。</description>
+    <description>冰鹅族解析机械体后仿制的机械师植入体。植入大脑后，天线阵列会持续强化机械体控制信号：带宽 +10、控制组 +1、机械体工作速度 +20%、机械维修速度 +20%。</description>
     <statBases>
       <MaxHitPoints>100</MaxHitPoints>
       <Beauty>-4</Beauty>
@@ -43,6 +43,7 @@
           <MechBandwidth>10</MechBandwidth>
           <MechControlGroups>1</MechControlGroups>
           <WorkSpeedGlobalOffsetMech>0.20</WorkSpeedGlobalOffsetMech>
+          <MechRepairSpeed>0.20</MechRepairSpeed>
         </statOffsets>
       </li>
     </stages>
