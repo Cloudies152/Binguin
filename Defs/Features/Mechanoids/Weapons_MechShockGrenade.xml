@@ -14,7 +14,7 @@
       <speed>14</speed>
       <arcHeightFactor>1.6</arcHeightFactor>
       <shadowSize>0.4</shadowSize>
-      <explosionRadius>2.0</explosionRadius>
+      <explosionRadius>2.4</explosionRadius>
       <damageDef>MechBandShockwave</damageDef>
       <explosionDelay>60</explosionDelay>
     </projectile>
@@ -78,7 +78,7 @@
     </verbs>
     <comps>
       <li Class="CompProperties_Explosive">
-        <explosiveRadius>2.66</explosiveRadius>
+        <explosiveRadius>2.4</explosiveRadius>
         <explosiveDamageType>MechBandShockwave</explosiveDamageType>
         <requiredDamageTypeToExplode>Flame</requiredDamageTypeToExplode>
       </li>
