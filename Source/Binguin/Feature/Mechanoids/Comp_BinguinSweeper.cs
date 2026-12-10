@@ -36,6 +36,8 @@ namespace Binguin.Feature.Mechanoids
             get { return (CompProperties_BinguinSweeper)props; }
         }
 
+        private IntVec3 lastCell = IntVec3.Invalid;
+
         public override void CompTick()
         {
             Pawn pawn = parent as Pawn;
@@ -43,36 +45,26 @@ namespace Binguin.Feature.Mechanoids
             {
                 return;
             }
-            if (!parent.IsHashIntervalTick(Props.interval))
+
+            // 性能：只有「换了一格」才扫一次，站着不动/原地打转都不产生额外开销
+            IntVec3 pos = pawn.Position;
+            if (pos == lastCell)
             {
                 return;
             }
+            lastCell = pos;
 
-            int r = Props.radius;
-            Map map = pawn.Map;
-            IntVec3 center = pawn.Position;
-            for (int dx = -r; dx <= r; dx++)
+            List<Thing> things = pawn.Map.thingGrid.ThingsListAtFast(pos);
+            if (things == null)
             {
-                for (int dz = -r; dz <= r; dz++)
+                return;
+            }
+            for (int i = things.Count - 1; i >= 0; i--)
+            {
+                Filth filth = things[i] as Filth;
+                if (filth != null && !filth.Destroyed)
                 {
-                    IntVec3 cell = center + new IntVec3(dx, 0, dz);
-                    if (!cell.InBounds(map))
-                    {
-                        continue;
-                    }
-                    List<Thing> things = map.thingGrid.ThingsListAt(cell);
-                    if (things == null)
-                    {
-                        continue;
-                    }
-                    for (int i = things.Count - 1; i >= 0; i--)
-                    {
-                        Filth filth = things[i] as Filth;
-                        if (filth != null && !filth.Destroyed)
-                        {
-                            filth.Destroy(DestroyMode.Vanish);
-                        }
-                    }
+                    filth.Destroy(DestroyMode.Vanish);
                 }
             }
         }

@@ -45,9 +45,28 @@ namespace Binguin.Feature.Mechanoids
             }
         }
 
+        private static ThingDef damselfishDef;
+
+        private static ThingDef DamselfishDef
+        {
+            get
+            {
+                if (damselfishDef == null)
+                {
+                    damselfishDef = DefDatabase<ThingDef>.GetNamedSilentFail("Binguin_Mech_Damselfish");
+                }
+                return damselfishDef;
+            }
+        }
+
         private static void Postfix(Pawn __instance, WorkTypeDef w, ref bool __result)
         {
             if (__result || __instance == null || w == null)
+            {
+                return;
+            }
+            // 性能：Pawn.WorkTypeIsDisabled 调用极频繁，先用最便宜的判断短路
+            if (!__instance.RaceProps.IsMechanoid || __instance.def != DamselfishDef)
             {
                 return;
             }
