@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 天线信号模块：植入大脑的机械师植入体 -->
+  <ThingDef ParentName="MechanitorImplantBase" MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>Binguin_Implant_AntennaModule</defName>
+    <label>天线信号模块</label>
+    <description>冰鹅族解析机械体后仿制的机械师植入体。植入大脑后，天线阵列会持续强化机械体控制信号：带宽 +10、控制组 +1、机械体工作速度 +20%。</description>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Beauty>-4</Beauty>
+      <Mass>1</Mass>
+      <MarketValue>1200</MarketValue>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <graphicData>
+      <texPath>Things/Item/BodyPart/Binguin/AntennaModule</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.70</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Usable">
+        <compClass>CompUsableImplant</compClass>
+        <useJob>InstallMechlink</useJob>
+        <useLabel>安装 {0_label}</useLabel>
+      </li>
+      <li Class="CompProperties_UseEffectInstallImplant">
+        <hediffDef>Binguin_Hediff_AntennaModule</hediffDef>
+        <bodyPart>Brain</bodyPart>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <HediffDef ParentName="ImplantHediffBase" MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>Binguin_Hediff_AntennaModule</defName>
+    <label>天线信号模块</label>
+    <description>大脑中的天线信号模块，强化机械体控制信号。</description>
+    <isBad>false</isBad>
+    <duplicationAllowed>false</duplicationAllowed>
+    <stages>
+      <li>
+        <statOffsets>
+          <MechBandwidth>10</MechBandwidth>
+          <MechControlGroups>1</MechControlGroups>
+          <WorkSpeedGlobalOffsetMech>0.20</WorkSpeedGlobalOffsetMech>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <RecipeDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>Binguin_MakeAntennaModule</defName>
+    <label>制作天线信号模块</label>
+    <description>用三种芯片和精密零件拼装一个天线信号模块。</description>
+    <workAmount>16000</workAmount>
+    <researchPrerequisite>Binguin_ResearchMechAnalysis</researchPrerequisite>
+    <recipeUsers>
+      <li>Binguin_MachiningTable</li>
+    </recipeUsers>
+    <skillRequirements>
+      <Crafting>7</Crafting>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>PowerfocusChip</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>SignalChip</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>NanostructuringChip</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentIndustrial</li>
+          </thingDefs>
+        </filter>
+        <count>6</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentSpacer</li>
+          </thingDefs>
+        </filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+    <products>
+      <Binguin_Implant_AntennaModule>1</Binguin_Implant_AntennaModule>
+    </products>
+    <descriptionHyperlinks>
+      <ThingDef>Binguin_Implant_AntennaModule</ThingDef>
+      <HediffDef>Binguin_Hediff_AntennaModule</HediffDef>
+    </descriptionHyperlinks>
+  </RecipeDef>
+</Defs>
