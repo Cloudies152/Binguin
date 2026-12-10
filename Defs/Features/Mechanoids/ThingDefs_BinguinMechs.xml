@@ -195,5 +195,24 @@
         <color>(0.55, 0.85, 1.00, 1)</color>
       </li>
     </comps>
-  </ThingDef>
+  
+    <verbs>
+      <li>
+        <label>发射企鹅导弹</label>
+        <verbClass>Verb_LaunchProjectile</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <range>40</range>
+        <forcedMissRadius>2.1</forcedMissRadius>
+        <warmupTime>3.0</warmupTime>
+        <noiseRadius>12</noiseRadius>
+        <ai_IsBuildingDestroyer>true</ai_IsBuildingDestroyer>
+        <soundCast>Mortar_LaunchA</soundCast>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
+        <defaultProjectile>Binguin_Proj_PenguinMissile</defaultProjectile>
+        <rangedFireRulepack>Combat_RangedFire_Thrown</rangedFireRulepack>
+      </li>
+    </verbs>
+</ThingDef>
 </Defs>

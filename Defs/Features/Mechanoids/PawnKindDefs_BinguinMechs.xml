@@ -50,9 +50,6 @@
     <defName>Binguin_Mech_WhaleBoss</defName>
     <label>大鲸霸</label>
     <race>Binguin_Mech_WhaleBoss</race>
-    <weaponTags Inherit="False">
-      <li>BinguinPenguinMissile</li>
-    </weaponTags>
     <lifeStages>
       <li>
         <bodyGraphicData>
