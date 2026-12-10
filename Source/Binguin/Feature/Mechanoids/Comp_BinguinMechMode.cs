@@ -51,6 +51,10 @@ namespace Binguin.Feature.Mechanoids
         {
             base.PostSpawnSetup(respawningAfterLoad);
             ApplyMode(silent: true);
+            if (Pawn != null)
+            {
+                Pawn.Notify_DisabledWorkTypesChanged();
+            }
         }
 
         public override void PostExposeData()
@@ -82,6 +86,11 @@ namespace Binguin.Feature.Mechanoids
         {
             mode = mode == ModeMining ? ModePlanting : ModeMining;
             ApplyMode(silent: false);
+            if (Pawn != null)
+            {
+                // 让工作类型缓存刷新，WorkGiver 立刻按新模式筛选
+                Pawn.Notify_DisabledWorkTypesChanged();
+            }
         }
 
         private void ApplyMode(bool silent)
