@@ -14,8 +14,8 @@
       <speed>14</speed>
       <arcHeightFactor>1.6</arcHeightFactor>
       <shadowSize>0.4</shadowSize>
-      <explosionRadius>4.9</explosionRadius>
-      <damageDef>MechBandShockwave</damageDef>
+      <explosionRadius>3.0</explosionRadius>
+      <damageDef>Binguin_MechShockPulse</damageDef>
       <explosionDelay>60</explosionDelay>
     </projectile>
   </ThingDef>
@@ -42,7 +42,7 @@
     <techLevel>Spacer</techLevel>
     <statBases>
       <Mass>1</Mass>
-      <RangedWeapon_Cooldown>2.66</RangedWeapon_Cooldown>
+      <RangedWeapon_Cooldown>3.5</RangedWeapon_Cooldown>
       <WorkToMake>16000</WorkToMake>
     </statBases>
     <costList>
@@ -65,7 +65,7 @@
         <hasStandardCommand>true</hasStandardCommand>
         <range>12.9</range>
         <forcedMissRadius>1.9</forcedMissRadius>
-        <warmupTime>1.8</warmupTime>
+        <warmupTime>2.2</warmupTime>
         <noiseRadius>4</noiseRadius>
         <ai_IsBuildingDestroyer>true</ai_IsBuildingDestroyer>
         <soundCast>ThrowGrenade</soundCast>
@@ -79,7 +79,7 @@
     <comps>
       <li Class="CompProperties_Explosive">
         <explosiveRadius>2.66</explosiveRadius>
-        <explosiveDamageType>MechBandShockwave</explosiveDamageType>
+        <explosiveDamageType>Binguin_MechShockPulse</explosiveDamageType>
         <requiredDamageTypeToExplode>Flame</requiredDamageTypeToExplode>
       </li>
     </comps>
