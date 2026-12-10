@@ -15,7 +15,7 @@
       <arcHeightFactor>1.6</arcHeightFactor>
       <shadowSize>0.4</shadowSize>
       <explosionRadius>2.4</explosionRadius>
-      <damageDef>MechBandShockwave</damageDef>
+      <damageDef>EMP</damageDef>
       <explosionDelay>60</explosionDelay>
     </projectile>
   </ThingDef>
@@ -63,7 +63,7 @@
         <label>投掷毒蜂冲击手雷</label>
         <verbClass>Verb_LaunchProjectile</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
-        <range>12.9</range>
+        <range>26</range>
         <forcedMissRadius>1.9</forcedMissRadius>
         <warmupTime>1.8</warmupTime>
         <noiseRadius>4</noiseRadius>
@@ -79,7 +79,7 @@
     <comps>
       <li Class="CompProperties_Explosive">
         <explosiveRadius>2.4</explosiveRadius>
-        <explosiveDamageType>MechBandShockwave</explosiveDamageType>
+        <explosiveDamageType>EMP</explosiveDamageType>
         <requiredDamageTypeToExplode>Flame</requiredDamageTypeToExplode>
       </li>
     </comps>
