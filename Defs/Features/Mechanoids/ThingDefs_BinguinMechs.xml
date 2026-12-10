@@ -82,7 +82,7 @@
     </race>
     <comps>
       <li Class="Binguin.Feature.Mechanoids.CompProperties_BinguinSweeper, Binguin">
-        <radius>1</radius>
+        <radius>0</radius>
         <interval>15</interval>
       </li>
     </comps>
