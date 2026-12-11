@@ -56,7 +56,7 @@
       <DeteriorationRate>2</DeteriorationRate>
       <Beauty>-3</Beauty>
       <Mass>0.75</Mass>
-      <StuffEffectMultiplierArmor>0.48</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierArmor>0.42</StuffEffectMultiplierArmor>
       <StuffEffectMultiplierInsulation_Cold>4.0</StuffEffectMultiplierInsulation_Cold>
       <StuffEffectMultiplierInsulation_Heat>1.55</StuffEffectMultiplierInsulation_Heat>
       <EquipDelay>3</EquipDelay>

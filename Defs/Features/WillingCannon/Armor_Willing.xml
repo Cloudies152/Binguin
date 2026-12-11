@@ -84,7 +84,7 @@
       <MaxHitPoints>280</MaxHitPoints>
       <Mass>12</Mass>
       <Flammability>0.3</Flammability>
-      <ArmorRating_Sharp>0.50</ArmorRating_Sharp>
+      <ArmorRating_Sharp>0.60</ArmorRating_Sharp>
       <ArmorRating_Blunt>0.50</ArmorRating_Blunt>
       <ArmorRating_Heat>0.50</ArmorRating_Heat>
       <Insulation_Cold>60</Insulation_Cold>
@@ -203,7 +203,7 @@
       <MaxHitPoints>120</MaxHitPoints>
       <Mass>2</Mass>
       <Flammability>0.3</Flammability>
-      <ArmorRating_Sharp>0.50</ArmorRating_Sharp>
+      <ArmorRating_Sharp>0.60</ArmorRating_Sharp>
       <ArmorRating_Blunt>0.50</ArmorRating_Blunt>
       <ArmorRating_Heat>0.50</ArmorRating_Heat>
       <Insulation_Cold>60</Insulation_Cold>
