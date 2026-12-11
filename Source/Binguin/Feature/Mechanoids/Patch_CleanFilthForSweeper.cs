@@ -66,9 +66,30 @@ namespace Binguin.Feature.Mechanoids
             }
         }
 
+        private static ThingDef cleansweeperDef;
+        private static bool cleansweeperDefResolved;
+
+        private static ThingDef CleansweeperDef
+        {
+            get
+            {
+                if (!cleansweeperDefResolved)
+                {
+                    cleansweeperDef = DefDatabase<ThingDef>.GetNamedSilentFail("Binguin_Mech_Cleansweeper");
+                    cleansweeperDefResolved = true;
+                }
+                return cleansweeperDef;
+            }
+        }
+
         private static void Postfix(Pawn pawn, Thing t, ref Job __result)
         {
             if (__result == null || pawn == null)
+            {
+                return;
+            }
+            // 性能：先做一次 def 引用比较，普通人类清洁工不进入 TryGetComp
+            if (pawn.def != CleansweeperDef)
             {
                 return;
             }
