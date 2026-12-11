@@ -40,7 +40,7 @@
     <statBases>
       <!-- ★ 基础数值照抄原版 Duster；材质系数按用户给定：
            护甲 ×42%（原 30%）、隔冷 ×200%（原 60%）、隔热 ×200%（原 85%） -->
-      <MaxHitPoints>200</MaxHitPoints>
+      <MaxHitPoints>300</MaxHitPoints>
       <Flammability>1.0</Flammability>
       <DeteriorationRate>2</DeteriorationRate>
       <Beauty>-3</Beauty>
@@ -129,7 +129,7 @@
       <!-- ★ 基础数值照抄原版 Parka（工作量 8000，用户未给 → 沿用）；
            材质系数按用户给定：护甲 ×42%（原 20%）、隔冷 ×350%（原 200%）、
            隔热 ×50%（原 0%） -->
-      <MaxHitPoints>180</MaxHitPoints>
+      <MaxHitPoints>270</MaxHitPoints>
       <Flammability>1.0</Flammability>
       <DeteriorationRate>2</DeteriorationRate>
       <Beauty>-3</Beauty>

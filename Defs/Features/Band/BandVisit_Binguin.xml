@@ -356,7 +356,7 @@
     </stuffCategories>
     <tradeability>Sellable</tradeability>
     <statBases>
-      <MaxHitPoints>110</MaxHitPoints>
+      <MaxHitPoints>165</MaxHitPoints>
       <WorkToMake>2000</WorkToMake>
       <Mass>0.55</Mass>
       <StuffEffectMultiplierArmor>0.22</StuffEffectMultiplierArmor>

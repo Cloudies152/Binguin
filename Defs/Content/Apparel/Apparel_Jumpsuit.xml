@@ -37,7 +37,7 @@
       <!-- ★ 基础数值照抄原版布卡罩袍（Apparel_Burka）。
            仅材质系数按用户给定：护甲 ×30%（罩袍 20%）、隔冷 ×200%（罩袍 10%）、
            隔热 ×100%（罩袍 20%）。 -->
-      <MaxHitPoints>100</MaxHitPoints>
+      <MaxHitPoints>150</MaxHitPoints>
       <Flammability>1.0</Flammability>
       <DeteriorationRate>2</DeteriorationRate>
       <Beauty>-3</Beauty>

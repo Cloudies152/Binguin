@@ -40,7 +40,7 @@
       <StuffEffectMultiplierArmor>0.22</StuffEffectMultiplierArmor>
       <StuffEffectMultiplierInsulation_Cold>0.55</StuffEffectMultiplierInsulation_Cold>
       <StuffEffectMultiplierInsulation_Heat>0.11</StuffEffectMultiplierInsulation_Heat>
-      <MaxHitPoints>88</MaxHitPoints>
+      <MaxHitPoints>132</MaxHitPoints>
       <WorkToMake>800</WorkToMake>
       <Mass>0.15</Mass>
       <Flammability>1.0</Flammability>
@@ -120,7 +120,7 @@
       <StuffEffectMultiplierArmor>0.22</StuffEffectMultiplierArmor>
       <StuffEffectMultiplierInsulation_Cold>0.11</StuffEffectMultiplierInsulation_Cold>
       <StuffEffectMultiplierInsulation_Heat>0.165</StuffEffectMultiplierInsulation_Heat>
-      <MaxHitPoints>110</MaxHitPoints>
+      <MaxHitPoints>165</MaxHitPoints>
       <WorkToMake>1200</WorkToMake>
       <Mass>0.2</Mass>
       <Flammability>1.0</Flammability>
@@ -236,7 +236,7 @@
       <StuffEffectMultiplierArmor>0.4</StuffEffectMultiplierArmor>
       <StuffEffectMultiplierInsulation_Cold>1.0</StuffEffectMultiplierInsulation_Cold>
       <StuffEffectMultiplierInsulation_Heat>0</StuffEffectMultiplierInsulation_Heat>
-      <MaxHitPoints>160</MaxHitPoints>
+      <MaxHitPoints>240</MaxHitPoints>
       <WorkToMake>2400</WorkToMake>
       <Mass>0.14</Mass>
       <Flammability>1.0</Flammability>

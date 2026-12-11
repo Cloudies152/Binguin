@@ -42,7 +42,7 @@
     </stuffCategories>
     <tradeability>Sellable</tradeability>
     <statBases>
-      <MaxHitPoints>110</MaxHitPoints>
+      <MaxHitPoints>165</MaxHitPoints>
       <WorkToMake>2000</WorkToMake>
       <Mass>0.55</Mass>
       <StuffEffectMultiplierArmor>0.22</StuffEffectMultiplierArmor>
@@ -122,7 +122,7 @@
     </stuffCategories>
     <tradeability>Sellable</tradeability>
     <statBases>
-      <MaxHitPoints>110</MaxHitPoints>
+      <MaxHitPoints>165</MaxHitPoints>
       <WorkToMake>2000</WorkToMake>
       <Mass>0.55</Mass>
       <StuffEffectMultiplierArmor>0.22</StuffEffectMultiplierArmor>
@@ -207,7 +207,7 @@
     </stuffCategories>
     <tradeability>Sellable</tradeability>
     <statBases>
-      <MaxHitPoints>110</MaxHitPoints>
+      <MaxHitPoints>165</MaxHitPoints>
       <WorkToMake>2000</WorkToMake>
       <Mass>0.55</Mass>
       <StuffEffectMultiplierArmor>0.22</StuffEffectMultiplierArmor>
@@ -290,7 +290,7 @@
     </stuffCategories>
     <tradeability>Sellable</tradeability>
     <statBases>
-      <MaxHitPoints>110</MaxHitPoints>
+      <MaxHitPoints>165</MaxHitPoints>
       <WorkToMake>2000</WorkToMake>
       <Mass>0.55</Mass>
       <StuffEffectMultiplierArmor>0.22</StuffEffectMultiplierArmor>
@@ -379,7 +379,7 @@
     </costList>
     <tradeability>Sellable</tradeability>
     <statBases>
-      <MaxHitPoints>110</MaxHitPoints>
+      <MaxHitPoints>165</MaxHitPoints>
       <WorkToMake>8000</WorkToMake>
       <Mass>0.55</Mass>
       <!-- ★ 2026-09 用户改定：护甲材料系数 = 30%（初版按"常服×1.2"写 0.264，

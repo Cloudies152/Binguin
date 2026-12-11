@@ -29,7 +29,7 @@
     <tradeability>Sellable</tradeability>
     <statBases>
       <!-- ★ 原版部落装数值（0.2/0.55/0.55/0.5/1800/100）→ 耐寒×2、其他×1.1 -->
-      <MaxHitPoints>110</MaxHitPoints>
+      <MaxHitPoints>165</MaxHitPoints>
       <WorkToMake>2000</WorkToMake>
       <Mass>0.55</Mass>
       <StuffEffectMultiplierArmor>0.22</StuffEffectMultiplierArmor>
