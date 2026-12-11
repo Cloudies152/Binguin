@@ -44,7 +44,7 @@
       <Flammability>1.0</Flammability>
       <DeteriorationRate>2</DeteriorationRate>
       <Beauty>-3</Beauty>
-      <WorkToMake>6000</WorkToMake>
+      <WorkToMake>8000</WorkToMake>
       <Mass>2</Mass>
       <StuffEffectMultiplierArmor>0.42</StuffEffectMultiplierArmor>
       <StuffEffectMultiplierInsulation_Cold>2.0</StuffEffectMultiplierInsulation_Cold>
@@ -133,7 +133,7 @@
       <Flammability>1.0</Flammability>
       <DeteriorationRate>2</DeteriorationRate>
       <Beauty>-3</Beauty>
-      <WorkToMake>6000</WorkToMake>
+      <WorkToMake>8000</WorkToMake>
       <Mass>2</Mass>
       <StuffEffectMultiplierArmor>0.42</StuffEffectMultiplierArmor>
       <StuffEffectMultiplierInsulation_Cold>3.5</StuffEffectMultiplierInsulation_Cold>
