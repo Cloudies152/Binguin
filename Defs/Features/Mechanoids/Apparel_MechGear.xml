@@ -73,7 +73,7 @@
     </graphicData>
     <statBases>
       <WorkToMake>9000</WorkToMake>
-      <MaxHitPoints>180</MaxHitPoints>
+      <MaxHitPoints>300</MaxHitPoints>
       <Mass>2</Mass>
       <Flammability>0.3</Flammability>
       <ArmorRating_Sharp>1.00</ArmorRating_Sharp>
