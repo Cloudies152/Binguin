@@ -4,12 +4,14 @@
     <defName>Binguin_ResearchArchotechMod</defName>
     <label>超凡道具改造</label>
     <description>研究如何在不破坏黑暗造物结构的前提下，改写心灵道具的目标限制与聚焦距离。</description>
-    <baseCost>3000</baseCost>
+    <baseCost>2000</baseCost>
     <techLevel>Spacer</techLevel>
     <prerequisites>
-      <li>Fabrication</li>
-      <li>Binguin_ResearchMechAnalysis</li>
+      <li>MultiAnalyzer</li>
     </prerequisites>
+    <requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
     <researchViewX>7.00</researchViewX>
     <researchViewY>1.20</researchViewY>
   </ResearchProjectDef>

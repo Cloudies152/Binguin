@@ -4,7 +4,7 @@
     <defName>Binguin_MakeHeartlessShockLance</defName>
     <label>改造：无心冲击枪</label>
     <description>把原有的心灵道具改造成无心版本。</description>
-    <workAmount>9000</workAmount>
+    <workAmount>2000</workAmount>
     <researchPrerequisite>Binguin_ResearchArchotechMod</researchPrerequisite>
     <recipeUsers>
       <li>Binguin_MachiningTable</li>
@@ -29,14 +29,6 @@
         </filter>
         <count>2</count>
       </li>
-      <li>
-        <filter>
-          <thingDefs>
-            <li>Plasteel</li>
-          </thingDefs>
-        </filter>
-        <count>30</count>
-      </li>
     </ingredients>
     <products>
       <Binguin_Apparel_HeartlessShockLance>1</Binguin_Apparel_HeartlessShockLance>
@@ -49,7 +41,7 @@
     <defName>Binguin_MakeHeartlessShardShockLance</defName>
     <label>改造：无心碎片冲击枪</label>
     <description>把原有的心灵道具改造成无心版本。</description>
-    <workAmount>9000</workAmount>
+    <workAmount>2000</workAmount>
     <researchPrerequisite>Binguin_ResearchArchotechMod</researchPrerequisite>
     <recipeUsers>
       <li>Binguin_MachiningTable</li>
@@ -74,14 +66,6 @@
         </filter>
         <count>2</count>
       </li>
-      <li>
-        <filter>
-          <thingDefs>
-            <li>Plasteel</li>
-          </thingDefs>
-        </filter>
-        <count>30</count>
-      </li>
     </ingredients>
     <products>
       <Binguin_Apparel_HeartlessShardShockLance>1</Binguin_Apparel_HeartlessShardShockLance>
@@ -94,7 +78,7 @@
     <defName>Binguin_MakeHeartlessInsanityLance</defName>
     <label>改造：无心错乱枪</label>
     <description>把原有的心灵道具改造成无心版本。</description>
-    <workAmount>9000</workAmount>
+    <workAmount>2000</workAmount>
     <researchPrerequisite>Binguin_ResearchArchotechMod</researchPrerequisite>
     <recipeUsers>
       <li>Binguin_MachiningTable</li>
@@ -119,14 +103,6 @@
         </filter>
         <count>2</count>
       </li>
-      <li>
-        <filter>
-          <thingDefs>
-            <li>Plasteel</li>
-          </thingDefs>
-        </filter>
-        <count>30</count>
-      </li>
     </ingredients>
     <products>
       <Binguin_Apparel_HeartlessInsanityLance>1</Binguin_Apparel_HeartlessInsanityLance>
@@ -139,7 +115,7 @@
     <defName>Binguin_MakeMutationLanceMk2</defName>
     <label>改造：生物突变枪·改</label>
     <description>把原有的心灵道具改造成无心版本。</description>
-    <workAmount>9000</workAmount>
+    <workAmount>2000</workAmount>
     <researchPrerequisite>Binguin_ResearchArchotechMod</researchPrerequisite>
     <recipeUsers>
       <li>Binguin_MachiningTable</li>
@@ -163,14 +139,6 @@
           </thingDefs>
         </filter>
         <count>2</count>
-      </li>
-      <li>
-        <filter>
-          <thingDefs>
-            <li>Plasteel</li>
-          </thingDefs>
-        </filter>
-        <count>30</count>
       </li>
     </ingredients>
     <products>
