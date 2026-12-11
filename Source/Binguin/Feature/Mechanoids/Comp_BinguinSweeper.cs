@@ -38,6 +38,16 @@ namespace Binguin.Feature.Mechanoids
 
         private IntVec3 lastCell = IntVec3.Invalid;
 
+        // FIX: 换地图/传送/读档都会触发重生（PostSpawnSetup）。
+        // comp 实例在同一 pawn 上是复用的，lastCell 会残留旧地图的坐标；
+        // 若不重置，「新地图但坐标恰好相同」会被误判成没换格而漏清脚下污渍。
+        // 重生时统一重置为 Invalid，保证落地后第一格必扫一次。
+        public override void PostSpawnSetup(bool respawningAfterLoad)
+        {
+            base.PostSpawnSetup(respawningAfterLoad);
+            lastCell = IntVec3.Invalid;
+        }
+
         public override void CompTick()
         {
             Pawn pawn = parent as Pawn;

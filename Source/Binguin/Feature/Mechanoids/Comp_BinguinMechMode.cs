@@ -102,9 +102,16 @@ namespace Binguin.Feature.Mechanoids
         private void ApplyMode(bool silent)
         {
             Pawn pawn = Pawn;
-            if (pawn == null || pawn.equipment == null)
+            if (pawn == null)
             {
                 return;
+            }
+            // FIX: 机械体默认可能没有 equipment 追踪器（pawn.equipment == null）。
+            // 原写法直接 return，会让「切换武器」静默失效——种植模式拿不到霰弹枪、采矿模式也卸不掉。
+            // 按需创建一个追踪器，使 AddEquipment/DestroyEquipment 正常工作；已存在时不重复创建。
+            if (pawn.equipment == null)
+            {
+                pawn.equipment = new Pawn_EquipmentTracker(pawn);
             }
 
             ThingWithComps current = pawn.equipment.Primary;

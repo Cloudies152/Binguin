@@ -50,13 +50,17 @@ namespace Binguin.Feature.Mechanoids
             }
         }
 
+        // FIX: 用「已解析」标志缓存，避免 def 缺失时每次调用都重查 DefDatabase。
+        private static bool sweepJobDefResolved;
+
         private static JobDef SweepJobDef
         {
             get
             {
-                if (sweepJobDef == null)
+                if (!sweepJobDefResolved)
                 {
                     sweepJobDef = DefDatabase<JobDef>.GetNamedSilentFail("Binguin_SweepRoute");
+                    sweepJobDefResolved = true;
                 }
                 return sweepJobDef;
             }
@@ -87,9 +91,29 @@ namespace Binguin.Feature.Mechanoids
                     job.AddQueuedTarget(TargetIndex.A, queue[i]);
                 }
             }
-            if (job.targetQueueA == null || job.targetQueueA.Count == 0)
+            // FIX: 主目标 targetA 不一定在原版队列里。原写法仅在队列为空时才补 targetA，
+            // 当队列非空却不含 targetA 时，会把「本次被指派的那块污渍」漏掉。
+            // 改为：只要 targetA 有效且尚未入队就补上（用 == 去重，避免重复航点）。
+            // JobMaker.MakeJob(def) 后 targetQueueA 初始为 null，AddQueuedTarget 会惰性建表，顺序无碍。
+            LocalTargetInfo primary = __result.targetA;
+            if (primary.IsValid)
             {
-                job.AddQueuedTarget(TargetIndex.A, __result.targetA);
+                bool alreadyQueued = false;
+                if (job.targetQueueA != null)
+                {
+                    for (int i = 0; i < job.targetQueueA.Count; i++)
+                    {
+                        if (job.targetQueueA[i] == primary)
+                        {
+                            alreadyQueued = true;
+                            break;
+                        }
+                    }
+                }
+                if (!alreadyQueued)
+                {
+                    job.AddQueuedTarget(TargetIndex.A, primary);
+                }
             }
             __result = job;
         }

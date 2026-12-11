@@ -27,7 +27,14 @@ namespace Binguin.Feature.Mechanoids
 
         public override bool TryMakePreToilReservations(bool errorOnFailed)
         {
-            pawn.ReserveAsManyAsPossible(job.GetTargetQueue(TargetIndex.A), job);
+            // FIX: 队列可能为 null（没有任何排队目标时），先判空再预约，避免 foreach null 抛 NRE。
+            // 预约口径与原版 JobDriver_CleanFilth 一致：整条 targetQueueA 一次性 ReserveAsManyAsPossible，
+            // 后续 ExtractNextTargetFromQueue 只是把目标从队列搬到 targetA，预约始终挂在队列上，无需 Extend。
+            List<LocalTargetInfo> queue = job.GetTargetQueue(TargetIndex.A);
+            if (queue != null)
+            {
+                pawn.ReserveAsManyAsPossible(queue, job);
+            }
             return true;
         }
 

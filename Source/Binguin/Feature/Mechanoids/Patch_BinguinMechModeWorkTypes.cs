@@ -46,14 +46,18 @@ namespace Binguin.Feature.Mechanoids
         }
 
         private static ThingDef damselfishDef;
+        // FIX: 用「已解析」标志缓存查询结果。否则当 def 不存在（如未启用 Biotech）时，
+        // damselfishDef 恒为 null，每次调用都会重新查 DefDatabase，而这个后置每个 pawn 都会触发。
+        private static bool damselfishDefResolved;
 
         private static ThingDef DamselfishDef
         {
             get
             {
-                if (damselfishDef == null)
+                if (!damselfishDefResolved)
                 {
                     damselfishDef = DefDatabase<ThingDef>.GetNamedSilentFail("Binguin_Mech_Damselfish");
+                    damselfishDefResolved = true;
                 }
                 return damselfishDef;
             }
@@ -65,8 +69,10 @@ namespace Binguin.Feature.Mechanoids
             {
                 return;
             }
-            // 性能：Pawn.WorkTypeIsDisabled 调用极频繁，先用最便宜的判断短路
-            if (!__instance.RaceProps.IsMechanoid || __instance.def != DamselfishDef)
+            // FIX: 性能——WorkTypeIsDisabled 调用极频繁，def 引用比较是最便宜的短路。
+            // def == DamselfishDef 已隐含「是机械体」，无需再访问 RaceProps.IsMechanoid，
+            // 省掉对每个 pawn 的 RaceProps 属性访问；def 缺失时 DamselfishDef 为 null，比较恒不等而安全返回。
+            if (__instance.def != DamselfishDef)
             {
                 return;
             }
