@@ -380,7 +380,7 @@
     <tradeability>Sellable</tradeability>
     <statBases>
       <MaxHitPoints>110</MaxHitPoints>
-      <WorkToMake>2000</WorkToMake>
+      <WorkToMake>8000</WorkToMake>
       <Mass>0.55</Mass>
       <!-- ★ 2026-09 用户改定：护甲材料系数 = 30%（初版按"常服×1.2"写 0.264，
            现改为固定 0.30；常服为 0.22，即约 ×1.36） -->
