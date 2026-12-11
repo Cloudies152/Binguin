@@ -40,14 +40,14 @@
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <techLevel>Spacer</techLevel>
-    <costStuffCount>70</costStuffCount>
+    <costStuffCount>55</costStuffCount>
     <stuffCategories>
       <li>Fabric</li>
       <li>Leathery</li>
     </stuffCategories>
     <costList>
-      <Plasteel>15</Plasteel>
-      <ComponentSpacer>2</ComponentSpacer>
+      <Jade>30</Jade>
+      <Gold>60</Gold>
     </costList>
     <statBases>
       <WorkToMake>10000</WorkToMake>

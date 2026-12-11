@@ -32,7 +32,7 @@
       <drawSize>1.05</drawSize>
     </graphicData>
     <techLevel>Industrial</techLevel>
-    <costStuffCount>85</costStuffCount>
+    <costStuffCount>75</costStuffCount>
     <stuffCategories>
       <li>Fabric</li>
       <li>Leathery</li>
@@ -44,7 +44,7 @@
       <Flammability>1.0</Flammability>
       <DeteriorationRate>2</DeteriorationRate>
       <Beauty>-3</Beauty>
-      <WorkToMake>10000</WorkToMake>
+      <WorkToMake>6000</WorkToMake>
       <Mass>2</Mass>
       <StuffEffectMultiplierArmor>0.42</StuffEffectMultiplierArmor>
       <StuffEffectMultiplierInsulation_Cold>2.0</StuffEffectMultiplierInsulation_Cold>
@@ -120,7 +120,7 @@
       <drawSize>0.90</drawSize>
     </graphicData>
     <techLevel>Industrial</techLevel>
-    <costStuffCount>85</costStuffCount>
+    <costStuffCount>75</costStuffCount>
     <stuffCategories>
       <li>Fabric</li>
       <li>Leathery</li>
@@ -133,7 +133,7 @@
       <Flammability>1.0</Flammability>
       <DeteriorationRate>2</DeteriorationRate>
       <Beauty>-3</Beauty>
-      <WorkToMake>8000</WorkToMake>
+      <WorkToMake>6000</WorkToMake>
       <Mass>2</Mass>
       <StuffEffectMultiplierArmor>0.42</StuffEffectMultiplierArmor>
       <StuffEffectMultiplierInsulation_Cold>3.5</StuffEffectMultiplierInsulation_Cold>
