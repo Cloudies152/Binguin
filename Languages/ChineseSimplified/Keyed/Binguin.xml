@@ -723,4 +723,10 @@
   <Binguin_ConcertScene_NoBand>乐手还没上场</Binguin_ConcertScene_NoBand>
   <Binguin_AlgaeBox_Progress>藻类产出进度：</Binguin_AlgaeBox_Progress>
   <Binguin_BandCameo_Arrived>一支完整的冰鹅乐队出现了！</Binguin_BandCameo_Arrived>
+  <Binguin_MechMode_SwitchToPlanting>切换到种植模式</Binguin_MechMode_SwitchToPlanting>
+  <Binguin_MechMode_SwitchToMining>切换到采矿模式</Binguin_MechMode_SwitchToMining>
+  <Binguin_MechMode_DescPlanting>卸下近战爪，挂载链式霰弹枪，用于种植与远程作战。</Binguin_MechMode_DescPlanting>
+  <Binguin_MechMode_DescMining>卸下远程武器，切回动力爪，用于采矿与近战。</Binguin_MechMode_DescMining>
+  <Binguin_MechMode_PlantingMsg>雀鲷切换到种植模式：{0}已挂载。</Binguin_MechMode_PlantingMsg>
+  <Binguin_MechMode_MiningMsg>雀鲷切换到采矿模式：动力爪已展开。</Binguin_MechMode_MiningMsg>
 </LanguageData>

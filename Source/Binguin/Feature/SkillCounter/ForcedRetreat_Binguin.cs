@@ -58,6 +58,7 @@ namespace Binguin.Feature.SkillCounter
             public bool done;
             public bool waitUntilEdge;   // 异象实体：必须到边缘才移除
             public int issueFails;       // L2：连续下发失败计数
+            public int downedSinceTick = -1;   // ★ 2026-12-14：本次倒地开始的 tick（-1 = 未倒地）
 
             public void ExposeData()
             {
@@ -76,6 +77,7 @@ namespace Binguin.Feature.SkillCounter
                 Scribe_Values.Look<bool>(ref done, "done");
                 Scribe_Values.Look<bool>(ref waitUntilEdge, "waitUntilEdge");
                 Scribe_Values.Look<int>(ref issueFails, "issueFails");
+                Scribe_Values.Look<int>(ref downedSinceTick, "downedSinceTick", -1);
             }
         }
 
@@ -96,8 +98,10 @@ namespace Binguin.Feature.SkillCounter
 
         private static readonly List<Entry> active = new List<Entry>();
         private static readonly List<LordGroup> lordGroups = new List<LordGroup>();
-        private static readonly HashSet<int> removedIds = new HashSet<int>();
-        private static readonly HashSet<int> stuckIds = new HashSet<int>();
+        // ★ 2026-12-14（L-6）：这两个集合改为随存档保存/恢复，所以不能是 readonly
+        //   （Scribe_Collections.Look 在 LoadingVars 时会替换整个 HashSet 实例）。
+        private static HashSet<int> removedIds = new HashSet<int>();
+        private static HashSet<int> stuckIds = new HashSet<int>();
         private static readonly List<Map> suppressMaps = new List<Map>();
         // M-2：读档暂存——LoadingVars 时 Look 创建的引用列表（元素在 PostLoadInit 前才解析），
         // ResumeAfterLoad 过滤回填 suppressMaps 后置 null；本身不序列化
@@ -160,11 +164,11 @@ namespace Binguin.Feature.SkillCounter
         /// <summary>读档后：清理跨局残留（S1），恢复压制地图（M-2），校验恢复的撤退条目（M4），窗口未过就重新扫一遍。</summary>
         public static void ResumeAfterLoad()
         {
-            // S1：ID / 缓存 / 派系都是每局独立的，无条件清，避免撞号或挂到旧局派系
-            removedIds.Clear();
+            // S1：缓存 / 派系是每局独立的，无条件清，避免撞号或挂到旧局派系。
+            // ★ 2026-12-14：removedIds / stuckIds 现在由 ExposeRetreatData 随存档恢复，
+            //   这里不能再清（清了就等于没存）。旧档没有这两个节点时 Look 会给空集合。
             farthestCache.Clear();
             refugeeFaction = null;
-            stuckIds.Clear();
 
             // M-2：suppressMaps 随存档恢复（ExposeRetreatData 暂存到 loadedSuppressMaps，
             // Map 引用此时已解析），只保留 Find.Maps 中仍存在的地图；
@@ -321,6 +325,19 @@ namespace Binguin.Feature.SkillCounter
             if (Scribe.mode == LoadSaveMode.LoadingVars)
             {
                 loadedSuppressMaps = maps;
+            }
+
+            // ★ 2026-12-14（L-6）：回归者/卡住保护集合随存档保存与恢复。
+            //   旧存档没有这两个节点 ⇒ Look 会把字段置 null ⇒ 兜底成空集合。
+            Scribe_Collections.Look<int>(ref removedIds, "binguinRetreatRemovedIds", LookMode.Value);
+            if (removedIds == null)
+            {
+                removedIds = new HashSet<int>();
+            }
+            Scribe_Collections.Look<int>(ref stuckIds, "binguinRetreatStuckIds", LookMode.Value);
+            if (stuckIds == null)
+            {
+                stuckIds = new HashSet<int>();
             }
         }
 
@@ -555,13 +572,19 @@ namespace Binguin.Feature.SkillCounter
             if (p.Downed)
             {
                 // M5：倒地超时明确移出，不再只是放手
-                if (now - e.startTick > MaxDownedTicks)
+                // ★ 2026-12-14（L-2）：从「本次开始倒地」计时，而不是条目创建时间 e.startTick
+                if (e.downedSinceTick < 0)
+                {
+                    e.downedSinceTick = now;
+                }
+                if (now - e.downedSinceTick > MaxDownedTicks)
                 {
                     Remove(e);
                     return true;
                 }
                 return false;
             }
+            e.downedSinceTick = -1;
 
             if (!p.health.capacities.CapableOf(PawnCapacityDefOf.Moving))
             {

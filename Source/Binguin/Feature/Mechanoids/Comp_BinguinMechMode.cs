@@ -17,6 +17,8 @@ using Verse;
 using Verse.AI;
 using UnityEngine;
 
+using Binguin.Helper;
+
 namespace Binguin.Feature.Mechanoids
 {
     public class CompProperties_BinguinMechMode : CompProperties
@@ -72,10 +74,12 @@ namespace Binguin.Feature.Mechanoids
             }
 
             Command_Toggle cmd = new Command_Toggle();
-            cmd.defaultLabel = mode == ModeMining ? "切换到种植模式" : "切换到采矿模式";
-            cmd.defaultDesc = mode == ModeMining
-                ? "卸下近战爪，挂载链式霰弹枪，用于种植与远程作战。"
-                : "卸下远程武器，切回动力爪，用于采矿与近战。";
+            cmd.defaultLabel = (mode == ModeMining
+                ? "Binguin_MechMode_SwitchToPlanting"
+                : "Binguin_MechMode_SwitchToMining").Translate();
+            cmd.defaultDesc = (mode == ModeMining
+                ? "Binguin_MechMode_DescPlanting"
+                : "Binguin_MechMode_DescMining").Translate();
             cmd.groupKey = 731001;
             cmd.icon = TexCommand.Attack;   // L3：用原版常量，避免贴图路径不存在
             cmd.isActive = delegate { return mode == ModePlanting; };
@@ -106,18 +110,28 @@ namespace Binguin.Feature.Mechanoids
             {
                 return;
             }
-            // FIX: 机械体默认可能没有 equipment 追踪器（pawn.equipment == null）。
-            // 原写法直接 return，会让「切换武器」静默失效——种植模式拿不到霰弹枪、采矿模式也卸不掉。
-            // 按需创建一个追踪器，使 AddEquipment/DestroyEquipment 正常工作；已存在时不重复创建。
+            // ★ 2026-12-14 安全修复：不再在运行期 new Pawn_EquipmentTracker。
+            //   原版只在 PawnComponentsUtility.CreateInitialComponents 里为 RaceProps.ToolUser 的 Pawn
+            //   建装备栏；本族机械体继承 LightMechanoid（intelligence=ToolUser），正常一定有。
+            //   真缺失说明初始化链不完整，硬造 tracker 会让存档/读档状态与原版预期不一致，
+            //   所以这里只记一次警告并跳过武器处理（工作类型切换仍然生效）。
             if (pawn.equipment == null)
             {
-                pawn.equipment = new Pawn_EquipmentTracker(pawn);
+                BinguinLogUtility.WarningOnce(
+                    "雀鲷缺少装备栏（equipment == null），已跳过模式切换的武器处理。", 731003);
+                return;
+            }
+            if (mode == ModePlanting && Props.rangedWeapon == null)
+            {
+                BinguinLogUtility.WarningOnce(
+                    "雀鲷种植模式缺少 rangedWeapon def，已保留当前装备。", 731004);
+                return;
             }
 
             ThingWithComps current = pawn.equipment.Primary;
             if (mode == ModePlanting)
             {
-                if (Props.rangedWeapon != null && current != null && current.def == Props.rangedWeapon)
+                if (current != null && current.def == Props.rangedWeapon)
                 {
                     return;
                 }
@@ -125,26 +139,21 @@ namespace Binguin.Feature.Mechanoids
                 {
                     pawn.equipment.DestroyEquipment(current);
                 }
-                if (Props.rangedWeapon != null)
+                ThingWithComps gun = ThingMaker.MakeThing(Props.rangedWeapon, null) as ThingWithComps;
+                if (gun != null)
                 {
-                    ThingWithComps gun = ThingMaker.MakeThing(Props.rangedWeapon, null) as ThingWithComps;
-                    if (gun != null)
+                    // L1：模式切换不保留品质，固定为「一般」
+                    CompQuality quality = gun.TryGetComp<CompQuality>();
+                    if (quality != null)
                     {
-                        // L1：模式切换不保留品质，固定为「一般」
-                        CompQuality quality = gun.TryGetComp<CompQuality>();
-                        if (quality != null)
-                        {
-                            quality.SetQuality(QualityCategory.Normal, null);
-                        }
-                        pawn.equipment.AddEquipment(gun);
+                        quality.SetQuality(QualityCategory.Normal, null);
                     }
+                    pawn.equipment.AddEquipment(gun);
                 }
                 if (!silent)
                 {
-                    string msg = Props.rangedWeapon != null
-                        ? "雀鲷切换到种植模式：" + Props.rangedWeapon.label + "已挂载。"
-                        : "雀鲷切换到种植模式。";
-                    Messages.Message(msg, pawn, MessageTypeDefOf.NeutralEvent, false);
+                    Messages.Message("Binguin_MechMode_PlantingMsg".Translate(Props.rangedWeapon.label),
+                        pawn, MessageTypeDefOf.NeutralEvent, false);
                 }
             }
             else
@@ -155,7 +164,8 @@ namespace Binguin.Feature.Mechanoids
                 }
                 if (!silent)
                 {
-                    Messages.Message("雀鲷切换到采矿模式：动力爪已展开。", pawn, MessageTypeDefOf.NeutralEvent, false);
+                    Messages.Message("Binguin_MechMode_MiningMsg".Translate(),
+                        pawn, MessageTypeDefOf.NeutralEvent, false);
                 }
             }
         }

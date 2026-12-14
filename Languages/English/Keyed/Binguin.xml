@@ -722,4 +722,10 @@ The ultimate creation of the Frostspeaker: an eight-barrel laser gatling. Once i
   <Binguin_ConcertScene_NoBand>No performers on stage yet</Binguin_ConcertScene_NoBand>
   <Binguin_AlgaeBox_Progress>Algae growth progress: </Binguin_AlgaeBox_Progress>
   <Binguin_BandCameo_Arrived>A complete Binguin band has shown up!</Binguin_BandCameo_Arrived>
+  <Binguin_MechMode_SwitchToPlanting>Switch to planting mode</Binguin_MechMode_SwitchToPlanting>
+  <Binguin_MechMode_SwitchToMining>Switch to mining mode</Binguin_MechMode_SwitchToMining>
+  <Binguin_MechMode_DescPlanting>Unequip the melee claws and mount the chain shotgun for planting and ranged combat.</Binguin_MechMode_DescPlanting>
+  <Binguin_MechMode_DescMining>Unequip the ranged weapon and switch back to the power claw for mining and melee.</Binguin_MechMode_DescMining>
+  <Binguin_MechMode_PlantingMsg>Damselfish switched to planting mode: {0} mounted.</Binguin_MechMode_PlantingMsg>
+  <Binguin_MechMode_MiningMsg>Damselfish switched to mining mode: power claws deployed.</Binguin_MechMode_MiningMsg>
 </LanguageData>

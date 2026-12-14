@@ -79,6 +79,10 @@ namespace Binguin.Feature.Rods
 
         /// <summary>连续卡住的 tick 计数（进存档）。</summary>
         private int stallTicks;
+        // ★ 2026-12-14：看门狗改为每 30 tick 检查一次（只用于判定"连续卡住 600 tick"，
+        //   不必每 tick 扫 job 队列）。按实际经过的 tick 数累加 stallTicks，判定阈值不变。
+        private const int WatchdogInterval = 30;
+        private int lastWatchdogTick = -1;
 
         private static JobDef AssembleJobDef
         {
@@ -99,8 +103,21 @@ namespace Binguin.Feature.Rods
             if (!HasPendingAssembly || pendingPawn == null)
             {
                 stallTicks = 0;
+                lastWatchdogTick = -1;
                 return;
             }
+            int now = GenTicks.TicksGame;
+            if (lastWatchdogTick < 0)
+            {
+                lastWatchdogTick = now;
+                return;
+            }
+            int elapsed = now - lastWatchdogTick;
+            if (elapsed < WatchdogInterval)
+            {
+                return;
+            }
+            lastWatchdogTick = now;
 
             // ★★ 2026-10-08 重写（旧版见上面注释：瞬时判断会误判"被中断"）。
             //   看门狗三条同时成立、且连续 10 秒才复位：
@@ -113,7 +130,7 @@ namespace Binguin.Feature.Rods
                 return;
             }
 
-            stallTicks++;
+            stallTicks += elapsed;
             if (stallTicks < StallResetTicks)
             {
                 return;
@@ -205,6 +222,7 @@ namespace Binguin.Feature.Rods
                 }
             }
             stallTicks = 0;
+            lastWatchdogTick = -1;
             ClearPending();
         }
 

@@ -37,6 +37,7 @@ namespace Binguin.Feature.Mechanoids
         }
 
         private IntVec3 lastCell = IntVec3.Invalid;
+        private int nextScanTick;
 
         // FIX: 换地图/传送/读档都会触发重生（PostSpawnSetup）。
         // comp 实例在同一 pawn 上是复用的，lastCell 会残留旧地图的坐标；
@@ -56,15 +57,45 @@ namespace Binguin.Feature.Mechanoids
                 return;
             }
 
-            // 性能：只有「换了一格」才扫一次，站着不动/原地打转都不产生额外开销
-            IntVec3 pos = pawn.Position;
-            if (pos == lastCell)
+            // ★ 2026-12-14：Props.interval / Props.radius 现在真正生效（之前是死配置）。
+            //   radius <= 0：只清脚下这一格，位置没变就不必再扫；
+            //   radius > 0：按 interval 定期扫范围内（新长出的污渍也能清）。
+            int interval = Props.interval;
+            if (interval < 1)
+            {
+                interval = 1;
+            }
+            int now = GenTicks.TicksGame;
+            if (now < nextScanTick)
             {
                 return;
             }
+            IntVec3 pos = pawn.Position;
+            if (pos == lastCell && Props.radius <= 0)
+            {
+                return;
+            }
+            nextScanTick = now + interval;
             lastCell = pos;
 
-            List<Thing> things = pawn.Map.thingGrid.ThingsListAtFast(pos);
+            Map map = pawn.Map;
+            if (Props.radius <= 0)
+            {
+                CleanCell(pos, map);
+                return;
+            }
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(pos, Props.radius, true))
+            {
+                if (c.InBounds(map))
+                {
+                    CleanCell(c, map);
+                }
+            }
+        }
+
+        private static void CleanCell(IntVec3 cell, Map map)
+        {
+            List<Thing> things = map.thingGrid.ThingsListAtFast(cell);
             if (things == null)
             {
                 return;

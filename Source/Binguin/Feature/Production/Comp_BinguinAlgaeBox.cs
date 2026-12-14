@@ -38,6 +38,8 @@ namespace Binguin.Feature.Production
     {
         private int ticks;
         private int pendingCount;
+        // ★ 2026-12-14：产出放不下时的重试节流（之前每 tick 都 MakeThing 再试放，浪费且可能刷屏）。
+        private int nextRetryTick = -1;
 
         public CompProperties_BinguinAlgaeBox Props
         {
@@ -54,7 +56,11 @@ namespace Binguin.Feature.Production
                 }
                 if (pendingCount > 0)
                 {
-                    TryProducePending();
+                    if (GenTicks.TicksGame >= nextRetryTick)
+                    {
+                        TryProducePending();
+                        nextRetryTick = GenTicks.TicksGame + 250;
+                    }
                     return;
                 }
                 ticks++;
@@ -63,6 +69,7 @@ namespace Binguin.Feature.Production
                     ticks = 0;
                     pendingCount = Props.produceCount;
                     TryProducePending();
+                    nextRetryTick = GenTicks.TicksGame + 250;
                 }
             }
             catch (Exception e)
