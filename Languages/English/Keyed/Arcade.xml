@@ -1,12 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <!-- Arcade UI (English). Only keys that were missing from English before 2026-11-29. -->
+  <Binguin_Arcade_2048_Desc>Swipe with the arrow keys to slide the tiles; equal numbers merge. Reach 2048.</Binguin_Arcade_2048_Desc>
+  <Binguin_Arcade_2048_Name>2048</Binguin_Arcade_2048_Name>
   <Binguin_Arcade_Back>Back to menu</Binguin_Arcade_Back>
   <Binguin_Arcade_BackToSongs>Back to songs</Binguin_Arcade_BackToSongs>
   <Binguin_Arcade_Best>Best: {0}</Binguin_Arcade_Best>
+  <Binguin_Arcade_Breakout_Desc>Move the paddle left/right with the mouse (or A/D) and break every brick. You have 3 lives.</Binguin_Arcade_Breakout_Desc>
+  <Binguin_Arcade_Breakout_Name>Breakout</Binguin_Arcade_Breakout_Name>
   <Binguin_Arcade_Choose>Pick a minigame:</Binguin_Arcade_Choose>
   <Binguin_Arcade_ChooseSong>Choose</Binguin_Arcade_ChooseSong>
   <Binguin_Arcade_Close>Close</Binguin_Arcade_Close>
+  <Binguin_Arcade_Diff_Easy>Easy</Binguin_Arcade_Diff_Easy>
+  <Binguin_Arcade_Diff_Hard>Hard</Binguin_Arcade_Diff_Hard>
+  <Binguin_Arcade_Diff_Normal>Normal</Binguin_Arcade_Diff_Normal>
+  <Binguin_Arcade_Difficulty>Difficulty: {0}</Binguin_Arcade_Difficulty>
   <Binguin_Arcade_DiffHint>Choose difficulty</Binguin_Arcade_DiffHint>
   <Binguin_Arcade_ExtraLife>100 coins! Extra life gained</Binguin_Arcade_ExtraLife>
   <Binguin_Arcade_GameOver>Game over — {0} pts</Binguin_Arcade_GameOver>
@@ -22,7 +30,9 @@
   <Binguin_Arcade_OpenSongFolder>Open song folder</Binguin_Arcade_OpenSongFolder>
   <Binguin_Arcade_Pause>Pause colony</Binguin_Arcade_Pause>
   <Binguin_Arcade_Platformer_Cleared>All levels cleared!</Binguin_Arcade_Platformer_Cleared>
+  <Binguin_Arcade_Platformer_Desc>Move with A/D or the left/right arrow keys, jump with Space / W / Up. 10 levels; progress is saved automatically.</Binguin_Arcade_Platformer_Desc>
   <Binguin_Arcade_Platformer_Hud>Level {0}  HP {1}  Coins {2}  Time {3}s</Binguin_Arcade_Platformer_Hud>
+  <Binguin_Arcade_Platformer_Name>Platformer</Binguin_Arcade_Platformer_Name>
   <Binguin_Arcade_Platformer_Progress>Progress: level {0} / 10 (best {1})</Binguin_Arcade_Platformer_Progress>
   <Binguin_Arcade_Platformer_TimeMsg>Level {0} cleared in {1}s (best {2}s)</Binguin_Arcade_Platformer_TimeMsg>
   <Binguin_Arcade_Play>Play arcade machine</Binguin_Arcade_Play>
@@ -32,11 +42,15 @@
   <Binguin_Arcade_RescanSongs>Rescan songs</Binguin_Arcade_RescanSongs>
   <Binguin_Arcade_Restart>Restart</Binguin_Arcade_Restart>
   <Binguin_Arcade_Resume>Resume colony</Binguin_Arcade_Resume>
+  <Binguin_Arcade_Rhythm_Desc>Hit the falling notes with D / F / J / K (keybinds can be changed in Mod options). Hold long notes; numbered notes require combos. Song: Binguin boss battle.</Binguin_Arcade_Rhythm_Desc>
   <Binguin_Arcade_Rhythm_Hud>Score {0}  Combo {1}  Accuracy {2}%</Binguin_Arcade_Rhythm_Hud>
   <Binguin_Arcade_Rhythm_Missing>Chart or audio missing</Binguin_Arcade_Rhythm_Missing>
+  <Binguin_Arcade_Rhythm_Name>Rhythm game</Binguin_Arcade_Rhythm_Name>
   <Binguin_Arcade_Rhythm_Result>Finished — {0} pts  Accuracy {1}%  Max combo {2}</Binguin_Arcade_Rhythm_Result>
   <Binguin_Arcade_ScoreLine>Score {0}  ·  Best {1}</Binguin_Arcade_ScoreLine>
+  <Binguin_Arcade_Snake_Desc>Control with the arrow keys / WASD, eat red dots to grow, and don't hit the walls or yourself.</Binguin_Arcade_Snake_Desc>
   <Binguin_Arcade_Snake_Hint>Press a direction key to start</Binguin_Arcade_Snake_Hint>
+  <Binguin_Arcade_Snake_Name>Snake</Binguin_Arcade_Snake_Name>
   <Binguin_Arcade_SongFolder>Rhythm song folder (Sounds\RhythmSongs)</Binguin_Arcade_SongFolder>
   <Binguin_Arcade_SongFolderPath>Path: </Binguin_Arcade_SongFolderPath>
   <Binguin_Arcade_SongInfo>Length {0}s  Notes {1}</Binguin_Arcade_SongInfo>

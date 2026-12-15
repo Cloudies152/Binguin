@@ -37,11 +37,13 @@
          （该生成器同时带 MayRequire 兜底：没装 Odyssey 时整条跳过、不报错。） -->
     <li>ludeon.rimworld.odyssey</li>
   </loadAfter>
-  <description>来自寒冬星球的企鹅娘种族「冰鹅族」
+<description>来自寒冬星球的企鹅娘种族「冰鹅族」
 兼容全部 DLC（Royalty / Ideology / Biotech / Anomaly / Odyssey），未安装的 DLC 内容自动不加载。
 需要前置：Harmony、Humanoid Alien Races 2.0（外星人框架）。
+英文翻译为 AI 初译 + 社区维护，长期接受校对与补译，欢迎在 GitHub 提交。
 
 A race of penguin girls from a frozen winter world: the binguin.
 Compatible with all DLC (Royalty / Ideology / Biotech / Anomaly / Odyssey); content from uninstalled DLC is simply not loaded.
-Requires: Harmony, Humanoid Alien Races 2.0.</description>
+Requires: Harmony, Humanoid Alien Races 2.0.
+English translation is machine-assisted and community-maintained; corrections and contributions are welcome on GitHub.</description>
 </ModMetaData>
