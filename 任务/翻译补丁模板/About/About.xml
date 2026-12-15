@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 这是独立「翻译补丁」mod 的模板。
+     复制整个「翻译补丁模板」目录到别处，改下面这些字段，再改 Languages 里的文案即可。
+     · packageId 必须全局唯一（全小写，不能有空格）。例如 yourname.binguin.translation
+     · loadAfter 里的 binguin.race 不要删：翻译补丁必须排在主模组之后加载才会覆盖文案。
+     · 只有本文件夹 Languages/ 里写到的键会被覆盖，其余继续用主模组的文案。 -->
+<ModMetaData>
+  <name>冰鹅族 翻译补丁（示例）</name>
+  <author>你的名字</author>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <packageId>yourname.binguin.translation</packageId>
+  <modVersion>1.0.0</modVersion>
+  <modDependencies>
+    <li>
+      <packageId>binguin.race</packageId>
+      <displayName>冰鹅族 Binguin Race</displayName>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>binguin.race</li>
+  </loadAfter>
+  <description>冰鹅族 Binguin Race 的独立翻译补丁（只覆盖 Languages/ 里写到的键）。</description>
+</ModMetaData>

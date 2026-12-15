@@ -5,4 +5,6 @@
   <Binguin_IceBulletDamage.label>ice burst bullet</Binguin_IceBulletDamage.label>
   <Binguin_PenguinDamage.label>penguin flying kick</Binguin_PenguinDamage.label>
   <Binguin_LaserDamage.label>Graser</Binguin_LaserDamage.label>
+  <Binguin_FishBluntDamage.deathMessage>{0} was sliced to pieces by fourteen fish.</Binguin_FishBluntDamage.deathMessage>
+  <Binguin_StinkGas.label>stink gas</Binguin_StinkGas.label>
 </LanguageData>

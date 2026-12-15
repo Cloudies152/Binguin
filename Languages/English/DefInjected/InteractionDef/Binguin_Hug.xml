@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <LanguageData>
   <Binguin_Hug.label>hug</Binguin_Hug.label>
+  <Binguin_Hug.logRulesInitiator.rulesStrings.0>r_logentry-&gt;[INITIATOR_nameDef] gave [RECIPIENT_nameDef] a hug.</Binguin_Hug.logRulesInitiator.rulesStrings.0>
+  <Binguin_Hug.logRulesInitiator.rulesStrings.1>r_logentry-&gt;[INITIATOR_nameDef] hugged [RECIPIENT_nameDef].</Binguin_Hug.logRulesInitiator.rulesStrings.1>
+  <Binguin_Hug.logRulesRecipient.rulesStrings.0>r_logentry-&gt;[RECIPIENT_nameDef] was hugged by [INITIATOR_nameDef].</Binguin_Hug.logRulesRecipient.rulesStrings.0>
 </LanguageData>

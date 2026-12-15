@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Binguin_Song_Harumikage.label>Haruhikage</Binguin_Song_Harumikage.label>
+  <Binguin_Song_Harumikage.description>Can we ever return to that spring day?</Binguin_Song_Harumikage.description>
+  <Binguin_Song_Mayoiuta.label>Mayoiuta</Binguin_Song_Mayoiuta.label>
+  <Binguin_Song_Mayoiuta.description>A star lost in the cosmos sends its thoughts to another star.</Binguin_Song_Mayoiuta.description>
+  <Binguin_Song_SilhouetteDance.label>Silhouette Dance</Binguin_Song_SilhouetteDance.label>
+  <Binguin_Song_SilhouetteDance.description>Dance, floating in that weightless vacuum.</Binguin_Song_SilhouetteDance.description>
+  <Binguin_Song_Utakotoba.label>Utakotoba</Binguin_Song_Utakotoba.label>
+  <Binguin_Song_Utakotoba.description>Words that cannot be spoken aloud: write them into a poem.</Binguin_Song_Utakotoba.description>
+  <Binguin_Song_Mayoiuta.style>Lyrical</Binguin_Song_Mayoiuta.style>
+  <Binguin_Song_Utakotoba.style>Lyrical</Binguin_Song_Utakotoba.style>
+  <Binguin_Song_SilhouetteDance.style>Upbeat</Binguin_Song_SilhouetteDance.style>
+  <Binguin_Song_Harumikage.style>Folk</Binguin_Song_Harumikage.style>
+</LanguageData>

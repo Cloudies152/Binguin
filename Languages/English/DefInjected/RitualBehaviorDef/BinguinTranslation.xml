@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <BinguinConcert.roles.0.label>Lead vocalist</BinguinConcert.roles.0.label>
+  <BinguinConcert.roles.1.label>Keyboard</BinguinConcert.roles.1.label>
+  <BinguinConcert.roles.2.label>Drum kit</BinguinConcert.roles.2.label>
+  <BinguinConcert.roles.3.label>Guitar</BinguinConcert.roles.3.label>
+  <BinguinConcert.roles.4.label>Bass</BinguinConcert.roles.4.label>
+  <BinguinConcert.spectatorsLabel>Audience</BinguinConcert.spectatorsLabel>
+  <BinguinConcert.spectatorGerund>watching</BinguinConcert.spectatorGerund>
+</LanguageData>

@@ -185,4 +185,82 @@
   <Binguin_WillingArmor.description>A war-creation of Endless Snow: powered armor with metal for bones and fuel for tendons. Its armor modules improve with its material, and set within is a mini-mortar cast from a reinforced barrel - it can be loaded with 3 mortar shells. Wherever it walks, the shelling follows.</Binguin_WillingArmor.description>
   <Binguin_WillingHelmet.label>Willing Helmet</Binguin_WillingHelmet.label>
   <Binguin_WillingHelmet.description>The helmet of the Willing Armor: a full-face crystal visor guarding the whole head. Its stats follow the same line as the armor itself, yet it is so light you scarcely feel it.</Binguin_WillingHelmet.description>
+  <Binguin_Algae.label>Algae</Binguin_Algae.label>
+  <Binguin_Algae.description>A slippery clump of algae fished out from under the ice, the most common thing in the oceans of the binguin homeworld. Edible, but honestly not very tasty.</Binguin_Algae.description>
+  <Binguin_AlgaeBox.label>Algae planter box</Binguin_AlgaeBox.label>
+  <Binguin_AlgaeBox.description>An ice-glass box filled with seawater in which algae grow by themselves. Set it down and forget it; it yields a crop every three days.</Binguin_AlgaeBox.description>
+  <Binguin_Apparel_HeartlessInsanityLance.label>Heartless insanity lance</Binguin_Apparel_HeartlessInsanityLance.label>
+  <Binguin_Apparel_HeartlessInsanityLance.description>A modified psychic insanity lance. It no longer requires psychic sensitivity, and can drive even mechanoids and the psychically deaf mad.</Binguin_Apparel_HeartlessInsanityLance.description>
+  <Binguin_Apparel_HeartlessShardShockLance.label>Heartless shard shock lance</Binguin_Apparel_HeartlessShardShockLance.label>
+  <Binguin_Apparel_HeartlessShardShockLance.description>A Heartless shock lance rebuilt from a dark-creation shard. Shorter range, but no psychic sensitivity requirement.</Binguin_Apparel_HeartlessShardShockLance.description>
+  <Binguin_Apparel_HeartlessShockLance.label>Heartless shock lance</Binguin_Apparel_HeartlessShockLance.label>
+  <Binguin_Apparel_HeartlessShockLance.description>A modified psychic shock lance. It no longer requires psychic sensitivity, and can stun even mechanoids and the psychically deaf.</Binguin_Apparel_HeartlessShockLance.description>
+  <Binguin_Apparel_MechArmor.label>Binguin mech antenna armor</Binguin_Apparel_MechArmor.label>
+  <Binguin_Apparel_MechArmor.description>A full suit of binguin mechanitor armor with mech antennas on the back and shoulders. Bandwidth is up and accuracy slightly down, and the remote control range for mechanoids is significantly extended.</Binguin_Apparel_MechArmor.description>
+  <Binguin_Apparel_MechBackpack.label>Penguin bandwidth pack</Binguin_Apparel_MechBackpack.label>
+  <Binguin_Apparel_MechBackpack.description>A bandwidth expansion backpack worn by binguin mechanitors. Packed with cold-iron coils, it lets more mechanoids be linked at once and slightly speeds up repair and mech gestation.</Binguin_Apparel_MechBackpack.description>
+  <Binguin_Apparel_MechHelmet.label>Binguin mech antenna helmet</Binguin_Apparel_MechHelmet.label>
+  <Binguin_Apparel_MechHelmet.description>A helmet fitted with a mech antenna array. Bandwidth is greatly increased at the cost of a slight drop in shooting accuracy; the antenna also extends the reach of work orders to mechanoids.</Binguin_Apparel_MechHelmet.description>
+  <Binguin_Apparel_MutationLanceMk2.label>Biomutation lance Mk II</Binguin_Apparel_MutationLanceMk2.label>
+  <Binguin_Apparel_MutationLanceMk2.description>A biomutation lance with an extended focusing range. Its range matches the psychic shock lance and insanity lance.</Binguin_Apparel_MutationLanceMk2.description>
+  <Binguin_ArcadeMachine.label>Binguin arcade machine</Binguin_ArcadeMachine.label>
+  <Binguin_ArcadeMachine.description>An arcade cabinet cobbled together by binguin craftsmen from leftover cold iron. Its screen runs a few pixel minigames written with aurora-logic. The instructions were lost long ago, but the binguin still have great fun mashing the keys.</Binguin_ArcadeMachine.description>
+  <Binguin_Bullet_LightRifle.label>Light rifle bullet</Binguin_Bullet_LightRifle.label>
+  <Binguin_ConcertLight.label>Concert light</Binguin_ConcertLight.label>
+  <Binguin_ConcertLight.description>A stage light hung on a wall. Small and light, it takes no floor space; suited to indoor stages.</Binguin_ConcertLight.description>
+  <Binguin_ConcertLightRigTemp.label>Temporary concert light rig</Binguin_ConcertLightRigTemp.label>
+  <Binguin_ConcertLightRigTemp.description>A temporary light rig for outdoor performances. High power and wide coverage; suited to setting up a stage on open ground.</Binguin_ConcertLightRigTemp.description>
+  <Binguin_ConcertStage.label>Concert stage</Binguin_ConcertStage.label>
+  <Binguin_ConcertStage.description>A broad wooden stage laid on the ground as a performance venue. Purely decorative.</Binguin_ConcertStage.description>
+  <Binguin_ConcertStageSmall.label>Small stage platform</Binguin_ConcertStageSmall.label>
+  <Binguin_ConcertStageSmall.description>A square wooden stage platform that can be pieced together freely into a larger stage.</Binguin_ConcertStageSmall.description>
+  <Binguin_FrostIron.label>Cold iron</Binguin_FrostIron.label>
+  <Binguin_FrostIron.description>A deep blue metal mined from fallen meteors; it feels like holding a piece of ice that never melts. When polished it slowly releases freezing psychic energy, and it is the fundamental material of binguin weapons and armor.</Binguin_FrostIron.description>
+  <Binguin_Grenade_Apocriton.label>Apocriton shock grenade</Binguin_Grenade_Apocriton.label>
+  <Binguin_Grenade_Apocriton.description>A shock grenade reverse-engineered by the binguin from the Apocriton. On explosion it releases the same electromagnetic shockwave as an Apocriton's death, paralyzing mechanoids and draining shields. Requires a nanostructuring chip to make.</Binguin_Grenade_Apocriton.description>
+  <Binguin_Implant_AntennaModule.label>Antenna signal module</Binguin_Implant_AntennaModule.label>
+  <Binguin_Implant_AntennaModule.description>A mechanitor implant reverse-engineered by the binguin after analyzing mechanoids. Once implanted in the brain, the antenna array steadily strengthens mechanoid control signals: bandwidth +10, control group +1, mechanoid work speed +20%, mech repair speed +20%.</Binguin_Implant_AntennaModule.description>
+  <Binguin_LightRifle.label>Binguin light rifle</Binguin_LightRifle.label>
+  <Binguin_LightRifle.description>A light rifle crafted by binguin artisans: somewhat shorter range, light and easy to carry, and the standard issue of the binguin patrol.</Binguin_LightRifle.description>
+  <Binguin_Mech_Cleansweeper.label>Cleansweeper</Binguin_Mech_Cleansweeper.label>
+  <Binguin_Mech_Cleansweeper.description>A small binguin cleaning mechanoid. It glides close to the ground, leaving no filth behind.</Binguin_Mech_Cleansweeper.description>
+  <Binguin_Mech_Coral.label>Coral</Binguin_Mech_Coral.label>
+  <Binguin_Mech_Coral.description>A small binguin engineering mechanoid, responsible for construction and hauling. It repairs walls extremely fast and serves as the settlement's mason.</Binguin_Mech_Coral.description>
+  <Binguin_Mech_Damselfish.label>Damselfish</Binguin_Mech_Damselfish.label>
+  <Binguin_Mech_Damselfish.description>A medium binguin hybrid mechanoid that can switch between mining and planting modes: in mining mode it fights in melee with power claws; in planting mode it carries a chain shotgun.</Binguin_Mech_Damselfish.description>
+  <Binguin_Mech_WhaleBoss.label>Whale Boss</Binguin_Mech_WhaleBoss.label>
+  <Binguin_Mech_WhaleBoss.description>A super-heavy combat mechanoid built by the binguin. Armed with penguin missiles and a 600-point bubble shield, it is the pinnacle of binguin industry.</Binguin_Mech_WhaleBoss.description>
+  <Binguin_MineableFrostIron.label>Cold iron meteorite</Binguin_MineableFrostIron.label>
+  <Binguin_MineableFrostIron.description>A meteorite frozen blue. Break open the outer ice shell, and inside is ore that can be refined into cold iron.</Binguin_MineableFrostIron.description>
+  <Binguin_Proj_MechShock.label>Apocriton shock bolt</Binguin_Proj_MechShock.label>
+  <Binguin_Proj_PenguinMissile.label>Penguin missile</Binguin_Proj_PenguinMissile.label>
+  <Binguin_PumpShotgunM870.label>Binguin pump shotgun</Binguin_PumpShotgunM870.label>
+  <Binguin_PumpShotgunM870.description>A pump-action shotgun the binguin built from old blueprints; it fires a little faster than common pump shotguns.</Binguin_PumpShotgunM870.description>
+  <Binguin_Turret_Gatling.comps.6.fuelLabel>Shots remaining before barrel replacement</Binguin_Turret_Gatling.comps.6.fuelLabel>
+  <Binguin_Turret_Gatling.comps.6.fuelGizmoLabel>Barrel durability</Binguin_Turret_Gatling.comps.6.fuelGizmoLabel>
+  <Binguin_Turret_Gatling.comps.6.outOfFuelMessage>Barrel needs replacing</Binguin_Turret_Gatling.comps.6.outOfFuelMessage>
+  <Binguin_Turret_Shotgun.comps.5.fuelLabel>Ammo remaining</Binguin_Turret_Shotgun.comps.5.fuelLabel>
+  <Binguin_Turret_Shotgun.comps.5.fuelGizmoLabel>Magazine</Binguin_Turret_Shotgun.comps.5.fuelGizmoLabel>
+  <Binguin_Turret_Shotgun.comps.5.outOfFuelMessage>Out of ammo; steel needed</Binguin_Turret_Shotgun.comps.5.outOfFuelMessage>
+  <Binguin_Apparel_HeartlessShockLance.verbs.0.label>Heartless shock lance</Binguin_Apparel_HeartlessShockLance.verbs.0.label>
+  <Binguin_Apparel_HeartlessShardShockLance.verbs.0.label>Heartless shard shock lance</Binguin_Apparel_HeartlessShardShockLance.verbs.0.label>
+  <Binguin_Apparel_HeartlessInsanityLance.verbs.0.label>Heartless insanity lance</Binguin_Apparel_HeartlessInsanityLance.verbs.0.label>
+  <Binguin_Apparel_MutationLanceMk2.verbs.0.label>Biomutation lance Mk II</Binguin_Apparel_MutationLanceMk2.verbs.0.label>
+  <Binguin_Implant_AntennaModule.comps.1.useLabel>Install {0_label}</Binguin_Implant_AntennaModule.comps.1.useLabel>
+  <Binguin_Mech_Coral.tools.0.label>Mechanical body</Binguin_Mech_Coral.tools.0.label>
+  <Binguin_Mech_Cleansweeper.tools.0.label>Mechanical body</Binguin_Mech_Cleansweeper.tools.0.label>
+  <Binguin_Mech_Damselfish.tools.0.label>Power claw</Binguin_Mech_Damselfish.tools.0.label>
+  <Binguin_Mech_WhaleBoss.tools.0.label>Colossal body</Binguin_Mech_WhaleBoss.tools.0.label>
+  <Binguin_Mech_WhaleBoss.verbs.0.label>Fire penguin missile</Binguin_Mech_WhaleBoss.verbs.0.label>
+  <Binguin_Grenade_Apocriton.verbs.0.label>Throw Apocriton shock grenade</Binguin_Grenade_Apocriton.verbs.0.label>
+  <Binguin_IceRockBrick.stuffProps.stuffAdjective>ice rock</Binguin_IceRockBrick.stuffProps.stuffAdjective>
+  <Binguin_FishingRod.tools.0.label>Rod shaft</Binguin_FishingRod.tools.0.label>
+  <Binguin_FishingRod.tools.1.label>Rod tip</Binguin_FishingRod.tools.1.label>
+  <Binguin_AdvancedRod_Blade.tools.0.label>Rod blade (cut)</Binguin_AdvancedRod_Blade.tools.0.label>
+  <Binguin_AdvancedRod_Blade.tools.1.label>Rod tip (stab)</Binguin_AdvancedRod_Blade.tools.1.label>
+  <Binguin_AdvancedRod_Hammer.tools.0.label>Rod hammer (blunt)</Binguin_AdvancedRod_Hammer.tools.0.label>
+  <Binguin_AdvancedRod_Hammer.tools.1.label>Rod shaft (poke)</Binguin_AdvancedRod_Hammer.tools.1.label>
+  <Binguin_VoidSwordFish.tools.0.label>Fish body (blunt)</Binguin_VoidSwordFish.tools.0.label>
+  <Binguin_FieldCombatBionicEye.label>Field combat bionic eye</Binguin_FieldCombatBionicEye.label>
+  <Binguin_FieldCombatBionicEye.description>A bionic eye custom-built for field combat on the frozen plains. Its lens is coated with a frostproof crystal film, and a weather compensation array is fitted at the light intake: rain, snow, sandstorms and dense fog no longer blur the image, and the shooter's accuracy in bad weather is the same as on a clear day. The extra optical gain also raises the wearer's shooting accuracy by another tier.</Binguin_FieldCombatBionicEye.description>
 </LanguageData>

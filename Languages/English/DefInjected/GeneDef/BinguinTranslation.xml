@@ -13,4 +13,10 @@
   <Binguin_Gene_EfficientResearch.description>Research speed +20% and entity deciphering speed +30%.</Binguin_Gene_EfficientResearch.description>
   <Binguin_Gene_RecreationLover.label>recreation first</Binguin_Gene_RecreationLover.label>
   <Binguin_Gene_RecreationLover.description>Recreation falls 10% faster, so more recreation is needed to stay happy.</Binguin_Gene_RecreationLover.description>
+  <Binguin_Gene_PureWhiteSkin.labelShortAdj>pure white</Binguin_Gene_PureWhiteSkin.labelShortAdj>
+  <Binguin_Gene_Skating.labelShortAdj>skating</Binguin_Gene_Skating.labelShortAdj>
+  <Binguin_Gene_FishLover.labelShortAdj>fish-loving</Binguin_Gene_FishLover.labelShortAdj>
+  <Binguin_Gene_MechExpert.labelShortAdj>mechanic</Binguin_Gene_MechExpert.labelShortAdj>
+  <Binguin_Gene_EfficientResearch.labelShortAdj>research</Binguin_Gene_EfficientResearch.labelShortAdj>
+  <Binguin_Gene_RecreationLover.labelShortAdj>fun-loving</Binguin_Gene_RecreationLover.labelShortAdj>
 </LanguageData>

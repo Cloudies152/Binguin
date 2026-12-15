@@ -24,4 +24,16 @@
   <Binguin_AttendedConcert.stages.3.description>The songs felt like they were sung just for me. I was deeply moved.</Binguin_AttendedConcert.stages.3.description>
   <Binguin_AteFish.label>ate delicious fish</Binguin_AteFish.label>
   <Binguin_AteFish.description>Such delicious fish! It sets me fairly glowing!</Binguin_AteFish.description>
+  <Binguin_AteAlgae.stages.0.label>Ate algae</Binguin_AteAlgae.stages.0.label>
+  <Binguin_AteAlgae.stages.0.description>Ugh, why is it salty, fishy and musty all at once? Kind of disgusting.</Binguin_AteAlgae.stages.0.description>
+  <Binguin_AteFish.stages.0.label>Ate delicious fish</Binguin_AteFish.stages.0.label>
+  <Binguin_AteFish.stages.0.description>Delicious fish meat makes me feel refreshed!</Binguin_AteFish.stages.0.description>
+  <Binguin_PlayedArcade.stages.0.label>Won a round on the arcade machine</Binguin_PlayedArcade.stages.0.label>
+  <Binguin_PlayedArcade.stages.0.description>Scored high on the Binguin arcade machine. The screen is no bigger than a palm, but it really feels good.</Binguin_PlayedArcade.stages.0.description>
+  <Binguin_RodBaitHumanKill.stages.0.label>Satisfaction of human-flesh bait</Binguin_RodBaitHumanKill.stages.0.label>
+  <Binguin_RodBaitHumanKill.stages.0.description>An angler using human flesh as bait tastes a strange thrill in the hunt.</Binguin_RodBaitHumanKill.stages.0.description>
+  <Binguin_RodBaitJellyMood.stages.0.label>Insect jelly bait</Binguin_RodBaitJellyMood.stages.0.label>
+  <Binguin_RodBaitJellyMood.stages.0.description>The angler uses insect jelly as bait; a sweet scent hangs in the air.</Binguin_RodBaitJellyMood.stages.0.description>
+  <Binguin_StinkFishSmell.stages.0.label>Reeking of stinkfish</Binguin_StinkFishSmell.stages.0.label>
+  <Binguin_StinkFishSmell.stages.0.description>Covered in the stench of stinkfish cans; it won't wash out no matter what.</Binguin_StinkFishSmell.stages.0.description>
 </LanguageData>

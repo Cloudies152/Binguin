@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Binguin_Caravan_BulkGoods.label>trader</Binguin_Caravan_BulkGoods.label>
+  <Binguin_Caravan_CombatSupplier.label>trader</Binguin_Caravan_CombatSupplier.label>
+  <Binguin_ScrapTrader.label>Junk trader</Binguin_ScrapTrader.label>
+  <Binguin_ScrapTrader.description>An orbital cargo ship that buys only junk. It takes everything: corpses, rot, worn-out gear, biocoded weapons. But such things are worth only a few coppers.</Binguin_ScrapTrader.description>
+  <Binguin_Settlement_Standard.label>trader</Binguin_Settlement_Standard.label>
+</LanguageData>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- 翻译补丁示例（物品名/说明）：键 = defName.字段路径，只写你改的字段。
+       · 目录名必须是 Def 类型名（ThingDef / BackstoryDef / RecipeDef …）
+       · 只覆盖写的字段；没写的字段回落到主模组（英文）或 XML 原文（中文） -->
+
+  <!-- 例：改物品名和说明
+  <Binguin_AlgaeBox.label>Algae planter box</Binguin_AlgaeBox.label>
+  <Binguin_AlgaeBox.description>An ice-glass box filled with seawater...</Binguin_AlgaeBox.description> -->
+</LanguageData>

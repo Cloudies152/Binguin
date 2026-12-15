@@ -9,4 +9,17 @@
   <Binguin_PlayerColony.description>Binguin observers from a world of bitter winter. They have fallen here in escape pods, and will raise a new observation post on this unfamiliar rimworld.</Binguin_PlayerColony.description>
 
 
+  <Binguin.pawnSingular>binguin</Binguin.pawnSingular>
+  <Binguin.pawnsPlural>binguin</Binguin.pawnsPlural>
+  <Binguin.fixedName>binguin</Binguin.fixedName>
+  <Binguin.leaderTitle>Chief Observer</Binguin.leaderTitle>
+  <Binguin.leaderTitleFemale>Chief Observer</Binguin.leaderTitleFemale>
+  <BinguinHostile.pawnSingular>Frostfang binguin</BinguinHostile.pawnSingular>
+  <BinguinHostile.pawnsPlural>Frostfang binguin</BinguinHostile.pawnsPlural>
+  <BinguinHostile.fixedName>Frostfang</BinguinHostile.fixedName>
+  <BinguinHostile.leaderTitle>Frostfang Chief</BinguinHostile.leaderTitle>
+  <BinguinHostile.leaderTitleFemale>Frostfang Chief</BinguinHostile.leaderTitleFemale>
+  <Binguin_PlayerColony.pawnSingular>binguin</Binguin_PlayerColony.pawnSingular>
+  <Binguin_PlayerColony.pawnsPlural>binguin</Binguin_PlayerColony.pawnsPlural>
+  <Binguin_PlayerColony.fixedName>New Observation Post</Binguin_PlayerColony.fixedName>
 </LanguageData>

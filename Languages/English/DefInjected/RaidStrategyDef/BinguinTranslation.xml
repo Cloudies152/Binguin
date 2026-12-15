@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Binguin_CryoSiege.letterLabelEnemy>Cold siege</Binguin_CryoSiege.letterLabelEnemy>
+  <Binguin_CryoSiege.arrivalTextEnemy>The binguin sappers are setting up positions at the edge of the map. They are building an atmosphere freezer here; once it runs, the whole area will freeze over. Strike now, while they are still building.</Binguin_CryoSiege.arrivalTextEnemy>
+  <Binguin_CryoSiege.letterLabelFriendly>Reinforcements</Binguin_CryoSiege.letterLabelFriendly>
+  <Binguin_CryoSiege.arrivalTextFriendly>Friendly forces are coming to support you with a cold siege.</Binguin_CryoSiege.arrivalTextFriendly>
+  <Binguin_DropCenter.letterLabelEnemy>Raid</Binguin_DropCenter.letterLabelEnemy>
+  <Binguin_DropCenter.arrivalTextEnemy>Enemy drop pods are streaking straight at the center of your colony; they intend to land troops right in your yard.</Binguin_DropCenter.arrivalTextEnemy>
+  <Binguin_DropCenter.letterLabelFriendly>Reinforcements</Binguin_DropCenter.letterLabelFriendly>
+  <Binguin_DropCenter.arrivalTextFriendly>Friendly forces are drop-podding into the center of your colony to support you.</Binguin_DropCenter.arrivalTextFriendly>
+  <Binguin_DropScattered.letterLabelEnemy>Raid</Binguin_DropScattered.letterLabelEnemy>
+  <Binguin_DropScattered.arrivalTextEnemy>Enemy drop pods are scattered all over this area; they are closing in from every side at once.</Binguin_DropScattered.arrivalTextEnemy>
+  <Binguin_DropScattered.letterLabelFriendly>Reinforcements</Binguin_DropScattered.letterLabelFriendly>
+  <Binguin_DropScattered.arrivalTextFriendly>Friendly drop pods are scattered across this area and closing in to support you.</Binguin_DropScattered.arrivalTextFriendly>
+</LanguageData>

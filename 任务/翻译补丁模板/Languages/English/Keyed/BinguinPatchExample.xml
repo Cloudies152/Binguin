@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- 翻译补丁示例：只写你想覆盖的键，不写的键继续用主模组的文案。
+       · 键名一个字都不能改；{0} 占位符要保留
+       · 同一个文件里同一个键只能出现一次（否则游戏报 duplicate keyed translation key）
+       · 下面这条是活的示例，可以删掉；换成你要改的键 -->
+
+  <Binguin_MechMode_SwitchToPlanting>Switch to planting mode</Binguin_MechMode_SwitchToPlanting>
+
+  <!-- 例：改钓竿装配台按钮
+  <Binguin_CompRodAssembly_01>Make fishing rod</Binguin_CompRodAssembly_01> -->
+</LanguageData>

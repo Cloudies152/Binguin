@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <BinguinConcertOutcome.description>Depending on the ritual's quality, participants gain {MINMOOD}~{MAXMOOD} mood for {MOODDAYS} days.</BinguinConcertOutcome.description>
+  <BinguinConcertOutcome.outcomeChances.0.label>Binguin concert</BinguinConcertOutcome.outcomeChances.0.label>
+  <BinguinConcertOutcome.outcomeChances.0.description>Everyone had a great time at the concert.</BinguinConcertOutcome.outcomeChances.0.description>
+</LanguageData>

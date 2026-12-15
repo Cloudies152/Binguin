@@ -38,4 +38,30 @@
   <Recipe_Binguin_Shotgun.jobString>Making binguin shotgun...</Recipe_Binguin_Shotgun.jobString>
   <Recipe_Binguin_LeverRifle.label>Make binguin lever-action rifle</Recipe_Binguin_LeverRifle.label>
   <Recipe_Binguin_LeverRifle.jobString>Making binguin lever-action rifle...</Recipe_Binguin_LeverRifle.jobString>
+  <Binguin_GestateCleansweeper.label>Gestate Cleansweeper</Binguin_GestateCleansweeper.label>
+  <Binguin_GestateCleansweeper.description>Gestate a Cleansweeper cleaning mechanoid.</Binguin_GestateCleansweeper.description>
+  <Binguin_GestateCoral.label>Gestate Coral</Binguin_GestateCoral.label>
+  <Binguin_GestateCoral.description>Gestate a Coral engineering mechanoid.</Binguin_GestateCoral.description>
+  <Binguin_GestateDamselfish.label>Gestate Damselfish</Binguin_GestateDamselfish.label>
+  <Binguin_GestateDamselfish.description>Gestate a Damselfish hybrid mechanoid.</Binguin_GestateDamselfish.description>
+  <Binguin_GestateWhaleBoss.label>Gestate Whale Boss</Binguin_GestateWhaleBoss.label>
+  <Binguin_GestateWhaleBoss.description>Gestate a Whale Boss super-heavy combat mechanoid.</Binguin_GestateWhaleBoss.description>
+  <Binguin_MakeAntennaModule.label>Make antenna signal module</Binguin_MakeAntennaModule.label>
+  <Binguin_MakeAntennaModule.description>Assemble an antenna signal module from three kinds of chips and precision parts.</Binguin_MakeAntennaModule.description>
+  <Binguin_MakeFrostIron.label>Smelt cold iron</Binguin_MakeFrostIron.label>
+  <Binguin_MakeFrostIron.description>Smelt steel together with ice rock bricks to obtain cold iron, capable of carrying freezing psychic energy.</Binguin_MakeFrostIron.description>
+  <Binguin_MakeHeartlessInsanityLance.label>Modify: Heartless insanity lance</Binguin_MakeHeartlessInsanityLance.label>
+  <Binguin_MakeHeartlessInsanityLance.description>Convert an existing psychic item into a Heartless version.</Binguin_MakeHeartlessInsanityLance.description>
+  <Binguin_MakeHeartlessShardShockLance.label>Modify: Heartless shard shock lance</Binguin_MakeHeartlessShardShockLance.label>
+  <Binguin_MakeHeartlessShardShockLance.description>Convert an existing psychic item into a Heartless version.</Binguin_MakeHeartlessShardShockLance.description>
+  <Binguin_MakeHeartlessShockLance.label>Modify: Heartless shock lance</Binguin_MakeHeartlessShockLance.label>
+  <Binguin_MakeHeartlessShockLance.description>Convert an existing psychic item into a Heartless version.</Binguin_MakeHeartlessShockLance.description>
+  <Binguin_MakeMutationLanceMk2.label>Modify: Biomutation lance Mk II</Binguin_MakeMutationLanceMk2.label>
+  <Binguin_MakeMutationLanceMk2.description>Convert an existing psychic item into a Heartless version.</Binguin_MakeMutationLanceMk2.description>
+  <Recipe_Binguin_LightRifle.label>Make Binguin light rifle</Recipe_Binguin_LightRifle.label>
+  <Recipe_Binguin_PumpShotgunM870.label>Make Binguin pump shotgun</Recipe_Binguin_PumpShotgunM870.label>
+  <Make_Binguin_StinkFishCan.ingredients.0.filter.customSummary>Any fish</Make_Binguin_StinkFishCan.ingredients.0.filter.customSummary>
+  <Recipe_Binguin_PumpShotgunM870.jobString>Making Binguin pump shotgun...</Recipe_Binguin_PumpShotgunM870.jobString>
+  <Recipe_Binguin_LightRifle.jobString>Making Binguin light rifle...</Recipe_Binguin_LightRifle.jobString>
+  <Binguin_MakeFrostIron.jobString>Smelting cold iron...</Binguin_MakeFrostIron.jobString>
 </LanguageData>

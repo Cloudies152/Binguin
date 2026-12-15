@@ -16,6 +16,7 @@
 import io
 import os
 import re
+import shutil
 import sys
 import xml.etree.ElementTree as ET
 
@@ -72,10 +73,13 @@ def load_definjected(directory):
                 continue
             count += 1
             root = ET.parse(os.path.join(base, name)).getroot()
+            rel = os.path.relpath(base, directory)
+            def_type = rel.split(os.sep)[0]
             for node in root:
                 if not isinstance(node.tag, str):
                     continue
-                out[_local(node.tag)] = "".join(node.itertext())
+                # ★ 按 (Def 类型, 键) 区分：不同 Def 类型可以有同名 defName（如 ThingDef 与 PawnKindDef 都叫 Binguin_Mech_Coral）
+                out[(def_type, _local(node.tag))] = "".join(node.itertext())
     return out, count
 
 
@@ -122,6 +126,57 @@ def iter_defs():
                 yield _local(node.tag), def_name, fields
 
 
+def _walk_cjk_fields(node, prefix, out):
+    """递归收集 def 里的中文叶子文本，路径用字段名 + 列表下标（li -> 0,1,2...）。"""
+    li_index = 0
+    for child in node:
+        if not isinstance(child.tag, str):
+            continue
+        tag = _local(child.tag)
+        if tag == "defName":
+            continue
+        if tag == "li":
+            key = "%s.%d" % (prefix, li_index)
+            li_index += 1
+        else:
+            li_index = 0
+            key = (prefix + "." + tag) if prefix else tag
+        if any(isinstance(c.tag, str) for c in child):
+            _walk_cjk_fields(child, key, out)
+        else:
+            text = (child.text or "").strip()
+            if text and CJK.search(text):
+                out.append((key, text))
+
+
+def iter_text_fields():
+    """产出 (def 类型, defName, 字段路径, 中文文本)，覆盖任意深度的文本字段。"""
+    for base, _, names in os.walk(DEFS):
+        for name in sorted(names):
+            if not name.endswith(".xml"):
+                continue
+            try:
+                root = ET.parse(os.path.join(base, name)).getroot()
+            except ET.ParseError:
+                continue
+            candidates = []
+            if any(_local(c.tag) == "defName" for c in root if isinstance(c.tag, str)):
+                candidates.append(root)
+            candidates.extend(c for c in root if isinstance(c.tag, str))
+            for node in candidates:
+                def_name = None
+                for child in node:
+                    if isinstance(child.tag, str) and _local(child.tag) == "defName":
+                        def_name = (child.text or "").strip()
+                        break
+                if not def_name:
+                    continue
+                fields = []
+                _walk_cjk_fields(node, "", fields)
+                for path, text in fields:
+                    yield _local(node.tag), def_name, path, text
+
+
 def make_report(show_list):
     lines = []
 
@@ -141,14 +196,20 @@ def make_report(show_list):
 
     en_def, def_file_count = load_definjected(EN_DEFINJECTED)
     missing_def = {}      # defName -> (type, missing fields)
-    def_total = 0
-    for def_type, def_name, fields in iter_defs():
-        if not fields:
+    def_names_with_text = set()
+    rulepack_missing = 0
+    for def_type, def_name, path, _text in iter_text_fields():
+        def_names_with_text.add((def_type, def_name))
+        key = "%s.%s" % (def_name, path)
+        if (def_type, key) in en_def:
             continue
-        def_total += 1
-        miss_fields = [f for f in fields if "%s.%s" % (def_name, f) not in en_def]
-        if miss_fields:
-            missing_def[def_name] = (def_type, miss_fields)
+        if def_type == "RulePackDef":
+            # 名字生成规则（屈原诗歌名词 / 节气等专名）有意保留中文
+            rulepack_missing += 1
+            continue
+        entry = missing_def.setdefault(def_name, [def_type, []])
+        entry[1].append(path)
+    def_total = len(def_names_with_text)
 
     add("# 冰鹅族 Mod 翻译状态")
     add()
@@ -228,14 +289,206 @@ def make_report(show_list):
             if not show_list and len(by_type[def_type]) > 12:
                 add("- 共 %d 个（跑 `--list` 看全部）" % len(by_type[def_type]))
             add()
+    if rulepack_missing:
+        add("此外还有 **%d 条 RulePackDef 名字规则**（据点名/人名，如「昆仑要塞」「白露」）是中文专名，"
+            "**有意不翻译**；翻译补丁可以自行覆盖。" % rulepack_missing)
+        add()
     add("## 想帮忙？")
     add()
     add("见 [翻译任务.md](翻译任务.md)：翻译窗口、双关处理原则、术语表、提交方式都在里面。")
     return "\n".join(lines) + "\n"
 
 
+# ---------------------------------------------------------------------------
+# 独立翻译补丁 mod（loadAfter binguin.race，按 mod 加载顺序覆盖主模组的文案）
+# ---------------------------------------------------------------------------
+
+PATCH_ABOUT_TEMPLATE = """<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>{name}</name>
+  <author>{author}</author>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <packageId>{package_id}</packageId>
+  <modVersion>1.0.0</modVersion>
+  <loadAfter>
+    <li>binguin.race</li>
+  </loadAfter>
+  <description>{description}</description>
+</ModMetaData>
+"""
+
+PATCH_README_TEMPLATE = """# {name}
+
+这是给「冰鹅族 Binguin Race」（packageId: `binguin.race`）用的独立翻译补丁，必须**排在主模组之后加载**（`About/About.xml` 里已经写了 `loadAfter binguin.race`）。
+
+- 只覆盖你想改的键：没写的键会继续用主模组里的文案（英文）或中文原文；
+- 覆盖英文：`Languages/English/Keyed/*.xml` / `Languages/English/DefInjected/**/*.xml`；
+- 新增语言：把 `Languages/English` 整个改名成 `Languages/<语言文件夹>`（如 `Japanese`），再逐条翻译（见主仓库 `任务/翻译任务.md`）。
+
+## 自查
+
+在主仓库根目录运行：
+
+```powershell
+python 任务/翻译检查.py                          # 主模组翻译状态
+python 任务/翻译检查.py --patch <本补丁目录>      # 校验本补丁：未知键 / 占位符 / 重复键
+```
+
+## 重新生成翻译底稿
+
+```powershell
+python 任务/翻译检查.py --export-patch <新目录> [--lang Japanese] [--package-id your.name.translation] [--name 名字]
+```
+
+会把主模组当前的英文文案整体复制成一份可直接改的补丁骨架（自己改 `Languages/<语言>` 下的值即可）。
+"""
+
+
+def parse_keyed_file_with_dups(path):
+    """返回 (entries, duplicates)。entries: [(key, value)]"""
+    root = ET.parse(path).getroot()
+    seen = set()
+    entries = []
+    dups = []
+    for node in root:
+        if not isinstance(node.tag, str):
+            continue
+        key = _local(node.tag)
+        if key in seen:
+            dups.append(key)
+            continue
+        seen.add(key)
+        entries.append((key, "".join(node.itertext())))
+    return entries, dups
+
+
+def validate_patch(patch_dir):
+    """校验一个独立翻译补丁 mod（Languages/<lang>/{Keyed,DefInjected}）。返回问题数。"""
+    patch_dir = os.path.abspath(patch_dir)
+    if not os.path.isdir(patch_dir):
+        print("[错误] 目录不存在：%s" % patch_dir)
+        return 1
+    zh, _ = load_keyed(ZH_KEYED)
+    base_defs = set()
+    for _, def_name, _ in iter_defs():
+        base_defs.add(def_name)
+
+    print("翻译补丁校验：%s" % patch_dir)
+    about = os.path.join(patch_dir, "About", "About.xml")
+    if not os.path.isfile(about):
+        print("  [警告] 缺少 About/About.xml（补丁作为独立 mod 发布时需要）")
+    else:
+        text = io.open(about, encoding="utf-8").read()
+        if "binguin.race" not in text:
+            print("  [警告] About.xml 里没有 loadAfter binguin.race：加载顺序若在主模组之前，覆盖不会生效")
+    langs_root = os.path.join(patch_dir, "Languages")
+    if not os.path.isdir(langs_root):
+        print("  [错误] 缺少 Languages/ 目录")
+        return 1
+
+    problems = 0
+    warnings = 0
+    for lang in sorted(os.listdir(langs_root)):
+        lang_dir = os.path.join(langs_root, lang)
+        if not os.path.isdir(lang_dir):
+            continue
+        keyed_dir = os.path.join(lang_dir, "Keyed")
+        key_count = 0
+        if os.path.isdir(keyed_dir):
+            for base, _, names in os.walk(keyed_dir):
+                for name in sorted(names):
+                    if not name.endswith(".xml"):
+                        continue
+                    path = os.path.join(base, name)
+                    try:
+                        entries, dups = parse_keyed_file_with_dups(path)
+                    except ET.ParseError as exc:
+                        print("  [错误] %s 解析失败：%s" % (os.path.relpath(path, patch_dir), exc))
+                        problems += 1
+                        continue
+                    for key in dups:
+                        print("  [错误] 同一文件内重复键：%s（%s）" % (key, name))
+                        problems += 1
+                    for key, value in entries:
+                        key_count += 1
+                        if key not in zh:
+                            print("  [警告] Keyed 键在主模组里不存在：%s（%s）" % (key, name))
+                            warnings += 1
+                        else:
+                            base_ph = sorted(PLACEHOLDER.findall(zh[key]))
+                            my_ph = sorted(PLACEHOLDER.findall(value))
+                            if base_ph != my_ph:
+                                print("  [警告] 占位符不一致：%s 主模组 %s / 本补丁 %s" % (key, base_ph or "无", my_ph or "无"))
+                                warnings += 1
+        def_dir = os.path.join(lang_dir, "DefInjected")
+        def_count = 0
+        if os.path.isdir(def_dir):
+            for base, _, names in os.walk(def_dir):
+                for name in sorted(names):
+                    if not name.endswith(".xml"):
+                        continue
+                    path = os.path.join(base, name)
+                    try:
+                        entries, dups = parse_keyed_file_with_dups(path)
+                    except ET.ParseError as exc:
+                        print("  [错误] %s 解析失败：%s" % (os.path.relpath(path, patch_dir), exc))
+                        problems += 1
+                        continue
+                    for key in dups:
+                        print("  [错误] 同一文件内重复键：%s（%s）" % (key, name))
+                        problems += 1
+                    for key, _value in entries:
+                        def_count += 1
+                        def_name = key.split(".")[0]
+                        if def_name not in base_defs:
+                            print("  [警告] DefInjected 的 Def 不在主模组里：%s（%s）" % (key, name))
+                            warnings += 1
+        print("  [%s] Keyed %d 条 / DefInjected %d 条" % (lang, key_count, def_count))
+    print("  问题 %d 个，警告 %d 个" % (problems, warnings))
+    return 1 if problems else 0
+
+
+def export_patch(out_dir, lang, package_id, mod_name):
+    out_dir = os.path.abspath(out_dir)
+    if os.path.exists(out_dir):
+        print("[错误] 目标目录已存在：%s（请换一个空目录）" % out_dir)
+        return 1
+    os.makedirs(os.path.join(out_dir, "About"))
+    shutil.copytree(EN_KEYED, os.path.join(out_dir, "Languages", lang, "Keyed"))
+    if os.path.isdir(EN_DEFINJECTED):
+        shutil.copytree(EN_DEFINJECTED, os.path.join(out_dir, "Languages", lang, "DefInjected"))
+    about = PATCH_ABOUT_TEMPLATE.format(
+        name=mod_name, author="Binguin translation contributors",
+        package_id=package_id,
+        description="冰鹅族 Binguin Race 的独立翻译补丁（%s）。" % lang)
+    io.open(os.path.join(out_dir, "About", "About.xml"), "w", encoding="utf-8", newline="\n").write(about)
+    io.open(os.path.join(out_dir, "README.md"), "w", encoding="utf-8", newline="\n").write(
+        PATCH_README_TEMPLATE.format(name=mod_name))
+    print("已生成翻译补丁骨架：%s" % out_dir)
+    print("  Languages/%s/... 已是当前英文文案，直接改里面的值即可；改完运行 --patch 校验。" % lang)
+    return 0
+
+
 def main():
-    show_list = "--list" in sys.argv[1:]
+    args = sys.argv[1:]
+    show_list = "--list" in args
+    if "--patch" in args:
+        idx = args.index("--patch")
+        if idx + 1 >= len(args):
+            print("用法：python 任务/翻译检查.py --patch <补丁目录>")
+            return 1
+        sys.exit(validate_patch(args[idx + 1]))
+    if "--export-patch" in args:
+        idx = args.index("--export-patch")
+        if idx + 1 >= len(args):
+            print("用法：python 任务/翻译检查.py --export-patch <新目录> [--lang Japanese] [--package-id your.name.translation] [--name 名字]")
+            return 1
+        lang = args[args.index("--lang") + 1] if "--lang" in args else "English"
+        package_id = args[args.index("--package-id") + 1] if "--package-id" in args else "yourname.binguin.translation"
+        mod_name = args[args.index("--name") + 1] if "--name" in args else "Binguin translation patch"
+        sys.exit(export_patch(args[idx + 1], lang, package_id, mod_name))
     report = make_report(show_list)
     out = sys.stdout
     if hasattr(out, "reconfigure"):
@@ -244,11 +497,12 @@ def main():
         except Exception:
             pass
     out.write(report)
-    if "--write" in sys.argv[1:]:
+    if "--write" in args:
         with io.open(STATUS_MD, "w", encoding="utf-8", newline="\n") as handle:
             handle.write(report)
         out.write("\n[已写入] %s\n" % STATUS_MD)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Binguin_BS_Adult_01.title>Binguin · Frostfang Hunter</Binguin_BS_Adult_01.title>
+  <Binguin_BS_Adult_01.titleShort>Binguin · Hunter</Binguin_BS_Adult_01.titleShort>
+  <Binguin_BS_Adult_01.baseDesc>Frostfang hunting bands keep no idlers. [PAWN_nameDef]'s specialty is the snowfield ambush.</Binguin_BS_Adult_01.baseDesc>
+  <Binguin_BS_Adult_02.title>Binguin · Freezing Port Merchant</Binguin_BS_Adult_02.title>
+  <Binguin_BS_Adult_02.titleShort>Binguin · Merchant</Binguin_BS_Adult_02.titleShort>
+  <Binguin_BS_Adult_02.baseDesc>The shop at Freezing Port stands at the corner of the docks. [PAWN_nameDef] rose from apprentice to owner, kept the accounts sharper than anyone, and could spot a padded price at a glance. The shop never hung a sign, yet regulars never missed the door.</Binguin_BS_Adult_02.baseDesc>
+  <Binguin_BS_Adult_03.title>Binguin · Icefield Angler</Binguin_BS_Adult_03.title>
+  <Binguin_BS_Adult_03.titleShort>Binguin · Angler</Binguin_BS_Adult_03.titleShort>
+  <Binguin_BS_Adult_03.baseDesc>[PAWN_nameDef] has been cutting holes in frozen lakes since childhood, and can tell from the water's color which layer the fish are in. The ice-fishing hole is never open to outsiders, and [PAWN_pronoun] only ever took two apprentices; [PAWN_pronoun] said fishing teaches not patience, but not being greedy.</Binguin_BS_Adult_03.baseDesc>
+  <Binguin_BS_Adult_04.title>Binguin · Ice Sculptor Master</Binguin_BS_Adult_04.title>
+  <Binguin_BS_Adult_04.titleShort>Binguin · Sculptor</Binguin_BS_Adult_04.titleShort>
+  <Binguin_BS_Adult_04.baseDesc>Every festival needs ice sculptures, and most of the town's ice lanterns came from [PAWN_nameDef]'s hands. The works are shown year after year; [PAWN_pronoun] says ice melts, but those who saw it never forget, and when the favorite piece melted, [PAWN_pronoun] thought that was just right.</Binguin_BS_Adult_04.baseDesc>
+  <Binguin_BS_Adult_05.title>Binguin · Sled Driver</Binguin_BS_Adult_05.title>
+  <Binguin_BS_Adult_05.titleShort>Binguin · Driver</Binguin_BS_Adult_05.titleShort>
+  <Binguin_BS_Adult_05.baseDesc>Binguin freight runs on sleds, and the sleds go out even in blizzards. [PAWN_nameDef] has shuttled between Freezing Port and the observation posts for years without ever missing a time; in the cargo bed lies an old blanket, kept for anyone frozen stiff on the road.</Binguin_BS_Adult_05.baseDesc>
+  <Binguin_BS_Adult_06.title>Binguin · Gate Shield Guard</Binguin_BS_Adult_06.title>
+  <Binguin_BS_Adult_06.titleShort>Binguin · Shield Guard</Binguin_BS_Adult_06.titleShort>
+  <Binguin_BS_Adult_06.baseDesc>Caravans can afford few shield guards, and [PAWN_nameDef] is one of them. The caravans would pay more, but [PAWN_pronoun] only ever takes the agreed fee.</Binguin_BS_Adult_06.baseDesc>
+  <Binguin_BS_Adult_07.title>Binguin · Willing Gunner</Binguin_BS_Adult_07.title>
+  <Binguin_BS_Adult_07.titleShort>Binguin · Gunner</Binguin_BS_Adult_07.titleShort>
+  <Binguin_BS_Adult_07.baseDesc>[PAWN_nameDef] worked up from loader to gun chief, hearing the dull thump of shells leaving the barrel thousands of times.</Binguin_BS_Adult_07.baseDesc>
+  <Binguin_BS_Adult_08.title>Binguin · Ice Crown Technician</Binguin_BS_Adult_08.title>
+  <Binguin_BS_Adult_08.titleShort>Binguin · Priest</Binguin_BS_Adult_08.titleShort>
+  <Binguin_BS_Adult_08.baseDesc>The Ice Crown is a thing the binguin made in imitation of human psychic devices. [PAWN_nameDef] has taken apart every Ice Crown that could be opened; [PAWN_pronoun] believes in no god, only in circuits and psychic energy; yet when the Ice Crown lights up, [PAWN_pronoun] always falls quiet.</Binguin_BS_Adult_08.baseDesc>
+  <Binguin_BS_Adult_10.title>Binguin · Aurora Cartographer</Binguin_BS_Adult_10.title>
+  <Binguin_BS_Adult_10.titleShort>Binguin · Cartographer</Binguin_BS_Adult_10.titleShort>
+  <Binguin_BS_Adult_10.baseDesc>Binguin maps are made step by step. [PAWN_nameDef] has walked every corner of the frozen plain, and the maps [PAWN_pronoun] drew are bought even by Frostfang; [PAWN_pronoun] counts steps while walking and remembers directions while sleeping.</Binguin_BS_Adult_10.baseDesc>
+  <Binguin_BS_Adult_13.title>Binguin · Icefield Doctor</Binguin_BS_Adult_13.title>
+  <Binguin_BS_Adult_13.titleShort>Binguin · Doctor</Binguin_BS_Adult_13.titleShort>
+  <Binguin_BS_Adult_13.baseDesc>There are no hospitals on the frozen plain, only doctors who walk. [PAWN_nameDef] has saved Frostfang lives, and been saved by Frostfang in turn.</Binguin_BS_Adult_13.baseDesc>
+  <Binguin_BS_Adult_19.title>Binguin · Seaweed Cultivator</Binguin_BS_Adult_19.title>
+  <Binguin_BS_Adult_19.titleShort>Binguin · Farmer</Binguin_BS_Adult_19.titleShort>
+  <Binguin_BS_Adult_19.baseDesc>Algae fields are an old craft left from the homeworld. [PAWN_nameDef] is the inheritor of that craft.</Binguin_BS_Adult_19.baseDesc>
+  <Binguin_BS_Adult_26.title>Binguin · Snowhouse Architect</Binguin_BS_Adult_26.title>
+  <Binguin_BS_Adult_26.titleShort>Binguin · Architect</Binguin_BS_Adult_26.titleShort>
+  <Binguin_BS_Adult_26.baseDesc>Binguin houses are built of snow and bone, and so are their stages. What [PAWN_nameDef] builds can stand a whole season of blizzards; [PAWN_pronoun] cares not for looks, but that no one is stuck unable to get out when the show ends.</Binguin_BS_Adult_26.baseDesc>
+  <Binguin_BS_Adult_27.title>Binguin · Ice-Lake Ferryman</Binguin_BS_Adult_27.title>
+  <Binguin_BS_Adult_27.titleShort>Binguin · Ferryman</Binguin_BS_Adult_27.titleShort>
+  <Binguin_BS_Adult_27.baseDesc>Floes move, and the ferryman has to remember them. [PAWN_nameDef] remembers every moving floe, and every passenger who ever rode the boat; the boat has never capsized.</Binguin_BS_Adult_27.baseDesc>
+  <Binguin_BS_Adult_28.title>Binguin · Frostfang Strategist</Binguin_BS_Adult_28.title>
+  <Binguin_BS_Adult_28.titleShort>Binguin · Strategist</Binguin_BS_Adult_28.titleShort>
+  <Binguin_BS_Adult_28.baseDesc>Frostfang fights rough, but plans are made fine. [PAWN_nameDef] never goes to the front and always keeps two plans on the desk; even hostile factions secretly study [PAWN_pronoun]'s battle maps.</Binguin_BS_Adult_28.baseDesc>
+  <Binguin_BS_Adult_29.title>Binguin · Arcade Repairman</Binguin_BS_Adult_29.title>
+  <Binguin_BS_Adult_29.titleShort>Binguin · Repairman</Binguin_BS_Adult_29.titleShort>
+  <Binguin_BS_Adult_29.baseDesc>Binguin arcade machines are salvaged from human ruins and fixed up. [PAWN_nameDef] can tell which circuit board burned just by the sound; the back of the shop is piled with old machines that couldn't be fixed, kept as a reminder that some things really can't be understood.</Binguin_BS_Adult_29.baseDesc>
+  <Binguin_BS_Adult_30.title>Binguin · Bard</Binguin_BS_Adult_30.title>
+  <Binguin_BS_Adult_30.titleShort>Binguin · Bard</Binguin_BS_Adult_30.titleShort>
+  <Binguin_BS_Adult_30.baseDesc>The singing of [PAWN_nameDef] is more famous than the legendary sword.</Binguin_BS_Adult_30.baseDesc>
+  <Binguin_BS_Adult_31.title>Binguin · Skipper</Binguin_BS_Adult_31.title>
+  <Binguin_BS_Adult_31.titleShort>Binguin · Skipper</Binguin_BS_Adult_31.titleShort>
+  <Binguin_BS_Adult_31.baseDesc>The binguin Skipper, leader of the Ice Age Task Force four; [PAWN_pronoun]'s ultimate move is the invincible iron headbutt.</Binguin_BS_Adult_31.baseDesc>
+  <Binguin_BS_Adult_32.title>Binguin · Rico</Binguin_BS_Adult_32.title>
+  <Binguin_BS_Adult_32.titleShort>Binguin · Rico</Binguin_BS_Adult_32.titleShort>
+  <Binguin_BS_Adult_32.baseDesc>The binguin Rico, idea man of the Ice Age Task Force four; there is no problem [PAWN_pronoun] cannot solve.</Binguin_BS_Adult_32.baseDesc>
+  <Binguin_BS_Adult_33.title>Binguin · Kowalski</Binguin_BS_Adult_33.title>
+  <Binguin_BS_Adult_33.titleShort>Binguin · Kowalski</Binguin_BS_Adult_33.titleShort>
+  <Binguin_BS_Adult_33.baseDesc>The binguin Kowalski, the walking toolbox of the Ice Age Task Force four; you never know what he'll pull out of his mouth.</Binguin_BS_Adult_33.baseDesc>
+  <Binguin_BS_Adult_34.title>Binguin · Private</Binguin_BS_Adult_34.title>
+  <Binguin_BS_Adult_34.titleShort>Binguin · Private</Binguin_BS_Adult_34.titleShort>
+  <Binguin_BS_Adult_34.baseDesc>The binguin Private, rookie of the Ice Age Task Force four, undeniably full of promise (currently still just promise).</Binguin_BS_Adult_34.baseDesc>
+  <Binguin_BS_Adult_35.title>Binguin · Has-Been Artist</Binguin_BS_Adult_35.title>
+  <Binguin_BS_Adult_35.titleShort>Binguin · Has-Been Artist</Binguin_BS_Adult_35.titleShort>
+  <Binguin_BS_Adult_35.baseDesc>An artist exiled to the rimworld for stealing someone else's material; the only presentable skill is also stolen: "gugu gaga".</Binguin_BS_Adult_35.baseDesc>
+  <Binguin_BS_Adult_36.title>Binguin · Retired Vocalist</Binguin_BS_Adult_36.title>
+  <Binguin_BS_Adult_36.titleShort>Binguin · Vocalist</Binguin_BS_Adult_36.titleShort>
+  <Binguin_BS_Adult_36.baseDesc>[PAWN_nameDef] is popular in binguin society and once sang lead in a band with a large following. But as competition among binguin bands grew fiercer, [PAWN_nameDef] and the band eventually disbanded. Even so, binguin society still plays [PAWN_nameDef]'s strange gasping noises as a popular meme.</Binguin_BS_Adult_36.baseDesc>
+  <Binguin_BS_Adult_37.title>Binguin · Blown-Account Trader</Binguin_BS_Adult_37.title>
+  <Binguin_BS_Adult_37.titleShort>Binguin · Blown Account</Binguin_BS_Adult_37.titleShort>
+  <Binguin_BS_Adult_37.baseDesc>[PAWN_nameDef] once worked honestly, then made far more by buying stocks on margin: 'honest work is so dull.' That changed this binguin's values. Until one day the market had a tiny little problem; with all the money gone and debts beyond, this binguin fled to the rimworld.</Binguin_BS_Adult_37.baseDesc>
+  <Binguin_BS_Adult_38.title>Binguin · Waste Dumper</Binguin_BS_Adult_38.title>
+  <Binguin_BS_Adult_38.titleShort>Binguin · Dumper</Binguin_BS_Adult_38.titleShort>
+  <Binguin_BS_Adult_38.baseDesc>As an adult [PAWN_nameDef] worked dumping toxic waste, but often slacked off, dumping in the same spot over and over, which ended up feeding a fair number of insectoids.</Binguin_BS_Adult_38.baseDesc>
+  <Binguin_BS_Adult_39.title>Binguin · Vehicle Killer</Binguin_BS_Adult_39.title>
+  <Binguin_BS_Adult_39.titleShort>Binguin · Vehicle Killer</Binguin_BS_Adult_39.titleShort>
+  <Binguin_BS_Adult_39.baseDesc>Every vehicle [PAWN_nameDef] ever rode in inevitably had an accident; the trip through the rimworld is no exception.</Binguin_BS_Adult_39.baseDesc>
+  <Binguin_BS_Adult_40.title>Binguin · Game Designer</Binguin_BS_Adult_40.title>
+  <Binguin_BS_Adult_40.titleShort>Binguin · Designer</Binguin_BS_Adult_40.titleShort>
+  <Binguin_BS_Adult_40.baseDesc>[PAWN_nameDef] had been coasting for a long time making reskinned vehicles, until players kidnapped [PAWN_pronoun], stuffed [PAWN_pronoun] into a drop pod, and fired [PAWN_pronoun] to the rimworld.</Binguin_BS_Adult_40.baseDesc>
+  <Binguin_BS_Adult_41.title>Binguin · Streamer</Binguin_BS_Adult_41.title>
+  <Binguin_BS_Adult_41.titleShort>Binguin · Streamer</Binguin_BS_Adult_41.titleShort>
+  <Binguin_BS_Adult_41.baseDesc>The RimWorld let's-plays [PAWN_nameDef] made were so bad that other netizens couldn't stand watching, kidnapped [PAWN_pronoun], and threw [PAWN_pronoun] to the rimworld.</Binguin_BS_Adult_41.baseDesc>
+  <Binguin_BS_Adult_42.title>Binguin · Tech Executive</Binguin_BS_Adult_42.title>
+  <Binguin_BS_Adult_42.titleShort>Binguin · Executive</Binguin_BS_Adult_42.titleShort>
+  <Binguin_BS_Adult_42.baseDesc>[PAWN_nameDef] works at an internet tech company, and today is again dedicated to squeezing more silver out of customers.</Binguin_BS_Adult_42.baseDesc>
+  <Binguin_BS_Adult_43.title>Binguin · Unknowing Penguin Keeper</Binguin_BS_Adult_43.title>
+  <Binguin_BS_Adult_43.titleShort>Binguin · Keeper</Binguin_BS_Adult_43.titleShort>
+  <Binguin_BS_Adult_43.baseDesc>[PAWN_nameDef] is a binguin employed by a certain zoo, and always believed [PAWN_pronoun] was caring for penguins, but the zoo was actually a cruel farm disguised as a zoo, supplying penguin meat to certain yandere binguin with an excessive obsession with penguins.</Binguin_BS_Adult_43.baseDesc>
+  <Binguin_BS_Adult_44.title>Binguin · Lifespan-Tragedy Writer</Binguin_BS_Adult_44.title>
+  <Binguin_BS_Adult_44.titleShort>Binguin · Lifespan Writer</Binguin_BS_Adult_44.titleShort>
+  <Binguin_BS_Adult_44.baseDesc>[PAWN_nameDef] often writes sad lifespan stories, and for that [PAWN_pronoun] is often beaten up by a muscular blonde binguin.</Binguin_BS_Adult_44.baseDesc>
+  <Binguin_BS_Adult_45.title>Binguin · Historian?</Binguin_BS_Adult_45.title>
+  <Binguin_BS_Adult_45.titleShort>Binguin · Historian</Binguin_BS_Adult_45.titleShort>
+  <Binguin_BS_Adult_45.baseDesc>'Oh sir, plenty of heads must have rolled for this.' 'Yes, I know. Also add my analysis of the kinship and evolutionary position of the black-feathered chicken and the four-legged crawling snake.'</Binguin_BS_Adult_45.baseDesc>
+  <Binguin_BS_Adult_46.title>Binguin · Brewer</Binguin_BS_Adult_46.title>
+  <Binguin_BS_Adult_46.titleShort>Binguin · Brewer</Binguin_BS_Adult_46.titleShort>
+  <Binguin_BS_Adult_46.baseDesc>Influenced by the blue lizard next door, [PAWN_nameDef] started learning to brew like [PAWN_pronoun]'s neighbor, but unfortunately [PAWN_pronoun] doesn't have the neighbor's tolerance.</Binguin_BS_Adult_46.baseDesc>
+  <Binguin_BS_Adult_47.title>Binguin · 灌*者</Binguin_BS_Adult_47.title>
+  <Binguin_BS_Adult_47.titleShort>Binguin · 灌*者</Binguin_BS_Adult_47.titleShort>
+  <Binguin_BS_Adult_47.baseDesc>Influenced by the black-feathered chicken next door, [PAWN_nameDef] began *******************************************</Binguin_BS_Adult_47.baseDesc>
+  <Binguin_BS_Adult_48.title>Binguin · Corrector</Binguin_BS_Adult_48.title>
+  <Binguin_BS_Adult_48.titleShort>Binguin · Corrector</Binguin_BS_Adult_48.titleShort>
+  <Binguin_BS_Adult_48.baseDesc>'A guy like you: I'm going to correct you!' *slap!*</Binguin_BS_Adult_48.baseDesc>
+  <Binguin_BS_Adult_49.title>Binguin · Mysterious Game Streamer</Binguin_BS_Adult_49.title>
+  <Binguin_BS_Adult_49.titleShort>Binguin · Streamer</Binguin_BS_Adult_49.titleShort>
+  <Binguin_BS_Adult_49.baseDesc>From poor play and from ordering a colonist to cast a skill without reading its description, [PAWN_nameDef] managed to give a scyther a buff, and contributed precious footage of three colonists giving everything and still failing to beat a scyther.</Binguin_BS_Adult_49.baseDesc>
+  <Binguin_BS_Adult_50.title>Binguin · Bassist</Binguin_BS_Adult_50.title>
+  <Binguin_BS_Adult_50.titleShort>Binguin · Bassist</Binguin_BS_Adult_50.titleShort>
+  <Binguin_BS_Adult_50.baseDesc>...</Binguin_BS_Adult_50.baseDesc>
+  <Binguin_BS_Adult_51.title>Binguin · Guitarist</Binguin_BS_Adult_51.title>
+  <Binguin_BS_Adult_51.titleShort>Binguin · Guitarist</Binguin_BS_Adult_51.titleShort>
+  <Binguin_BS_Adult_51.baseDesc>'How's this C chord of mine, huh?'</Binguin_BS_Adult_51.baseDesc>
+  <Binguin_BS_Adult_52.title>Binguin · Drummer</Binguin_BS_Adult_52.title>
+  <Binguin_BS_Adult_52.titleShort>Binguin · Drummer</Binguin_BS_Adult_52.titleShort>
+  <Binguin_BS_Adult_52.baseDesc>'It actually doesn't even use a pedal?'</Binguin_BS_Adult_52.baseDesc>
+  <Binguin_BS_Adult_53.title>Binguin · Keyboardist</Binguin_BS_Adult_53.title>
+  <Binguin_BS_Adult_53.titleShort>Binguin · Keyboardist</Binguin_BS_Adult_53.titleShort>
+  <Binguin_BS_Adult_53.baseDesc>'I am unafraid of being forgotten.'</Binguin_BS_Adult_53.baseDesc>
+  <Binguin_BS_Adult_54.title>Binguin · Vocalist</Binguin_BS_Adult_54.title>
+  <Binguin_BS_Adult_54.titleShort>Binguin · Vocalist</Binguin_BS_Adult_54.titleShort>
+  <Binguin_BS_Adult_54.baseDesc>'Will you form a band with me for a lifetime?'</Binguin_BS_Adult_54.baseDesc>
+  <Binguin_BS_Adult_55.title>Binguin · Long-Term Vegetarian</Binguin_BS_Adult_55.title>
+  <Binguin_BS_Adult_55.titleShort>Binguin · Long-Term Vegetarian</Binguin_BS_Adult_55.titleShort>
+  <Binguin_BS_Adult_55.baseDesc>'Why are you playing Haruhikage?!!'</Binguin_BS_Adult_55.baseDesc>
+  <Binguin_BS_Adult_56.title>Binguin · Master of Disguise</Binguin_BS_Adult_56.title>
+  <Binguin_BS_Adult_56.titleShort>Binguin · Master of Disguise</Binguin_BS_Adult_56.titleShort>
+  <Binguin_BS_Adult_56.baseDesc>For some reason, [PAWN_nameDef] can imitate the looks of other races. It may look a little funny, but if you don't look closely, you might think [PAWN_pronoun]'s imitation is no different from the real thing.</Binguin_BS_Adult_56.baseDesc>
+  <Binguin_BS_Adult_57.title>Binguin · Religious Reformer</Binguin_BS_Adult_57.title>
+  <Binguin_BS_Adult_57.titleShort>Binguin · Reformer</Binguin_BS_Adult_57.titleShort>
+  <Binguin_BS_Adult_57.baseDesc>[PAWN_nameDef] likes to preach that the binguin are entirely corrupt, that only a limited number are saved, and that [PAWN_pronoun]'s own theology is the most orthodox. When meeting other religious reformers who dislike [PAWN_pronoun]'s ways, [PAWN_pronoun] is happy to share a binguin barbecue with the old believers.</Binguin_BS_Adult_57.baseDesc>
+  <Binguin_BS_Adult_58.title>Binguin · Frostfang Leader?</Binguin_BS_Adult_58.title>
+  <Binguin_BS_Adult_58.titleShort>Binguin · Frostfang Leader</Binguin_BS_Adult_58.titleShort>
+  <Binguin_BS_Adult_58.baseDesc>Anyone who has ever done a bicycle kick at Milan Square knows...</Binguin_BS_Adult_58.baseDesc>
+  <Binguin_BS_Adult_59.title>Binguin · Pseudo-History Spreader</Binguin_BS_Adult_59.title>
+  <Binguin_BS_Adult_59.titleShort>Binguin · Pseudo-Historian</Binguin_BS_Adult_59.titleShort>
+  <Binguin_BS_Adult_59.baseDesc>[PAWN_nameDef] firmly believes the binguin are actually descendants of the 'divine goat people': the homeworld was never cleared by the great ships, the goat people moved the whole planet through a stargate, and crossing the Buzhou Sea leads to the Shining World. [PAWN_pronoun] spends days squatting at the docks handing out hand-copied pamphlets, telling everyone who passes this truth the officials have covered up.</Binguin_BS_Adult_59.baseDesc>
+  <Binguin_BS_Adult_60.title>Binguin · Air Force</Binguin_BS_Adult_60.title>
+  <Binguin_BS_Adult_60.titleShort>Binguin · Air Force</Binguin_BS_Adult_60.titleShort>
+  <Binguin_BS_Adult_60.baseDesc>You know, the binguin don't have any aircraft.</Binguin_BS_Adult_60.baseDesc>
+  <Binguin_BS_Adult_61.title>Binguin · Fish-or-No-Fish Band Member</Binguin_BS_Adult_61.title>
+  <Binguin_BS_Adult_61.titleShort>Binguin · Fish-or-No-Fish</Binguin_BS_Adult_61.titleShort>
+  <Binguin_BS_Adult_61.baseDesc>Binguin who dropped out for a great music dream. [PAWN_pronoun] set off on a journey of no return. To the monsters of correct opinion who never compromise and never stop.</Binguin_BS_Adult_61.baseDesc>
+  <Binguin_BS_Adult_62.title>Binguin · Rock Star</Binguin_BS_Adult_62.title>
+  <Binguin_BS_Adult_62.titleShort>Binguin · Rock Star</Binguin_BS_Adult_62.titleShort>
+  <Binguin_BS_Adult_62.baseDesc>[PAWN_pronoun]'s look on stage makes some uneasy. Dressed in a velvet coat picked up from some abandoned theatre, a broken half of a microphone stand clutched in hand, [PAWN_pronoun] paces with head held high under the spotlight. Off stage [PAWN_pronoun] is famously quiet in the circle; on stage [PAWN_pronoun] sings four voices from the same throat. Perhaps [PAWN_pronoun] is the only one in the whole galaxy who knows how to make thousands fall silent and scream at the same time.
+
+Play a rhapsody at the center of the universe.</Binguin_BS_Adult_62.baseDesc>
+  <Binguin_BS_Adult_63.title>Binguin · Trumpet Master</Binguin_BS_Adult_63.title>
+  <Binguin_BS_Adult_63.titleShort>Binguin · Trumpeter</Binguin_BS_Adult_63.titleShort>
+  <Binguin_BS_Adult_63.baseDesc>Favorite instrument? The trumpet, I suppose. Not that I'm any good at it (heh). But the music's pretty good, right? I hope to keep doing it forever.</Binguin_BS_Adult_63.baseDesc>
+  <Binguin_BS_Adult_64.title>Binguin · Ichiro</Binguin_BS_Adult_64.title>
+  <Binguin_BS_Adult_64.titleShort>Binguin · Ichiro</Binguin_BS_Adult_64.titleShort>
+  <Binguin_BS_Adult_64.baseDesc>Even though the music [PAWN_pronoun] makes is quite lovely and popular, for some reason [PAWN_pronoun] is often persecuted, giving off a snowy smell... probably the binguin's homesickness (allegedly).</Binguin_BS_Adult_64.baseDesc>
+  <Binguin_BS_Adult_65.title>Binguin · Cao Dong Band Member</Binguin_BS_Adult_65.title>
+  <Binguin_BS_Adult_65.titleShort>Binguin · Cao Dong</Binguin_BS_Adult_65.titleShort>
+  <Binguin_BS_Adult_65.baseDesc>A band that rose straight out of the grass roots, and once gave the angriest voice when the binguin were at their most lost and powerless. [PAWN_pronoun] was glorious in the past, but never thought of stopping there, and so [PAWN_pronoun] keeps walking into the sea. Hiding in winter, laughing at the snow.</Binguin_BS_Adult_65.baseDesc>
+  <Binguin_BS_Adult_66.title>Binguin · Innkeeper</Binguin_BS_Adult_66.title>
+  <Binguin_BS_Adult_66.titleShort>Binguin · Innkeeper</Binguin_BS_Adult_66.titleShort>
+  <Binguin_BS_Adult_66.baseDesc>Strange as it is, [PAWN_pronoun] is not actually the owner of an inn. From Haibei Poetry High School, [PAWN_pronoun] records everything of the past in song, only to prove that all of it once existed.</Binguin_BS_Adult_66.baseDesc>
+  <Binguin_BS_Child_01.title>Binguin · Icefield Fisher Child</Binguin_BS_Child_01.title>
+  <Binguin_BS_Child_01.titleShort>Binguin · Fisher Kid</Binguin_BS_Child_01.titleShort>
+  <Binguin_BS_Child_01.baseDesc>Most binguin childhoods are spent on frozen lakes, and [PAWN_nameDef] was no exception: following the fishing crews to cut holes, watch the rods and haul the nets, [PAWN_pronoun] spent most of the year on the ice.</Binguin_BS_Child_01.baseDesc>
+  <Binguin_BS_Child_03.title>Binguin · Snowhouse Builder</Binguin_BS_Child_03.title>
+  <Binguin_BS_Child_03.titleShort>Binguin · Snowhouse Kid</Binguin_BS_Child_03.titleShort>
+  <Binguin_BS_Child_03.baseDesc>The binguin like to huddle together for warmth, so wherever they live has to be well insulated. [PAWN_nameDef] built snowhouses for the families since childhood and is an expert by now.</Binguin_BS_Child_03.baseDesc>
+  <Binguin_BS_Child_04.title>Binguin · Ice-Fishing Apprentice</Binguin_BS_Child_04.title>
+  <Binguin_BS_Child_04.titleShort>Binguin · Fishing Apprentice</Binguin_BS_Child_04.titleShort>
+  <Binguin_BS_Child_04.baseDesc>[PAWN_nameDef] watched the old fisher's rod for years. Ice fishing takes no strength, only a whole day of sitting still, and [PAWN_pronoun] happens to be good at that.</Binguin_BS_Child_04.baseDesc>
+  <Binguin_BS_Child_05.title>Binguin · Frostfang Cub</Binguin_BS_Child_05.title>
+  <Binguin_BS_Child_05.titleShort>Binguin · Frostfang Cub</Binguin_BS_Child_05.titleShort>
+  <Binguin_BS_Child_05.baseDesc>[PAWN_nameDef] grew up in a Frostfang camp; since [PAWN_pronoun] could walk, [PAWN_pronoun] was taught to swing a fist and keep quiet.</Binguin_BS_Child_05.baseDesc>
+  <Binguin_BS_Child_07.title>Binguin · Snowfield Courier</Binguin_BS_Child_07.title>
+  <Binguin_BS_Child_07.titleShort>Binguin · Courier</Binguin_BS_Child_07.titleShort>
+  <Binguin_BS_Child_07.baseDesc>The binguin observation posts keep in touch through couriers, and [PAWN_nameDef] was the child who ran that route. Snow-buried paths, broken bridges, which household kept a dog: [PAWN_pronoun] remembered them all, and never asked what the letters said.</Binguin_BS_Child_07.baseDesc>
+  <Binguin_BS_Child_08.title>Binguin · Porter</Binguin_BS_Child_08.title>
+  <Binguin_BS_Child_08.titleShort>Binguin · Porter Kid</Binguin_BS_Child_08.titleShort>
+  <Binguin_BS_Child_08.baseDesc>Freezing Port is one of the few stretches of open water on the homeworld, and the docks always need hands. [PAWN_nameDef] hauled cargo there for years.</Binguin_BS_Child_08.baseDesc>
+  <Binguin_BS_Child_10.title>Binguin · Junior Mechanic</Binguin_BS_Child_10.title>
+  <Binguin_BS_Child_10.titleShort>Binguin · Junior Mechanic</Binguin_BS_Child_10.titleShort>
+  <Binguin_BS_Child_10.baseDesc>[PAWN_nameDef] took apart the family machines since childhood, and always ended up with a few spare parts when putting them back; oddly the machines still ran, so [PAWN_pronoun] never bothered to look into it.</Binguin_BS_Child_10.baseDesc>
+  <Binguin_BS_Child_11.title>Binguin · Ice Skater</Binguin_BS_Child_11.title>
+  <Binguin_BS_Child_11.titleShort>Binguin · Skater</Binguin_BS_Child_11.titleShort>
+  <Binguin_BS_Child_11.baseDesc>Most binguin hunting grounds are on the ice; chasing snow hares takes footwork, and [PAWN_nameDef] chased them for years.</Binguin_BS_Child_11.baseDesc>
+  <Binguin_BS_Child_13.title>Binguin · Net Mender</Binguin_BS_Child_13.title>
+  <Binguin_BS_Child_13.titleShort>Binguin · Net Mender Kid</Binguin_BS_Child_13.titleShort>
+  <Binguin_BS_Child_13.baseDesc>Someone has to mend the torn nets, and the job fell to [PAWN_nameDef]. After years of mending, all of [PAWN_pronoun]'s knots were hidden inside and felt flat to the touch; [PAWN_pronoun] said being a person is like mending nets: don't let anyone see where it was patched.</Binguin_BS_Child_13.baseDesc>
+  <Binguin_BS_Child_15.title>Binguin · Aurora Watcher</Binguin_BS_Child_15.title>
+  <Binguin_BS_Child_15.titleShort>Binguin · Stargazer Kid</Binguin_BS_Child_15.titleShort>
+  <Binguin_BS_Child_15.baseDesc>The binguin watch the stars, at first to dodge meteors. [PAWN_nameDef] had been up on the frozen plain watching the aurora since [PAWN_pronoun] could remember; [PAWN_pronoun] knew the northern stars better than the path from home, and said the stars were more reliable than people, because stars don't lie.</Binguin_BS_Child_15.baseDesc>
+  <Binguin_BS_Child_16.title>Binguin · Blizzard Survivor</Binguin_BS_Child_16.title>
+  <Binguin_BS_Child_16.titleShort>Binguin · Survivor Kid</Binguin_BS_Child_16.titleShort>
+  <Binguin_BS_Child_16.baseDesc>A blizzard on the homeworld can bury a person, and [PAWN_nameDef] was buried once.</Binguin_BS_Child_16.baseDesc>
+  <Binguin_BS_Child_17.title>Binguin · Ice-Lake Swimmer</Binguin_BS_Child_17.title>
+  <Binguin_BS_Child_17.titleShort>Binguin · Swimmer</Binguin_BS_Child_17.titleShort>
+  <Binguin_BS_Child_17.baseDesc>The hot springs of the binguin homeworld raised many good swimmers, and [PAWN_nameDef] was the least afraid of the cold among them. [PAWN_pronoun] would dive into ice holes to fish things out; [PAWN_pronoun] said cold water wakes you up, while everyone else just watched [PAWN_pronoun] shiver for ages after climbing out.</Binguin_BS_Child_17.baseDesc>
+  <Binguin_BS_Child_21.title>Binguin · White Rat Keeper</Binguin_BS_Child_21.title>
+  <Binguin_BS_Child_21.titleShort>Binguin · Rat Kid</Binguin_BS_Child_21.titleShort>
+  <Binguin_BS_Child_21.baseDesc>Beyond fish, protein is scarce in the binguin's diet; white rats are one source. [PAWN_nameDef] kept them for years, and always named the fattest one first, though once it had a name, [PAWN_pronoun] couldn't bring [PAWN_pronoun]self to eat it.</Binguin_BS_Child_21.baseDesc>
+  <Binguin_BS_Child_27.title>Binguin · Little Gate Guard</Binguin_BS_Child_27.title>
+  <Binguin_BS_Child_27.titleShort>Binguin · Little Guard</Binguin_BS_Child_27.titleShort>
+  <Binguin_BS_Child_27.baseDesc>Caravans need people to guard the door, and children can hold the post for a while. [PAWN_nameDef] has stood watch for people ever since, never dozing off; the pay was often just a hot meal, but [PAWN_pronoun] remembers the banner of every caravan.</Binguin_BS_Child_27.baseDesc>
+  <Binguin_BS_Child_30.title>Binguin · Meteor Scavenger Kid</Binguin_BS_Child_30.title>
+  <Binguin_BS_Child_30.titleShort>Binguin · Mine Kid</Binguin_BS_Child_30.titleShort>
+  <Binguin_BS_Child_30.baseDesc>Most binguin children grow up around meteor craters. [PAWN_nameDef] followed the adults picking ore lumps for years and barely went to school.</Binguin_BS_Child_30.baseDesc>
+  <Binguin_BS_Child_31.title>Binguin · Avalanche Survivor</Binguin_BS_Child_31.title>
+  <Binguin_BS_Child_31.titleShort>Binguin · Avalanche</Binguin_BS_Child_31.titleShort>
+  <Binguin_BS_Child_31.baseDesc>This binguin once survived a disastrous avalanche. [PAWN_pronoun] still cannot forget racing to safety on the back of a polar bear alongside another fleeing skier. And of course, being trampled underfoot as a ski board is a trauma [PAWN_pronoun] will never speak of for the rest of [PAWN_pronoun]'s life.</Binguin_BS_Child_31.baseDesc>
+  <Binguin_BS_Child_32.title>Binguin · Pebble Enthusiast</Binguin_BS_Child_32.title>
+  <Binguin_BS_Child_32.titleShort>Binguin · Pebble Fan</Binguin_BS_Child_32.titleShort>
+  <Binguin_BS_Child_32.baseDesc>Round, smooth, with all sorts of patterns, or maybe none at all: pebbles hold an immense attraction for [PAWN_nameDef]. [PAWN_pronoun] often collects a pile of pebbles in [PAWN_pronoun]'s pockets and shares these masterpieces of nature with others. Sadly, few can appreciate [PAWN_pronoun]'s artistic taste.</Binguin_BS_Child_32.baseDesc>
+  <Binguin_BS_Child_33.title>Binguin · Scrounging Little Bad Binguin</Binguin_BS_Child_33.title>
+  <Binguin_BS_Child_33.titleShort>Binguin · Little Bad Binguin</Binguin_BS_Child_33.titleShort>
+  <Binguin_BS_Child_33.baseDesc>[PAWN_nameDef] is especially good at imitating the voices of other little binguin, so much so that [PAWN_pronoun] can always pass as their child when their parents are away.</Binguin_BS_Child_33.baseDesc>
+  <Binguin_BS_Child_34.title>Binguin · Marimo Collector</Binguin_BS_Child_34.title>
+  <Binguin_BS_Child_34.titleShort>Binguin · Marimo</Binguin_BS_Child_34.titleShort>
+  <Binguin_BS_Child_34.baseDesc>[PAWN_nameDef] is a little binguin who loves marimo. [PAWN_pronoun]'s room is full of marimo samples brought from the homeworld. Although the other binguin don't think much of [PAWN_pronoun]'s hobby, [PAWN_pronoun] still reached an understanding with a pale outlander who bleeds black blood.</Binguin_BS_Child_34.baseDesc>
+  <Binguin_BS_Child_35.title>Binguin · Crying Penguin</Binguin_BS_Child_35.title>
+  <Binguin_BS_Child_35.titleShort>Binguin · Crybaby</Binguin_BS_Child_35.titleShort>
+  <Binguin_BS_Child_35.baseDesc>[PAWN_nameDef] has been sensitive to the outside world since childhood, with delicate and easily moved emotions, crying at the slightest thing.</Binguin_BS_Child_35.baseDesc>
+  <Binguin_BS_Child_36.title>Binguin · Blonde Little Girl</Binguin_BS_Child_36.title>
+  <Binguin_BS_Child_36.titleShort>Binguin · Blonde Little Girl</Binguin_BS_Child_36.titleShort>
+  <Binguin_BS_Child_36.baseDesc>[PAWN_nameDef] declares that the power of love is infinite.</Binguin_BS_Child_36.baseDesc>
+  <Binguin_BS_Child_37.title>Binguin · Ratty</Binguin_BS_Child_37.title>
+  <Binguin_BS_Child_37.titleShort>Binguin · Ratty</Binguin_BS_Child_37.titleShort>
+  <Binguin_BS_Child_37.baseDesc>[PAWN_nameDef] being this tall is probably a texture error...</Binguin_BS_Child_37.baseDesc>
+</LanguageData>

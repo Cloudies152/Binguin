@@ -4,4 +4,9 @@
   <DoBillsBinguinRodAssembly.label>make things at fishing rod assembly table</DoBillsBinguinRodAssembly.label>
   <DoBillsBinguinMachiningTable.label>Do crafting bills at binguin machining table</DoBillsBinguinMachiningTable.label>
   <DoBillsBinguinTailoringTable.label>Do tailoring bills at binguin tailoring table</DoBillsBinguinTailoringTable.label>
+  <Binguin_FillFishingBait.label>fill fishing bait</Binguin_FillFishingBait.label>
+  <Binguin_PondFeedWork.label>feed fish in pond</Binguin_PondFeedWork.label>
+  <Binguin_PondFishWork.label>fish in pond</Binguin_PondFishWork.label>
+  <OperateBinguinMeteorGuide.label>operate Binguin meteor guide</OperateBinguinMeteorGuide.label>
+  <Binguin_WorkOnUnfinishedRod.label>Continue assembling unfinished fishing rod</Binguin_WorkOnUnfinishedRod.label>
 </LanguageData>
