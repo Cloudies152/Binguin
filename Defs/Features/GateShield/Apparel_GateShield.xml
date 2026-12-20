@@ -25,7 +25,8 @@
     <description>冰鹅族最重的护具：双层护盾。持盾者无法射击。</description>
     <thingClass>Apparel</thingClass>
     <graphicData>
-      <texPath>Things/Pawn/Humanlike/Apparel/ShieldBelt/ShieldBelt</texPath>
+      <!-- ★ 2026-12-20：物品图标改用新画的寒门盾正面图（64x64，与其他服装图标一致） -->
+      <texPath>Things/Apparel/Binguin/GateShield</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <!-- ★ 2026-09 核对：此处的 Normal 是【必需】的，勿删——
@@ -69,6 +70,11 @@
       <careIfWornByCorpse>false</careIfWornByCorpse>
       <careIfDamaged>false</careIfDamaged>
       <wearPerDay>0</wearPerDay>
+      <!-- ★ 2026-12-20：穿戴外观（侧面/正面/背面三视图）
+           寒门盾是 Belt 层 = utility 层，原版 ApparelGraphicRecordGetter 走 RenderAsPack 分支，
+           wornGraphicPath 后面【不加体型后缀】，所以所有体型共用同一套 _north/_south/_east/_west 贴图。
+           south=正面、north=背面、east=侧面、west=侧面镜像。 -->
+      <wornGraphicPath>Things/Apparel/Binguin/GateShield/GateShield</wornGraphicPath>
       <bodyPartGroups>
         <li>Torso</li>
         <li>Neck</li>
