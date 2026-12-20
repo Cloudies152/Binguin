@@ -75,15 +75,15 @@
            wornGraphicPath 后面【不加体型后缀】，所以所有体型共用同一套 _north/_south/_east/_west 贴图。
            south=正面、north=背面、east=侧面、west=侧面镜像。 -->
       <wornGraphicPath>Things/Apparel/Binguin/GateShield/GateShield</wornGraphicPath>
-      <!-- ★ 2026-12-20：玩家反馈穿戴外观太大，按 0.8 缩小（wornGraphicData 的 scale 只影响穿戴，
+      <!-- ★ 2026-12-20：玩家反馈穿戴外观太大，按 0.7 缩小（wornGraphicData 的 scale 只影响穿戴，
            不影响物品图标；四向都缩，且不按体型区分 → 所有体型仍是同一套贴图、同一尺寸）。
            Belt 层走 RenderAsPack，BeltScaleAt 会乘上这里的 scale。 -->
       <wornGraphicData>
         <renderUtilityAsPack>true</renderUtilityAsPack>
-        <north><scale>(0.8,0.8)</scale></north>
-        <south><scale>(0.8,0.8)</scale></south>
-        <east><scale>(0.8,0.8)</scale></east>
-        <west><scale>(0.8,0.8)</scale></west>
+        <north><scale>(0.7,0.7)</scale></north>
+        <south><scale>(0.7,0.7)</scale></south>
+        <east><scale>(0.7,0.7)</scale></east>
+        <west><scale>(0.7,0.7)</scale></west>
       </wornGraphicData>
       <bodyPartGroups>
         <li>Torso</li>
