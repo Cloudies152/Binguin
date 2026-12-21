@@ -7,7 +7,7 @@
   3 级 太极            10 秒免疫伤害并等量返还给攻击者/最近敌人
   4 级 液氮覆盖        11×11 地形覆盖 2 小时：敌人行动能力×15%，地形移速 20%，持续冻伤
   5 级 陨石雨          半径 10 内 10 颗 1×1~4×4 随机矿物陨石（冷却 3 天）
-  6 级 永冻方尖碑      建筑类大招：召唤永冻方尖碑（每秒寒霜脉冲）
+  6 级 永冻方尖碑      建筑类大招：召唤 2×2 永冻方尖碑（落地+每小时共 3 次冰冻龙卷风，冷却 1 天）
   ────────────────────────────────────────────────────────────────
   数值口径：1 小时 = 2500 tick；1 天 = 60000 tick。
   · 消耗 10% 精神力 → Ability_PsyfocusCost 0.10
@@ -44,6 +44,8 @@
         <canTargetItems>false</canTargetItems>
       </targetParams>
     </verbProperties>
+    <!-- 冷却 1 小时（描述口径；缺省会落到 AbilityDef 默认 50~100 tick） -->
+    <cooldownTicksRange>2500~2500</cooldownTicksRange>
     <comps>
       <li Class="Binguin.Feature.Psionics.CompProperties_BinguinForceHug, Binguin">
         <psychic>true</psychic>
@@ -80,6 +82,8 @@
         <mapObjectTargetsMustBeAutoAttackable>false</mapObjectTargetsMustBeAutoAttackable>
       </targetParams>
     </verbProperties>
+    <!-- 冷却 5 秒（描述口径） -->
+    <cooldownTicksRange>300~300</cooldownTicksRange>
     <comps>
       <li Class="Binguin.Feature.Psionics.CompProperties_BinguinChaoticSkip, Binguin">
         <squareRadius>1</squareRadius>
@@ -109,6 +113,8 @@
         <canTargetAnimals>false</canTargetAnimals>
       </targetParams>
     </verbProperties>
+    <!-- 冷却 20 秒（描述口径） -->
+    <cooldownTicksRange>1200~1200</cooldownTicksRange>
     <comps>
       <li Class="Binguin.Feature.Psionics.CompProperties_BinguinTaiji, Binguin">
         <psychic>true</psychic>
@@ -144,6 +150,8 @@
         <mapObjectTargetsMustBeAutoAttackable>false</mapObjectTargetsMustBeAutoAttackable>
       </targetParams>
     </verbProperties>
+    <!-- 冷却 6 小时（描述口径） -->
+    <cooldownTicksRange>15000~15000</cooldownTicksRange>
     <comps>
       <li Class="Binguin.Feature.Psionics.CompProperties_BinguinLiquidNitrogen, Binguin">
         <squareRadius>5</squareRadius>

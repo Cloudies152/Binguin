@@ -12,5 +12,5 @@
   <Binguin_Hediff_LiquidNitrogenFoe.label>Liquid nitrogen frostbite</Binguin_Hediff_LiquidNitrogenFoe.label>
   <Binguin_Hediff_LiquidNitrogenFoe.description>Enemies covered by liquid nitrogen have only 15% Moving capacity and suffer continuous frostbite.</Binguin_Hediff_LiquidNitrogenFoe.description>
   <Binguin_Hediff_FrostChill.label>Frost chill</Binguin_Hediff_FrostChill.label>
-  <Binguin_Hediff_FrostChill.description>Struck by an Everfrost Obelisk's frost pulse; movement capacity is halved.</Binguin_Hediff_FrostChill.description>
+  <Binguin_Hediff_FrostChill.description>Hit by an Everfrost Obelisk's icy tornado; movement capacity is halved for a short time.</Binguin_Hediff_FrostChill.description>
 </LanguageData>

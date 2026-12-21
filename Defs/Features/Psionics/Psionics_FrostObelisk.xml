@@ -47,11 +47,11 @@
     </comps>
   </ThingDef>
 
-  <!-- ============ 霜寒：方尖碑脉冲命中后 3 秒内 Moving ×50% ============ -->
+  <!-- ============ 霜寒：被冰冻龙卷风命中后 2 秒内 Moving ×50% ============ -->
   <HediffDef>
     <defName>Binguin_Hediff_FrostChill</defName>
     <label>霜寒</label>
-    <description>被永冻方尖碑的寒霜脉冲击中，行动能力减半。</description>
+    <description>被永冻方尖碑的冰冻龙卷风命中，短时间内行动能力减半。</description>
     <hediffClass>Binguin.Feature.Psionics.Hediff_BinguinFrostChill, Binguin</hediffClass>
     <isBad>true</isBad>
     <initialSeverity>1</initialSeverity>

@@ -190,6 +190,39 @@ namespace Binguin.Feature.Psionics
     // ==================== 灵能通用 Harmony 补丁方法 ====================
     public static class PsionicsPatches
     {
+        // ★ 性能：PreApplyDamage 是全游戏每一次 pawn 伤害的热路径，def 查一次缓存一次
+        //   （与 Feature/Appearance 滑冰补丁同一口径：bool 标记，不用 null 当哨兵）。
+        private static HediffDef cachedTaijiDef;
+        private static bool taijiDefLookedUp;
+        private static DamageDef cachedTaijiReturnDamage;
+        private static bool taijiReturnLookedUp;
+
+        private static HediffDef TaijiDef
+        {
+            get
+            {
+                if (!taijiDefLookedUp)
+                {
+                    taijiDefLookedUp = true;
+                    cachedTaijiDef = DefDatabase<HediffDef>.GetNamedSilentFail(BinguinPsycastUtility.TaijiHediff);
+                }
+                return cachedTaijiDef;
+            }
+        }
+
+        private static DamageDef TaijiReturnDamageDef
+        {
+            get
+            {
+                if (!taijiReturnLookedUp)
+                {
+                    taijiReturnLookedUp = true;
+                    cachedTaijiReturnDamage = DefDatabase<DamageDef>.GetNamedSilentFail(BinguinPsycastUtility.TaijiReturnDamage);
+                }
+                return cachedTaijiReturnDamage;
+            }
+        }
+
         // ---- 太极：免疫伤害并把伤害返还 ----
         public static bool TaijiPreApplyDamage(Pawn __instance, ref DamageInfo dinfo, out bool absorbed)
         {
@@ -200,7 +233,7 @@ namespace Binguin.Feature.Psionics
                 {
                     return true;
                 }
-                HediffDef taijiDef = DefDatabase<HediffDef>.GetNamedSilentFail(BinguinPsycastUtility.TaijiHediff);
+                HediffDef taijiDef = TaijiDef;
                 if (taijiDef == null || !__instance.health.hediffSet.HasHediff(taijiDef))
                 {
                     return true;
@@ -208,7 +241,7 @@ namespace Binguin.Feature.Psionics
                 // 处于太极状态：完全吸收这次伤害
                 absorbed = true;
                 DamageDef def = dinfo.Def;
-                if (def != null && def.defName == BinguinPsycastUtility.TaijiReturnDamage)
+                if (def != null && def == TaijiReturnDamageDef)
                 {
                     // 返还伤害本身不再被返还，防止两个太极之间无限弹
                     return false;

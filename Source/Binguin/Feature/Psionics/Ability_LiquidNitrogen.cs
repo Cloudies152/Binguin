@@ -246,6 +246,17 @@ namespace Binguin.Feature.Psionics
                 TerrainDef current = map.terrainGrid.TerrainAt(s.cell);
                 if (nit == null || current == nit)
                 {
+                    // ★ 重叠区域：本格还被其它未到期区域覆盖时不能在这里复原——
+                    //   后来创建的区域会跳过“已是液氮”的格子、自己不留记录，
+                    //   若这里直接复原，重叠部分会提前变回普通地形，且没有区域接手复原。
+                    //   正确做法：保持液氮，把复原记录移交给覆盖它的区域（到期时再复原）。
+                    BinguinNitrogenZone other = OtherZoneCovering(z, s.cell);
+                    if (other != null && other.savedTerrain != null && s.terrain != null
+                        && !ZoneHasSaved(other, s.cell))
+                    {
+                        other.savedTerrain.Add(s);
+                        continue;
+                    }
                     if (s.terrain != null)
                     {
                         map.terrainGrid.SetTerrain(s.cell, s.terrain);
@@ -253,6 +264,36 @@ namespace Binguin.Feature.Psionics
                 }
             }
             z.savedTerrain.Clear();
+        }
+
+        /// <summary>除 z 外，还有一个未到期区域覆盖 c？</summary>
+        private BinguinNitrogenZone OtherZoneCovering(BinguinNitrogenZone z, IntVec3 c)
+        {
+            for (int i = 0; i < zones.Count; i++)
+            {
+                BinguinNitrogenZone other = zones[i];
+                if (other == z || other == null)
+                {
+                    continue;
+                }
+                if (InZone(other, c, map))
+                {
+                    return other;
+                }
+            }
+            return null;
+        }
+
+        private static bool ZoneHasSaved(BinguinNitrogenZone z, IntVec3 c)
+        {
+            for (int i = 0; i < z.savedTerrain.Count; i++)
+            {
+                if (z.savedTerrain[i] != null && z.savedTerrain[i].cell == c)
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         private static bool InZone(BinguinNitrogenZone z, IntVec3 c, Map map)

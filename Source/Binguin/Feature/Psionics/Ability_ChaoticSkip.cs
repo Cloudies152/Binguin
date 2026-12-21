@@ -103,7 +103,8 @@ namespace Binguin.Feature.Psionics
             PlaySkipFx(pos, map, effecterTicks);
 
             // 按 2026-12-21 用户要求：和原版 Skip 一样不检查心灵敏感度（心灵失聪也能折跃）
-            bool canSkip = !p.kindDef.skipResistant;
+            // kindDef 可能为空（部分 mod pawn），判空避免 NRE 打断整批折跃
+            bool canSkip = p.kindDef == null || !p.kindDef.skipResistant;
             if (canSkip)
             {
                 try

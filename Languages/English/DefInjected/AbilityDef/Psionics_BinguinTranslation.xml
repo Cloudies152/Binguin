@@ -2,7 +2,7 @@
 <LanguageData>
   <!-- Binguin psionics (2026-12-21) -->
   <Binguin_Psycast_ForceHug.label>Forced Embrace</Binguin_Psycast_ForceHug.label>
-  <Binguin_Psycast_ForceHug.description>Take an enemy within 5 tiles into a tight embrace, preventing them from acting. The embrace lasts up to 15 seconds; when you let go (you can press \"Put down\" to release early), the target is stunned for 5 seconds.\n\nCosts 10% psyfocus and adds 15 neural heat. Warmup 1 second, cooldown 1 hour.</Binguin_Psycast_ForceHug.description>
+  <Binguin_Psycast_ForceHug.description>Take an enemy within 5 tiles into a tight embrace, preventing them from acting. The embrace lasts up to 15 seconds; when you let go (you can press 'Put down' to release early), the target is stunned for 5 seconds.\n\nCosts 10% psyfocus and adds 15 neural heat. Warmup 1 second, cooldown 1 hour.</Binguin_Psycast_ForceHug.description>
   <Binguin_Psycast_ChaoticSkip.label>Chaotic Long-Range Skip</Binguin_Psycast_ChaoticSkip.label>
   <Binguin_Psycast_ChaoticSkip.description>All enemies within the 3x3 area around the target point are randomly skipped out of the map with the vanilla skip effects. Like vanilla Skip, psychically deaf enemies can also be skipped. Enemies that cannot be skipped (e.g. skip-resistant) are removed from the map instead.\n\nCosts 9% psyfocus and adds 15 neural heat. Warmup 0.2 seconds, cooldown 5 seconds.</Binguin_Psycast_ChaoticSkip.description>
   <Binguin_Psycast_Taiji.label>Taiji</Binguin_Psycast_Taiji.label>

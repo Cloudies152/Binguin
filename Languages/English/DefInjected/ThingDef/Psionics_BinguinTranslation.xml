@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Binguin psionics: Frost Obelisk building + icy tornado (2026-12-21) -->
+  <Binguin_FrostObelisk.label>everfrost obelisk</Binguin_FrostObelisk.label>
+  <Binguin_FrostObelisk.description>An obelisk condensed from psychic energy. It releases an icy tornado immediately on landing, then one more every hour, for three in total. It melts away after 3 hours.</Binguin_FrostObelisk.description>
+  <Binguin_IceTornado.label>icy tornado</Binguin_IceTornado.label>
+</LanguageData>

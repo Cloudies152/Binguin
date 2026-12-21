@@ -35,7 +35,10 @@ namespace Binguin.Feature.Psionics
     /// <summary>Harmony 前缀：通过 Hediff_Psylink.TryGiveAbilityOfLevel 接管升级授予。</summary>
     public static class Patch_BinguinPsylinkGrant
     {
-        public static bool Prefix(Hediff_Psylink __instance, int abilityLevel, bool sendLetter)
+        // ★ 原版签名：TryGiveAbilityOfLevel(int abilityLevel, bool sendLetter = true)。
+        //   sendLetter 在原版是可选参数——Harmony 2 要求补丁里对应的参数也必须是可选的，
+        //   否则挂载时直接抛异常 → SafePatch 记失败 → 整条授予补丁静默失效。必须保留默认值。
+        public static bool Prefix(Hediff_Psylink __instance, int abilityLevel, bool sendLetter = true)
         {
             try
             {
@@ -110,6 +113,7 @@ namespace Binguin.Feature.Psionics
                     }
                 }
 
+                // 与原版 TryGiveAbilityOfLevel 一致：即使这次没学到新灵能也要发升级信（信里不带灵能行）
                 if (sendLetter && PawnUtility.ShouldSendNotificationAbout(pawn) && !pawn.IsDuplicate)
                 {
                     string letterLabel = "LetterLabelPsylinkLevelGained".Translate() + ": " + pawn.LabelShortCap;

@@ -127,10 +127,17 @@ namespace Binguin.Feature.Psionics
         {
             cell = center;
             float r2 = radius * radius;
+            // ★ 采样范围必须跟着 radius 走：原来写死 ±10，改 XML 的 radius 后
+            //   radius>10 时外圈永远落不到（<=10 时只是白筛，无行为差异）。
+            int ri = (int)radius;
+            if (ri < 1)
+            {
+                ri = 1;
+            }
             for (int t = 0; t < attempts; t++)
             {
-                int dx = Rand.RangeInclusive(-10, 10);
-                int dz = Rand.RangeInclusive(-10, 10);
+                int dx = Rand.RangeInclusive(-ri, ri);
+                int dz = Rand.RangeInclusive(-ri, ri);
                 if (dx * dx + dz * dz > r2)
                 {
                     continue;

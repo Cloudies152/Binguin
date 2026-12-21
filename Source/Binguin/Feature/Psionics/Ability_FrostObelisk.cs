@@ -55,29 +55,36 @@ namespace Binguin.Feature.Psionics
             {
                 return false;
             }
-            // 2×2 占地：目标格是左下角；四格都要在地图内、不是不可通行地形/水
-            for (int dx = 0; dx <= 1; dx++)
+            // 占地检查与 Apply 的生成矩形保持同一来源（按建筑 def.size，当前 2×2，目标格为左下角）：
+            // 四格都要在地图内、不是水/无地形。
+            foreach (IntVec3 c in FootprintRect(target.Cell))
             {
-                for (int dz = 0; dz <= 1; dz++)
+                if (!c.InBounds(map))
                 {
-                    IntVec3 c = new IntVec3(target.Cell.x + dx, 0, target.Cell.z + dz);
-                    if (!c.InBounds(map))
+                    return false;
+                }
+                TerrainDef terrain = c.GetTerrain(map);
+                if (terrain == null || terrain.IsWater)
+                {
+                    if (throwMessages)
                     {
-                        return false;
+                        Messages.Message("Binguin_FrostObelisk_BadCell".Translate(), caster, MessageTypeDefOf.RejectInput, false);
                     }
-                    TerrainDef terrain = c.GetTerrain(map);
-                    if (terrain == null || terrain.IsWater)
-                    {
-                        if (throwMessages)
-                        {
-                            Messages.Message("Binguin_FrostObelisk_BadCell".Translate(), caster, MessageTypeDefOf.RejectInput, false);
-                        }
-                        BinguinLogUtility.Log("永冻方尖碑目标格无效（水/无地形）：" + c, severity: 1, isDebug: false);
-                        return false;
-                    }
+                    BinguinLogUtility.Log("永冻方尖碑目标格无效（水/无地形）：" + c, severity: 1, isDebug: false);
+                    return false;
                 }
             }
             return base.Valid(target, throwMessages);
+        }
+
+        /// <summary>方尖碑占地矩形：目标格为左下角，尺寸取建筑 ThingDef.size（缺省按 2×2）。</summary>
+        private CellRect FootprintRect(IntVec3 origin)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(Props.buildingDefName);
+            IntVec2 size = (def != null && def.size.x > 0 && def.size.z > 0)
+                ? def.size
+                : new IntVec2(2, 2);
+            return GenAdj.OccupiedRect(origin, Rot4.North, size);
         }
 
         public override bool CanApplyOn(LocalTargetInfo target, LocalTargetInfo dest)
@@ -103,7 +110,8 @@ namespace Binguin.Feature.Psionics
                     return;
                 }
                 IntVec3 origin = target.Cell;
-                CellRect rect = GenAdj.OccupiedRect(origin, Rot4.North, def.size);
+                // 与 Valid 使用同一占地矩形，避免校验格与实际生成格不一致
+                CellRect rect = FootprintRect(origin);
 
                 // ★ 落地时摧毁下方建筑（先摧毁再生成）
                 int destroyed = DestroyBuildingsInRect(rect, map, def);
@@ -336,7 +344,7 @@ namespace Binguin.Feature.Psionics
     //   · 伤害类型改为冻伤，并附加「霜寒」减速
     //   · 不伤害施法者同阵营的物体
     //   · 半径：近 2.6（原版 4.2），远 5.5（原版 10）
-    //   · 持续 1500 tick（25 秒）；移动 1.6 格/秒，向最近敌人转向
+    //   · 持续 3600 tick（60 秒；2026-12-21 用户要求加长，原 1500 太短打不到人）；移动 1.6 格/秒，向最近敌人转向
     public class IceTornado_Binguin : ThingWithComps
     {
         private Vector2 realPosition;
@@ -367,7 +375,7 @@ namespace Binguin.Feature.Psionics
         private const float ThreeDimensionalEffectStrength = 4f;
         private const int FadeInTicks = 60;
         private const int FadeOutTicks = 60;
-        private const int DurationTicks = 1500;
+        private const int DurationTicks = 3600; // 1500→3600 tick（60 秒），能追到更远的敌人
         private const int ChillTicksOnHit = 120;
 
         private static readonly FloatRange PartsDistanceFromCenter = new FloatRange(0.5f, 5f);
@@ -420,6 +428,7 @@ namespace Binguin.Feature.Psionics
             {
                 return;
             }
+            base.Tick(); // 与原版 Tornado 一致，驱动 ThingWithComps 的组件逻辑
             if (sustainer != null)
             {
                 sustainer.Maintain();
@@ -689,6 +698,9 @@ namespace Binguin.Feature.Psionics
                 h = (Hediff_BinguinFrostChill)HediffMaker.MakeHediff(def, p, null);
                 p.health.AddHediff(h);
             }
+            // 同时刷新 Severity：旧 hediff 若恰在“到期移除”的同一 tick 被再次命中，
+            // 只续 ticksLeft 不续 Severity 会被原版按 Severity<=min 直接移除，霜寒丢失。
+            h.Severity = def.maxSeverity > 0f ? def.maxSeverity : 1f;
             h.SetTicksLeft(ChillTicksOnHit);
         }
     }
