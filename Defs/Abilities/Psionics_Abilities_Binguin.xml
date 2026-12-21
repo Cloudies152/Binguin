@@ -199,7 +199,7 @@
   <AbilityDef ParentName="PsycastBase" MayRequire="Ludeon.RimWorld.Royalty">
     <defName>Binguin_Psycast_FrostObelisk</defName>
     <label>永冻方尖碑</label>
-    <description>在 31 格内的目标位置降下一座 2×2 的永冻方尖碑（落地时摧毁下方建筑），持续 3 小时。落地立即释放一次冰冻龙卷风，之后每小时一次，共 3 次；龙卷风会朝敌人方向移动，卷击沿途单位并造成冻伤与霜寒。方尖碑有 900 点耐久，可被敌人摧毁。\n\n消耗 50% 精神力，增加 50 心灵熵。瞄准 3 秒，冷却 3 天。</description>
+    <description>在 31 格内的目标位置降下一座 2×2 的永冻方尖碑（落地时摧毁下方建筑），持续 3 小时。落地立即释放一次冰冻龙卷风，之后每小时一次，共 3 次；龙卷风会朝敌人方向移动，卷击沿途单位并造成冻伤与霜寒。方尖碑有 900 点耐久，可被敌人摧毁。\n\n消耗 40% 精神力，增加 50 心灵熵。瞄准 3 秒，冷却 1 天。</description>
     <level>6</level>
     <iconPath>UI/Abilities/Binguin_FrostObelisk</iconPath>
     <writeCombatLog>true</writeCombatLog>
@@ -207,7 +207,7 @@
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <statBases>
       <Ability_EntropyGain>50</Ability_EntropyGain>
-      <Ability_PsyfocusCost>0.50</Ability_PsyfocusCost>
+      <Ability_PsyfocusCost>0.40</Ability_PsyfocusCost>
     </statBases>
     <verbProperties>
       <warmupTime>3</warmupTime>
@@ -222,7 +222,7 @@
         <mapObjectTargetsMustBeAutoAttackable>false</mapObjectTargetsMustBeAutoAttackable>
       </targetParams>
     </verbProperties>
-    <cooldownTicksRange>180000~180000</cooldownTicksRange>
+    <cooldownTicksRange>60000~60000</cooldownTicksRange>
     <comps>
       <li Class="Binguin.Feature.Psionics.CompProperties_BinguinFrostObeliskAbility, Binguin">
         <buildingDefName>Binguin_FrostObelisk</buildingDefName>
