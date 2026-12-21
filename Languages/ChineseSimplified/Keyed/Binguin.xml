@@ -737,4 +737,5 @@
   <Binguin_ForceHug_Mote>拥抱！</Binguin_ForceHug_Mote>
   <Binguin_FrostObelisk_BadCell>这里不能放置永冻方尖碑。</Binguin_FrostObelisk_BadCell>
   <Binguin_FrostObelisk_Inspect>剩余时间：{0} 小时</Binguin_FrostObelisk_Inspect>
+  <Binguin_FrostObelisk_Tornadoes>冰冻龙卷风：{0}/{1}</Binguin_FrostObelisk_Tornadoes>
 </LanguageData>

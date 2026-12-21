@@ -736,4 +736,5 @@ The ultimate creation of the Frostspeaker: an eight-barrel laser gatling. Once i
   <Binguin_ForceHug_Mote>Embrace!</Binguin_ForceHug_Mote>
   <Binguin_FrostObelisk_BadCell>An Everfrost Obelisk cannot be placed here.</Binguin_FrostObelisk_BadCell>
   <Binguin_FrostObelisk_Inspect>Time left: {0} hours</Binguin_FrostObelisk_Inspect>
+  <Binguin_FrostObelisk_Tornadoes>Icy tornadoes released: {0}/{1}</Binguin_FrostObelisk_Tornadoes>
 </LanguageData>

@@ -10,14 +10,14 @@
   <ThingDef ParentName="BuildingBase">
     <defName>Binguin_FrostObelisk</defName>
     <label>永冻方尖碑</label>
-    <description>灵能凝结而成的方尖碑。每秒向周围释放寒霜脉冲，6 小时后自行融化。</description>
+    <description>灵能凝结而成的方尖碑。落地时立即释放一次冰冻龙卷风，之后每小时一次，共 3 次；3 小时后自行融化。</description>
     <thingClass>Building</thingClass>
     <tickerType>Normal</tickerType>
-    <size>(1,1)</size>
+    <size>(2,2)</size>
     <graphicData>
       <texPath>Things/Building/Binguin/FrostObelisk</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(1.15,1.45)</drawSize>
+      <drawSize>(2.3,2.6)</drawSize>
       <shadowData>
         <volume>(0.8, 0.3, 0.8)</volume>
       </shadowData>
@@ -29,7 +29,7 @@
     <canOverlapZones>false</canOverlapZones>
     <rotatable>false</rotatable>
     <statBases>
-      <MaxHitPoints>800</MaxHitPoints>
+      <MaxHitPoints>900</MaxHitPoints>
       <Flammability>0</Flammability>
       <Mass>30</Mass>
       <Beauty>8</Beauty>
@@ -39,11 +39,10 @@
     </building>
     <comps>
       <li Class="Binguin.Feature.Psionics.CompProperties_BinguinFrostObelisk, Binguin">
-        <lifetimeTicks>15000</lifetimeTicks>
-        <pulseIntervalTicks>60</pulseIntervalTicks>
-        <pulseRadius>8</pulseRadius>
-        <damagePerPulse>8</damagePerPulse>
-        <chillTicks>180</chillTicks>
+        <lifetimeTicks>7500</lifetimeTicks>
+        <tornadoIntervalTicks>2500</tornadoIntervalTicks>
+        <tornadoCount>3</tornadoCount>
+        <tornadoDefName>Binguin_IceTornado</tornadoDefName>
       </li>
     </comps>
   </ThingDef>
@@ -71,5 +70,21 @@
       </li>
     </stages>
   </HediffDef>
+
+
+  <!-- ============ 冰冻龙卷风（方尖碑召唤物；参考原版 Tornado，但更小且追敌） ============ -->
+  <ThingDef ParentName="EtherealThingBase">
+    <defName>Binguin_IceTornado</defName>
+    <label>冰冻龙卷风</label>
+    <thingClass>Binguin.Feature.Psionics.IceTornado_Binguin, Binguin</thingClass>
+    <tickerType>Normal</tickerType>
+    <drawerType>RealtimeOnly</drawerType>
+    <drawOffscreen>true</drawOffscreen>
+    <seeThroughFog>true</seeThroughFog>
+    <alwaysFlee>true</alwaysFlee>
+    <comps>
+      <li Class="CompProperties_WindSource" />
+    </comps>
+  </ThingDef>
 
 </Defs>

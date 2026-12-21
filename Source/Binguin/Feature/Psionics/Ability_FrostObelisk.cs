@@ -1,21 +1,25 @@
 // ============================================================================
-// 6 级灵能「永冻方尖碑」（2026-12-21 用户要求：建筑类型的技能）
+// 6 级灵能「永冻方尖碑」（2026-12-21，建筑类技能）v2
 //
-//   31 格内的目标位置召唤一座 1×1 的永冻方尖碑建筑：
-//     · 持续 6 小时（15000 tick），到期自行融化消失
-//     · 每秒（60 tick）对半径 8 格内所有敌对单位释放一次寒霜脉冲：
-//         8 点冻伤（DamageDefOf.Frostbite）
-//         并挂上「霜寒」hediff 3 秒：Moving 行动能力 ×50%
-//     · 方尖碑有 800 耐久，可被敌人摧毁
-//     · 方尖碑的阵营 = 施法者阵营（脉冲只打其敌对者）
-//   · 数值：50% 精神力、50 心灵熵、瞄准 3 秒、冷却 3 天（XML 里）
-//   · 第 6 级原先的「绝对零度」已按用户反馈移除，改为本建筑技能。
+//   2026-12-21 用户追加要求：
+//     · 2×2 建筑、耐久 900、持续 3 小时（7500 tick）
+//     · 落地时摧毁下方建筑
+//     · 落地立即释放一次「冰冻龙卷风」，之后每小时一次，共 3 次
+//       （age = 0 / 2500 / 5000 tick）
+//     · 冰冻龙卷风参考原版靶向飓风（TornadoGenerator → Tornado），但更小，
+//       并且会朝敌人方向移动
+//
+//   · 能力：50% 精神力、50 心灵熵、瞄准 3 秒、冷却 3 天、射程 31.9
+//   · 方尖碑：800→900 HP（XML），Faction = 施法者阵营
+//   · 冰冻龙卷风 IceTornado_Binguin：见本文件后半
 // ============================================================================
 
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 using RimWorld;
 using Verse;
+using Verse.Sound;
 
 using Binguin.Helper;
 
@@ -46,18 +50,32 @@ namespace Binguin.Feature.Psionics
             {
                 return false;
             }
-            IntVec3 cell = target.Cell;
-            if (!target.IsValid || !cell.InBounds(caster.Map))
+            Map map = caster.Map;
+            if (!target.IsValid || !target.Cell.InBounds(map))
             {
                 return false;
             }
-            if (!cell.Standable(caster.Map) || cell.GetEdifice(caster.Map) != null || cell.GetFirstPawn(caster.Map) != null)
+            // 2×2 占地：目标格是左下角；四格都要在地图内、不是不可通行地形/水
+            for (int dx = 0; dx <= 1; dx++)
             {
-                if (throwMessages)
+                for (int dz = 0; dz <= 1; dz++)
                 {
-                    Messages.Message("Binguin_FrostObelisk_BadCell".Translate(), caster, MessageTypeDefOf.RejectInput, false);
+                    IntVec3 c = new IntVec3(target.Cell.x + dx, 0, target.Cell.z + dz);
+                    if (!c.InBounds(map))
+                    {
+                        return false;
+                    }
+                    TerrainDef terrain = c.GetTerrain(map);
+                    if (terrain == null || terrain.IsWater)
+                    {
+                        if (throwMessages)
+                        {
+                            Messages.Message("Binguin_FrostObelisk_BadCell".Translate(), caster, MessageTypeDefOf.RejectInput, false);
+                        }
+                        BinguinLogUtility.Log("永冻方尖碑目标格无效（水/无地形）：" + c, severity: 1, isDebug: false);
+                        return false;
+                    }
                 }
-                return false;
             }
             return base.Valid(target, throwMessages);
         }
@@ -84,13 +102,19 @@ namespace Binguin.Feature.Psionics
                     BinguinLogUtility.Log("永冻方尖碑：找不到建筑 ThingDef " + Props.buildingDefName, severity: 1, isDebug: false);
                     return;
                 }
+                IntVec3 origin = target.Cell;
+                CellRect rect = GenAdj.OccupiedRect(origin, Rot4.North, def.size);
+
+                // ★ 落地时摧毁下方建筑（先摧毁再生成）
+                int destroyed = DestroyBuildingsInRect(rect, map, def);
+
                 Building obelisk = ThingMaker.MakeThing(def, null) as Building;
                 if (obelisk == null)
                 {
                     BinguinLogUtility.Log("永冻方尖碑：建筑 def 不是 Building", severity: 1, isDebug: false);
                     return;
                 }
-                GenSpawn.Spawn(obelisk, target.Cell, map, Rot4.North);
+                GenSpawn.Spawn(obelisk, origin, map, Rot4.North);
                 if (caster.Faction != null)
                 {
                     obelisk.SetFaction(caster.Faction);
@@ -98,25 +122,66 @@ namespace Binguin.Feature.Psionics
                 FleckDef fleck = DefDatabase<FleckDef>.GetNamedSilentFail("Binguin_IceDust");
                 if (fleck != null)
                 {
-                    FleckMaker.Static(target.Cell, map, fleck, 2.5f);
+                    FleckMaker.Static(origin, map, fleck, 2.5f);
                 }
-                BinguinLogUtility.Log("永冻方尖碑：在 " + target.Cell + " 召唤成功");
+                BinguinLogUtility.Log("永冻方尖碑：在 " + origin + " 召唤成功（摧毁下方建筑 " + destroyed + " 个）");
             }
             catch (Exception e)
             {
                 BinguinLogUtility.Log("永冻方尖碑施放异常：" + e.Message, severity: 2, isDebug: false);
             }
         }
+
+        private static int DestroyBuildingsInRect(CellRect rect, Map map, ThingDef obeliskDef)
+        {
+            int destroyed = 0;
+            List<Thing> tmp = new List<Thing>();
+            foreach (IntVec3 c in rect)
+            {
+                if (!c.InBounds(map))
+                {
+                    continue;
+                }
+                tmp.Clear();
+                tmp.AddRange(c.GetThingList(map));
+                for (int i = 0; i < tmp.Count; i++)
+                {
+                    Thing t = tmp[i];
+                    if (t == null || t.Destroyed)
+                    {
+                        continue;
+                    }
+                    if (t.def == obeliskDef)
+                    {
+                        continue; // 不摧毁同类（比如自己）
+                    }
+                    // 只摧毁「建筑」类：Building 或 edifices（墙、门等）
+                    if (!(t is Building) && t.def.category != ThingCategory.Building)
+                    {
+                        continue;
+                    }
+                    try
+                    {
+                        t.Destroy(DestroyMode.KillFinalize);
+                        destroyed++;
+                    }
+                    catch (Exception e)
+                    {
+                        BinguinLogUtility.Log("永冻方尖碑摧毁下方建筑异常：" + e.Message, severity: 1, isDebug: false);
+                    }
+                }
+            }
+            return destroyed;
+        }
     }
 
-    // ==================== 方尖碑建筑组件：寿命 + 每秒寒霜脉冲 ====================
+    // ==================== 方尖碑建筑组件：寿命 + 召唤冰冻龙卷风 ====================
     public class CompProperties_BinguinFrostObelisk : CompProperties
     {
-        public int lifetimeTicks = 15000;      // 6 小时
-        public int pulseIntervalTicks = 60;    // 每秒一次
-        public float pulseRadius = 8f;
-        public float damagePerPulse = 8f;      // 冻伤
-        public int chillTicks = 180;           // 霜寒减速 3 秒
+        public int lifetimeTicks = 7500;          // 3 小时
+        public int tornadoIntervalTicks = 2500;   // 每小时一次（1 小时 = 2500 tick）
+        public int tornadoCount = 3;              // 落地那次 + 之后两次 = 共 3 次
+        public string tornadoDefName = "Binguin_IceTornado";
 
         public CompProperties_BinguinFrostObelisk()
         {
@@ -127,7 +192,7 @@ namespace Binguin.Feature.Psionics
     public class CompBinguinFrostObelisk : ThingComp
     {
         private int ageTicks;
-        private int ticksSincePulse;
+        private int tornadosSpawned;
 
         public CompProperties_BinguinFrostObelisk Props
         {
@@ -147,64 +212,50 @@ namespace Binguin.Feature.Psionics
                 return;
             }
             ageTicks++;
-            ticksSincePulse++;
+            // 到点召唤：落地（age≈1）→ 之后每 tornadoIntervalTicks 一次，共 tornadoCount 次
+            while (tornadosSpawned < Props.tornadoCount
+                && ageTicks >= tornadosSpawned * Props.tornadoIntervalTicks + 1)
+            {
+                SpawnTornado();
+                tornadosSpawned++;
+            }
             if (ageTicks >= Props.lifetimeTicks)
             {
                 Melt();
-                return;
-            }
-            if (ticksSincePulse >= Props.pulseIntervalTicks)
-            {
-                ticksSincePulse = 0;
-                Pulse();
             }
         }
 
-        private void Pulse()
+        private void SpawnTornado()
         {
             try
             {
                 Map map = parent.Map;
-                Faction faction = parent.Faction;
-                if (map == null || faction == null)
+                if (map == null)
                 {
                     return;
                 }
-                IntVec3 center = parent.Position;
-                IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
-                HediffDef chillDef = DefDatabase<HediffDef>.GetNamedSilentFail("Binguin_Hediff_FrostChill");
-                FleckDef fleck = DefDatabase<FleckDef>.GetNamedSilentFail("Binguin_IceDust");
-                for (int i = 0; i < all.Count; i++)
+                ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(Props.tornadoDefName);
+                if (td == null)
                 {
-                    Pawn p = all[i];
-                    if (p == null || p.Dead || !p.Spawned || p.Faction == null)
-                    {
-                        continue;
-                    }
-                    if (!p.HostileTo(faction) || !p.Position.InHorDistOf(center, Props.pulseRadius))
-                    {
-                        continue;
-                    }
-                    p.TakeDamage(new DamageInfo(DamageDefOf.Frostbite, Props.damagePerPulse, 0f, -1f, parent, null, null));
-                    if (!p.Dead && p.Spawned && chillDef != null)
-                    {
-                        Hediff_BinguinFrostChill h = p.health.hediffSet.GetFirstHediffOfDef(chillDef) as Hediff_BinguinFrostChill;
-                        if (h == null)
-                        {
-                            h = (Hediff_BinguinFrostChill)HediffMaker.MakeHediff(chillDef, p, null);
-                            p.health.AddHediff(h);
-                        }
-                        h.SetTicksLeft(Props.chillTicks);
-                    }
-                    if (fleck != null)
-                    {
-                        FleckMaker.Static(p.Position, map, fleck, 0.8f);
-                    }
+                    BinguinLogUtility.Log("永冻方尖碑：找不到龙卷风 ThingDef " + Props.tornadoDefName, severity: 1, isDebug: false);
+                    return;
                 }
+                IntVec3 cell = CellFinder.RandomClosewalkCellNear(parent.Position, map, 4);
+                if (!cell.InBounds(map))
+                {
+                    cell = parent.Position;
+                }
+                Thing tornado = ThingMaker.MakeThing(td, null);
+                GenSpawn.Spawn(tornado, cell, map, Rot4.North);
+                if (parent.Faction != null)
+                {
+                    tornado.SetFaction(parent.Faction);
+                }
+                BinguinLogUtility.Log("永冻方尖碑：在 " + cell + " 释放冰冻龙卷风（第 " + (tornadosSpawned + 1) + " 次）");
             }
             catch (Exception e)
             {
-                BinguinLogUtility.Log("永冻方尖碑脉冲异常：" + e.Message, severity: 1, isDebug: false);
+                BinguinLogUtility.Log("永冻方尖碑释放龙卷风异常：" + e.Message, severity: 1, isDebug: false);
             }
         }
 
@@ -233,7 +284,7 @@ namespace Binguin.Feature.Psionics
         {
             base.PostExposeData();
             Scribe_Values.Look<int>(ref ageTicks, "binguinObeliskAgeTicks", 0, false);
-            Scribe_Values.Look<int>(ref ticksSincePulse, "binguinObeliskTicksSincePulse", 0, false);
+            Scribe_Values.Look<int>(ref tornadosSpawned, "binguinObeliskTornadosSpawned", 0, false);
         }
 
         public override string CompInspectStringExtra()
@@ -243,11 +294,12 @@ namespace Binguin.Feature.Psionics
             {
                 left = 0;
             }
-            return "Binguin_FrostObelisk_Inspect".Translate((left / 2500f).ToString("0.0"));
+            return "Binguin_FrostObelisk_Inspect".Translate((left / 2500f).ToString("0.0"))
+                + "\n" + "Binguin_FrostObelisk_Tornadoes".Translate(tornadosSpawned, Props.tornadoCount);
         }
     }
 
-    // ==================== 霜寒 Hediff：脉冲命中后 3 秒内 Moving ×50% ====================
+    // ==================== 霜寒 Hediff：被冰冻龙卷风命中后 Moving ×50% ====================
     public class Hediff_BinguinFrostChill : HediffWithComps
     {
         private int ticksLeft = 180;
@@ -274,6 +326,370 @@ namespace Binguin.Feature.Psionics
         {
             base.ExposeData();
             Scribe_Values.Look<int>(ref ticksLeft, "binguinFrostChillTicksLeft", 0, false);
+        }
+    }
+
+    // ==================== 冰冻龙卷风 ====================
+    // 参考原版 Tornado（靶向飓风 TornadoGenerator 的产物）的结构，
+    // 但半径更小、持续时间更短，且会朝最近的敌人移动。
+    // 关键差异：
+    //   · 伤害类型改为冻伤，并附加「霜寒」减速
+    //   · 不伤害施法者同阵营的物体
+    //   · 半径：近 2.6（原版 4.2），远 5.5（原版 10）
+    //   · 持续 1500 tick（25 秒）；移动 1.6 格/秒，向最近敌人转向
+    public class IceTornado_Binguin : ThingWithComps
+    {
+        private Vector2 realPosition;
+        private float direction;
+        private int spawnTick;
+        private int leftFadeOutTicks = -1;
+        private int ticksLeftToDisappear = -1;
+        private Sustainer sustainer;
+
+        private static MaterialPropertyBlock matPropertyBlock = new MaterialPropertyBlock();
+        private static readonly Material TornadoMaterial = MaterialPool.MatFrom("Things/Ethereal/Tornado",
+            ShaderDatabase.Transparent, MapMaterialRenderQueues.Tornado);
+
+        private const float Wind = 5f;
+        private const int CloseDamageIntervalTicks = 15;
+        private const float FarDamageMTBTicks = 15f;
+        private const float CloseDamageRadius = 2.6f;
+        private const float FarDamageRadius = 5.5f;
+        private const float BaseDamage = 12f; // 原版 30，缩小
+        private const float DownedPawnDamageFactor = 0.2f;
+        private const float AnimalPawnDamageFactor = 0.75f;
+        private const float BuildingDamageFactor = 0.8f;
+        private const float PlantDamageFactor = 1.7f;
+        private const float ItemDamageFactor = 0.68f;
+        private const float CellsPerSecond = 1.6f;
+        private const float DirectionTurnDegreesPerTick = 2.5f;
+        private const float TornadoAnimationSpeed = 25f;
+        private const float ThreeDimensionalEffectStrength = 4f;
+        private const int FadeInTicks = 60;
+        private const int FadeOutTicks = 60;
+        private const int DurationTicks = 1500;
+        private const int ChillTicksOnHit = 120;
+
+        private static readonly FloatRange PartsDistanceFromCenter = new FloatRange(0.5f, 5f);
+        private static readonly float ZOffsetBias = -4f * PartsDistanceFromCenter.min;
+        private static List<Thing> tmpThings = new List<Thing>();
+
+        private float FadeInOutFactor
+        {
+            get
+            {
+                float a = Mathf.Clamp01((float)(Find.TickManager.TicksGame - spawnTick) / FadeInTicks);
+                float b = leftFadeOutTicks < 0 ? 1f : Mathf.Min((float)leftFadeOutTicks / FadeOutTicks, 1f);
+                return Mathf.Min(a, b);
+            }
+        }
+
+        public override Vector2 DrawSize
+        {
+            get { return new Vector2(24f, 54f); }
+        }
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look<Vector2>(ref realPosition, "realPosition", default(Vector2), false);
+            Scribe_Values.Look<float>(ref direction, "direction", 0f, false);
+            Scribe_Values.Look<int>(ref spawnTick, "spawnTick", 0, false);
+            Scribe_Values.Look<int>(ref leftFadeOutTicks, "leftFadeOutTicks", 0, false);
+            Scribe_Values.Look<int>(ref ticksLeftToDisappear, "ticksLeftToDisappear", 0, false);
+        }
+
+        public override void SpawnSetup(Map map, bool respawningAfterLoad)
+        {
+            base.SpawnSetup(map, respawningAfterLoad);
+            if (!respawningAfterLoad)
+            {
+                Vector3 vector = Position.ToVector3Shifted();
+                realPosition = new Vector2(vector.x, vector.z);
+                direction = Rand.Range(0f, 360f);
+                spawnTick = Find.TickManager.TicksGame;
+                leftFadeOutTicks = -1;
+                ticksLeftToDisappear = DurationTicks;
+            }
+            CreateSustainer();
+        }
+
+        protected override void Tick()
+        {
+            if (!Spawned)
+            {
+                return;
+            }
+            if (sustainer != null)
+            {
+                sustainer.Maintain();
+                sustainer.info.volumeFactor = FadeInOutFactor;
+            }
+            CompWindSource wind = GetComp<CompWindSource>();
+            if (wind != null)
+            {
+                wind.wind = Wind * FadeInOutFactor;
+            }
+            if (leftFadeOutTicks > 0)
+            {
+                leftFadeOutTicks--;
+                if (leftFadeOutTicks == 0)
+                {
+                    Destroy();
+                }
+                return;
+            }
+            UpdateDirection();
+            realPosition = realPosition.Moved(direction, CellsPerSecond / 60f);
+            IntVec3 intVec = new Vector3(realPosition.x, 0f, realPosition.y).ToIntVec3();
+            if (intVec.InBounds(Map))
+            {
+                Position = intVec;
+                if (this.IsHashIntervalTick(CloseDamageIntervalTicks))
+                {
+                    DamageCloseThings();
+                }
+                if (Rand.MTBEventOccurs(FarDamageMTBTicks, 1f, 1f))
+                {
+                    DamageFarThings();
+                }
+                if (ticksLeftToDisappear > 0)
+                {
+                    ticksLeftToDisappear--;
+                    if (ticksLeftToDisappear == 0)
+                    {
+                        leftFadeOutTicks = FadeOutTicks;
+                    }
+                }
+                if (this.IsHashIntervalTick(4) && !CellImmuneToDamage(Position))
+                {
+                    float num = Rand.Range(0.6f, 1f);
+                    Vector3 vector = new Vector3(realPosition.x, 0f, realPosition.y);
+                    vector.y = AltitudeLayer.MoteOverhead.AltitudeFor();
+                    FleckMaker.ThrowTornadoDustPuff(vector + Vector3Utility.RandomHorizontalOffset(1.5f),
+                        Map, Rand.Range(1f, 2f), new Color(num, num, num));
+                }
+            }
+            else
+            {
+                leftFadeOutTicks = FadeOutTicks;
+            }
+        }
+
+        // 朝最近的敌人转向
+        private void UpdateDirection()
+        {
+            if (Map == null || Faction == null)
+            {
+                return;
+            }
+            Pawn best = null;
+            float bestDist = float.MaxValue;
+            IReadOnlyList<Pawn> all = Map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Pawn p = all[i];
+                if (p == null || !p.Spawned || p.Dead || p.Faction == null)
+                {
+                    continue;
+                }
+                if (!p.HostileTo(Faction))
+                {
+                    continue;
+                }
+                float d = p.Position.DistanceToSquared(Position);
+                if (d < bestDist)
+                {
+                    bestDist = d;
+                    best = p;
+                }
+            }
+            if (best == null)
+            {
+                return;
+            }
+            Vector3 target = best.Position.ToVector3Shifted();
+            float targetAngle = Mathf.Atan2(target.x - realPosition.x, target.z - realPosition.y) * Mathf.Rad2Deg;
+            direction = Mathf.MoveTowardsAngle(direction, targetAngle, DirectionTurnDegreesPerTick);
+        }
+
+        protected override void DrawAt(Vector3 drawLoc, bool flip = false)
+        {
+            Rand.PushState();
+            Rand.Seed = thingIDNumber;
+            for (int i = 0; i < 110; i++)
+            {
+                DrawTornadoPart(PartsDistanceFromCenter.RandomInRange, Rand.Range(0f, 360f),
+                    Rand.Range(0.9f, 1.1f), Rand.Range(0.52f, 0.88f));
+            }
+            Rand.PopState();
+        }
+
+        private void DrawTornadoPart(float distanceFromCenter, float initialAngle, float speedMultiplier, float colorMultiplier)
+        {
+            int ticksGame = Find.TickManager.TicksGame;
+            float num = 1f / distanceFromCenter;
+            float num2 = TornadoAnimationSpeed * speedMultiplier * num;
+            float num3 = (initialAngle + (float)ticksGame * num2) % 360f;
+            Vector2 vector = realPosition.Moved(num3, AdjustedDistanceFromCenter(distanceFromCenter));
+            vector.y += distanceFromCenter * ThreeDimensionalEffectStrength;
+            vector.y += ZOffsetBias;
+            Vector3 vector2 = new Vector3(vector.x, AltitudeLayer.Weather.AltitudeFor() + 0.03658537f * Rand.Range(0f, 1f), vector.y);
+            float num4 = distanceFromCenter * 2f;
+            float num5 = 1f;
+            if (num3 > 270f)
+            {
+                num5 = GenMath.LerpDouble(270f, 360f, 0f, 1f, num3);
+            }
+            else if (num3 > 180f)
+            {
+                num5 = GenMath.LerpDouble(180f, 270f, 1f, 0f, num3);
+            }
+            float num6 = Mathf.Min(distanceFromCenter / (PartsDistanceFromCenter.max + 2f), 1f);
+            float num7 = Mathf.InverseLerp(0.18f, 0.4f, num6);
+            Vector3 vector3 = new Vector3(Mathf.Sin((float)ticksGame / 1000f + (float)(thingIDNumber * 10)) * 2f, 0f, 0f);
+            Vector3 pos = vector2 + vector3 * num7;
+            float a = Mathf.Max(1f - num6, 0f) * num5 * FadeInOutFactor;
+            // 冰蓝色调
+            Color value = new Color(colorMultiplier * 0.7f, colorMultiplier * 0.9f, colorMultiplier, a);
+            matPropertyBlock.SetColor(ShaderPropertyIDs.Color, value);
+            Matrix4x4 matrix = Matrix4x4.TRS(pos, Quaternion.Euler(0f, num3, 0f), new Vector3(num4, 1f, num4));
+            Graphics.DrawMesh(MeshPool.plane10, matrix, TornadoMaterial, 0, null, 0, matPropertyBlock);
+        }
+
+        private float AdjustedDistanceFromCenter(float distanceFromCenter)
+        {
+            float num = Mathf.Min(distanceFromCenter / 4f, 1f);
+            num *= num;
+            return distanceFromCenter * num;
+        }
+
+        private void CreateSustainer()
+        {
+            LongEventHandler.ExecuteWhenFinished(delegate
+            {
+                SoundDef tornado = SoundDefOf.Tornado;
+                sustainer = tornado.TrySpawnSustainer(SoundInfo.InMap(this, MaintenanceType.PerTick));
+                if (sustainer != null)
+                {
+                    sustainer.info.volumeFactor = FadeInOutFactor;
+                }
+            });
+        }
+
+        private void DamageCloseThings()
+        {
+            int num = GenRadial.NumCellsInRadius(CloseDamageRadius);
+            for (int i = 0; i < num; i++)
+            {
+                IntVec3 intVec = Position + GenRadial.RadialPattern[i];
+                if (intVec.InBounds(Map) && !CellImmuneToDamage(intVec))
+                {
+                    Pawn firstPawn = intVec.GetFirstPawn(Map);
+                    if (firstPawn == null || !firstPawn.Downed || !Rand.Bool)
+                    {
+                        float damageFactor = GenMath.LerpDouble(0f, CloseDamageRadius, 1f, 0.2f, intVec.DistanceTo(Position));
+                        DoDamage(intVec, damageFactor);
+                    }
+                }
+            }
+        }
+
+        private void DamageFarThings()
+        {
+            IntVec3 c = GenRadial.RadialCellsAround(Position, FarDamageRadius, true).RandomElement();
+            if (c.InBounds(Map) && !CellImmuneToDamage(c))
+            {
+                DoDamage(c, 0.5f);
+            }
+        }
+
+        private bool CellImmuneToDamage(IntVec3 c)
+        {
+            if (c.Roofed(Map) && c.GetRoof(Map).isThickRoof)
+            {
+                return true;
+            }
+            Building edifice = c.GetEdifice(Map);
+            if (edifice != null && edifice.def.category == ThingCategory.Building
+                && (edifice.def.building.isNaturalRock || (edifice.def == ThingDefOf.Wall && edifice.Faction == null)))
+            {
+                return true;
+            }
+            return false;
+        }
+
+        private void DoDamage(IntVec3 c, float damageFactor)
+        {
+            tmpThings.Clear();
+            tmpThings.AddRange(c.GetThingList(Map));
+            Vector3 vector = c.ToVector3Shifted();
+            float angle = 0f - Vector2Utility.AngleTo(b: new Vector2(vector.x, vector.z), a: realPosition) + 180f;
+            for (int i = 0; i < tmpThings.Count; i++)
+            {
+                Thing t = tmpThings[i];
+                if (t == null || t.Destroyed || t is IceTornado_Binguin)
+                {
+                    continue;
+                }
+                if (Faction != null && t.Faction == Faction)
+                {
+                    continue; // 不伤施法者同阵营
+                }
+                float factor = damageFactor;
+                switch (t.def.category)
+                {
+                    case ThingCategory.Pawn:
+                    {
+                        Pawn pawn = (Pawn)t;
+                        if (pawn.RaceProps.baseHealthScale < 1f)
+                        {
+                            factor *= pawn.RaceProps.baseHealthScale;
+                        }
+                        if (pawn.RaceProps.Animal)
+                        {
+                            factor *= AnimalPawnDamageFactor;
+                        }
+                        if (pawn.Downed)
+                        {
+                            factor *= DownedPawnDamageFactor;
+                        }
+                        break;
+                    }
+                    case ThingCategory.Building:
+                        factor *= BuildingDamageFactor;
+                        break;
+                    case ThingCategory.Item:
+                        factor *= ItemDamageFactor;
+                        break;
+                    case ThingCategory.Plant:
+                        factor *= PlantDamageFactor;
+                        break;
+                }
+                int num = Mathf.Max(GenMath.RoundRandom(BaseDamage * factor), 1);
+                t.TakeDamage(new DamageInfo(DamageDefOf.Frostbite, num, 0f, angle, this));
+                if (t is Pawn && !((Pawn)t).Dead && ((Pawn)t).health != null)
+                {
+                    ApplyChill((Pawn)t);
+                }
+            }
+            tmpThings.Clear();
+        }
+
+        private static void ApplyChill(Pawn p)
+        {
+            HediffDef def = DefDatabase<HediffDef>.GetNamedSilentFail("Binguin_Hediff_FrostChill");
+            if (def == null || p.health == null)
+            {
+                return;
+            }
+            Hediff_BinguinFrostChill h = p.health.hediffSet.GetFirstHediffOfDef(def) as Hediff_BinguinFrostChill;
+            if (h == null)
+            {
+                h = (Hediff_BinguinFrostChill)HediffMaker.MakeHediff(def, p, null);
+                p.health.AddHediff(h);
+            }
+            h.SetTicksLeft(ChillTicksOnHit);
         }
     }
 }
