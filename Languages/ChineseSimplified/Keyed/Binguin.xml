@@ -729,4 +729,10 @@
   <Binguin_MechMode_DescMining>卸下远程武器，切回动力爪，用于采矿与近战。</Binguin_MechMode_DescMining>
   <Binguin_MechMode_PlantingMsg>雀鲷切换到种植模式：{0}已挂载。</Binguin_MechMode_PlantingMsg>
   <Binguin_MechMode_MiningMsg>雀鲷切换到采矿模式：动力爪已展开。</Binguin_MechMode_MiningMsg>
+  <Binguin_Taiji_NotSelf>太极只能对自己施放。</Binguin_Taiji_NotSelf>
+  <Binguin_ChaoticSkip_OutOfBounds>目标点必须在地图内。</Binguin_ChaoticSkip_OutOfBounds>
+  <Binguin_ForceHug_NotEnemy>只能拥抱敌人。</Binguin_ForceHug_NotEnemy>
+  <Binguin_ForceHug_Drop>放下</Binguin_ForceHug_Drop>
+  <Binguin_ForceHug_DropDesc>松开怀里的敌人，对方会眩晕 5 秒。</Binguin_ForceHug_DropDesc>
+  <Binguin_ForceHug_Mote>拥抱！</Binguin_ForceHug_Mote>
 </LanguageData>

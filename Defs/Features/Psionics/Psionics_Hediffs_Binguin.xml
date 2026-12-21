@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  冰鹅灵能用到的 Hediff / DamageDef / TerrainDef / ThingCategoryDef（2026-12-21）
+  · C# 类都在 Source/Binguin/Feature/Psionics
+  · 数值/行为见各 C# 文件头部注释
+-->
+<Defs>
+
+  <!-- ============ 3 级「太极」：太极状态（10 秒） ============ -->
+  <HediffDef>
+    <defName>Binguin_Hediff_Taiji</defName>
+    <label>太极</label>
+    <description>进入太极状态：免疫受到的伤害，并把伤害等量返还给攻击者（没有攻击者时返还给最近的敌人）。</description>
+    <hediffClass>Binguin.Feature.Psionics.Hediff_BinguinTaiji, Binguin</hediffClass>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <tendable>false</tendable>
+    <everCurableByItem>false</everCurableByItem>
+    <scenarioCanAdd>false</scenarioCanAdd>
+  </HediffDef>
+
+  <!-- 太极返还：挂在攻击者身上，Severity = 还需返还的伤害 -->
+  <HediffDef>
+    <defName>Binguin_Hediff_TaijiBacklash</defName>
+    <label>太极反震</label>
+    <description>太极返还的伤害在体内震荡，会迅速把这份伤害还回来。</description>
+    <hediffClass>Binguin.Feature.Psionics.Hediff_BinguinTaijiBacklash, Binguin</hediffClass>
+    <isBad>true</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>100000</maxSeverity>
+    <tendable>false</tendable>
+    <everCurableByItem>false</everCurableByItem>
+    <scenarioCanAdd>false</scenarioCanAdd>
+  </HediffDef>
+
+  <!-- 太极反震伤害类型（会被太极吸收但不再反弹，防止互弹死循环） -->
+  <DamageDef ParentName="BluntBase">
+    <defName>Binguin_TaijiReturnDamage</defName>
+    <label>太极反震</label>
+    <workerClass>DamageWorker_Blunt</workerClass>
+    <deathMessage>{0} 被太极反震震死了。</deathMessage>
+  </DamageDef>
+
+  <!-- ============ 1 级「强制拥抱」 ============ -->
+  <HediffDef>
+    <defName>Binguin_Hediff_ForceHugHolder</defName>
+    <label>拥抱中</label>
+    <description>正把一个敌人紧紧抱在怀里；点「放下」可提前松手（对方会眩晕 5 秒）。</description>
+    <hediffClass>Binguin.Feature.Psionics.Hediff_BinguinForceHugHolder, Binguin</hediffClass>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <tendable>false</tendable>
+    <everCurableByItem>false</everCurableByItem>
+    <scenarioCanAdd>false</scenarioCanAdd>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>Binguin_Hediff_ForceHugVictim</defName>
+    <label>被强制拥抱</label>
+    <description>被施法者紧紧抱在怀里，无法行动。放下后会眩晕 5 秒。</description>
+    <hediffClass>Binguin.Feature.Psionics.Hediff_BinguinForceHugVictim, Binguin</hediffClass>
+    <isBad>true</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <tendable>false</tendable>
+    <everCurableByItem>false</everCurableByItem>
+    <scenarioCanAdd>false</scenarioCanAdd>
+  </HediffDef>
+
+  <!-- ============ 4 级「液氮覆盖」：敌人行动能力 ×15% ============ -->
+  <HediffDef>
+    <defName>Binguin_Hediff_LiquidNitrogenFoe</defName>
+    <label>液氮冻伤</label>
+    <description>被液氮覆盖的敌人行动能力只剩 15%，并持续受到冻伤。</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>true</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <tendable>false</tendable>
+    <everCurableByItem>false</everCurableByItem>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <postFactor>0.15</postFactor>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ============ 4 级「液氮覆盖」：地形（pathCost 5 → 移速 20%） ============ -->
+  <TerrainDef ParentName="NaturalTerrainBase">
+    <defName>Binguin_LiquidNitrogenTerrain</defName>
+    <label>液氮覆盖</label>
+    <description>地面上铺了一层沸腾的液氮。地形移动速度只有正常的 20%。</description>
+    <texturePath>Terrain/Surfaces/BinguinLiquidNitrogen</texturePath>
+    <edgeType>FadeRough</edgeType>
+    <renderPrecedence>340</renderPrecedence>
+    <pathCost>5</pathCost>
+    <statBases>
+      <Beauty>-2</Beauty>
+      <Cleanliness>-1</Cleanliness>
+    </statBases>
+    <affordances>
+      <li>Walkable</li>
+      <li>Light</li>
+      <li>Medium</li>
+      <li>Heavy</li>
+    </affordances>
+    <fertility>0</fertility>
+    <takeFootprints>true</takeFootprints>
+    <natural>false</natural>
+  </TerrainDef>
+
+  <!-- ============ 冰鹅灵能学习器：独占物品分类 ============ -->
+  <ThingCategoryDef>
+    <defName>Binguin_PsycastTrainers</defName>
+    <label>冰鹅灵能学习器</label>
+    <parent>Items</parent>
+  </ThingCategoryDef>
+
+</Defs>

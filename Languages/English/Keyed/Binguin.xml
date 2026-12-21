@@ -728,4 +728,10 @@ The ultimate creation of the Frostspeaker: an eight-barrel laser gatling. Once i
   <Binguin_MechMode_DescMining>Unequip the ranged weapon and switch back to the power claw for mining and melee.</Binguin_MechMode_DescMining>
   <Binguin_MechMode_PlantingMsg>Damselfish switched to planting mode: {0} mounted.</Binguin_MechMode_PlantingMsg>
   <Binguin_MechMode_MiningMsg>Damselfish switched to mining mode: power claws deployed.</Binguin_MechMode_MiningMsg>
+  <Binguin_Taiji_NotSelf>Taiji can only be cast on yourself.</Binguin_Taiji_NotSelf>
+  <Binguin_ChaoticSkip_OutOfBounds>The target point must be inside the map.</Binguin_ChaoticSkip_OutOfBounds>
+  <Binguin_ForceHug_NotEnemy>You can only embrace an enemy.</Binguin_ForceHug_NotEnemy>
+  <Binguin_ForceHug_Drop>Put down</Binguin_ForceHug_Drop>
+  <Binguin_ForceHug_DropDesc>Release the enemy you are holding. They will be stunned for 5 seconds.</Binguin_ForceHug_DropDesc>
+  <Binguin_ForceHug_Mote>Embrace!</Binguin_ForceHug_Mote>
 </LanguageData>

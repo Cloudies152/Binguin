@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Binguin psionics (2026-12-21) -->
+  <Binguin_Psycast_ForceHug.label>Forced Embrace</Binguin_Psycast_ForceHug.label>
+  <Binguin_Psycast_ForceHug.description>Take an enemy within 5 tiles into a tight embrace, preventing them from acting. The embrace lasts up to 15 seconds; when you let go (you can press \"Put down\" to release early), the target is stunned for 5 seconds.\n\nCosts 10% psyfocus and adds 15 neural heat. Warmup 1 second, cooldown 1 hour.</Binguin_Psycast_ForceHug.description>
+  <Binguin_Psycast_ChaoticSkip.label>Chaotic Long-Range Skip</Binguin_Psycast_ChaoticSkip.label>
+  <Binguin_Psycast_ChaoticSkip.description>All enemies within the 3x3 area around the target point are randomly skipped out of the map with the vanilla skip effects. Enemies that cannot be skipped (e.g. psychically deaf or skip-resistant) are removed from the map instead.\n\nCosts 9% psyfocus and adds 15 neural heat. Warmup 0.2 seconds, cooldown 5 seconds.</Binguin_Psycast_ChaoticSkip.description>
+  <Binguin_Psycast_Taiji.label>Taiji</Binguin_Psycast_Taiji.label>
+  <Binguin_Psycast_Taiji.description>Enter the Taiji state for 10 seconds: become immune to all damage and return an equal amount of damage to the attacker as Taiji backlash. If the damage has no attacking pawn, it is returned to the nearest enemy; if there are no enemies, nothing is returned.\n\nCosts 8% psyfocus and adds 30 neural heat. Warmup 0 seconds, cooldown 20 seconds.</Binguin_Psycast_Taiji.description>
+  <Binguin_Psycast_LiquidNitrogen.label>Liquid Nitrogen Cover</Binguin_Psycast_LiquidNitrogen.label>
+  <Binguin_Psycast_LiquidNitrogen.description>Covers an 11x11 area around the target point with liquid nitrogen for 2 hours: enemies in the area have only 15% Moving capacity, covered terrain has only 20% movement speed, and enemies take continuous frostbite damage (12 per second).\n\nCosts 10% psyfocus and adds 50 neural heat. Warmup 2 seconds, cooldown 6 hours.</Binguin_Psycast_LiquidNitrogen.description>
+  <Binguin_Psycast_MeteorShower.label>Meteor Shower</Binguin_Psycast_MeteorShower.label>
+  <Binguin_Psycast_MeteorShower.description>Ten mineral meteorites of random sizes (1x1 to 4x4) fall within a radius of 10 around the target point, exploding on impact.\n\nCosts 40% psyfocus and adds 20 neural heat. Warmup 3 seconds, cooldown 3 days.</Binguin_Psycast_MeteorShower.description>
+  <Binguin_Psycast_AbsoluteZero.label>Absolute Zero</Binguin_Psycast_AbsoluteZero.label>
+  <Binguin_Psycast_AbsoluteZero.description>Release Absolute Zero centered on the caster: all enemies on the current map immediately take 35 frostbite damage and are frozen for 8 seconds (unable to act).\n\nCosts 60% psyfocus and adds 50 neural heat. Warmup 2 seconds, cooldown 3 days.</Binguin_Psycast_AbsoluteZero.description>
+</LanguageData>

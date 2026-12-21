@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Binguin psionics (2026-12-21) -->
+  <Binguin_TaijiReturnDamage.label>Taiji backlash</Binguin_TaijiReturnDamage.label>
+  <Binguin_TaijiReturnDamage.deathMessage>{0} has been killed by Taiji backlash.</Binguin_TaijiReturnDamage.deathMessage>
+</LanguageData>

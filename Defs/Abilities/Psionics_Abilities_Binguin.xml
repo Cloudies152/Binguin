@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  冰鹅族灵能（2026-12-21 用户需求）
+  ────────────────────────────────────────────────────────────────
+  1 级 强制拥抱        5 格内一个敌人抱在怀里；放下后眩晕 5 秒
+  2 级 急乱远距折跃    3×3 内敌人随机折跃出地图；折跃失败则移出（原版折跃特效）
+  3 级 太极            10 秒免疫伤害并等量返还给攻击者/最近敌人
+  4 级 液氮覆盖        11×11 地形覆盖 2 小时：敌人行动能力×15%，地形移速 20%，持续冻伤
+  5 级 陨石雨          半径 10 内 10 颗 1×1~4×4 随机矿物陨石（冷却 3 天）
+  6 级 绝对零度        （提案）全地图敌人冻结 8 秒 + 35 冻伤
+  ────────────────────────────────────────────────────────────────
+  数值口径：1 小时 = 2500 tick；1 天 = 60000 tick。
+  · 消耗 10% 精神力 → Ability_PsyfocusCost 0.10
+  · 提升 15 心灵熵  → Ability_EntropyGain 15
+  · 瞄准时间/冷却   → verbProperties.warmupTime / cooldownTicksRange
+  · 这些全是原版 Psycast（abilityClass=Psycast）→ 游戏会按原版灵能规则扣
+    精神力/心灵熵，并按等级（level）检查灵能链接等级。
+  · 实际效果在 Feature/Psionics 的 CompAbilityEffect_* 里，XML 只填数值。
+-->
+<Defs>
+
+  <!-- ==================== 1 级：强制拥抱 ==================== -->
+  <AbilityDef ParentName="PsycastBase" MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>Binguin_Psycast_ForceHug</defName>
+    <label>强制拥抱</label>
+    <description>把 5 格内的一个敌人强行抱在怀里，使其无法行动。最多抱住 15 秒；放下时对方会眩晕 5 秒。可随时点「放下」提前松手。\n\n消耗 10% 精神力，增加 15 心灵熵。瞄准 1 秒，冷却 1 小时。</description>
+    <level>1</level>
+    <iconPath>UI/Abilities/Binguin_ForceHug</iconPath>
+    <writeCombatLog>true</writeCombatLog>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <statBases>
+      <Ability_EntropyGain>15</Ability_EntropyGain>
+      <Ability_PsyfocusCost>0.10</Ability_PsyfocusCost>
+    </statBases>
+    <verbProperties>
+      <warmupTime>1</warmupTime>
+      <range>5.9</range>
+      <targetParams>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetAnimals>true</canTargetAnimals>
+        <canTargetSelf>false</canTargetSelf>
+        <canTargetLocations>false</canTargetLocations>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetItems>false</canTargetItems>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="Binguin.Feature.Psionics.CompProperties_BinguinForceHug, Binguin">
+        <psychic>true</psychic>
+        <holdTicks>900</holdTicks>
+        <releaseStunTicks>300</releaseStunTicks>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <!-- ==================== 2 级：急乱远距折跃 ==================== -->
+  <AbilityDef ParentName="PsycastBase" MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>Binguin_Psycast_ChaoticSkip</defName>
+    <label>急乱远距折跃</label>
+    <description>让目标点周围 3×3 内的所有敌人被乱序折跃出地图（播放原版折跃特效）。折跃失败的敌人（如心灵失聪、对折跃免疫）会被直接移出地图。\n\n消耗 9% 精神力，增加 15 心灵熵。瞄准 0.2 秒，冷却 5 秒。</description>
+    <level>2</level>
+    <iconPath>UI/Abilities/Binguin_ChaoticSkip</iconPath>
+    <writeCombatLog>true</writeCombatLog>
+    <showPsycastEffects>false</showPsycastEffects>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <statBases>
+      <Ability_EntropyGain>15</Ability_EntropyGain>
+      <Ability_PsyfocusCost>0.09</Ability_PsyfocusCost>
+    </statBases>
+    <verbProperties>
+      <warmupTime>0.2</warmupTime>
+      <range>24.9</range>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetSelf>false</canTargetSelf>
+        <canTargetAnimals>false</canTargetAnimals>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetItems>false</canTargetItems>
+        <mapObjectTargetsMustBeAutoAttackable>false</mapObjectTargetsMustBeAutoAttackable>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="Binguin.Feature.Psionics.CompProperties_BinguinChaoticSkip, Binguin">
+        <squareRadius>1</squareRadius>
+        <effecterTicks>60</effecterTicks>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <!-- ==================== 3 级：太极 ==================== -->
+  <AbilityDef ParentName="PsycastBase" MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>Binguin_Psycast_Taiji</defName>
+    <label>太极</label>
+    <description>进入太极状态 10 秒：免疫受到的所有伤害，并把等量伤害以「太极反震」的形式返还给攻击者。若伤害没有指向的敌人，则返还给最近的敌人；没有敌人则不返还。\n\n消耗 8% 精神力，增加 30 心灵熵。瞄准时间 0 秒，冷却 20 秒。</description>
+    <level>3</level>
+    <iconPath>UI/Abilities/Binguin_Taiji</iconPath>
+    <writeCombatLog>true</writeCombatLog>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <statBases>
+      <Ability_EntropyGain>30</Ability_EntropyGain>
+      <Ability_PsyfocusCost>0.08</Ability_PsyfocusCost>
+    </statBases>
+    <verbProperties>
+      <warmupTime>0</warmupTime>
+      <range>0.9</range>
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+        <canTargetAnimals>false</canTargetAnimals>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="Binguin.Feature.Psionics.CompProperties_BinguinTaiji, Binguin">
+        <psychic>true</psychic>
+        <durationTicks>600</durationTicks>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <!-- ==================== 4 级：液氮覆盖 ==================== -->
+  <AbilityDef ParentName="PsycastBase" MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>Binguin_Psycast_LiquidNitrogen</defName>
+    <label>液氮覆盖</label>
+    <description>让目标点周围 11×11 的区域被液氮覆盖 2 小时：范围内的敌人行动能力只剩 15%，覆盖的地形移动速度只有 20%，并持续受到冻伤（每秒 12 点）。\n\n消耗 10% 精神力，增加 50 心灵熵。瞄准 2 秒，冷却 6 小时。</description>
+    <level>4</level>
+    <iconPath>UI/Abilities/Binguin_LiquidNitrogen</iconPath>
+    <writeCombatLog>true</writeCombatLog>
+    <showPsycastEffects>false</showPsycastEffects>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <statBases>
+      <Ability_EntropyGain>50</Ability_EntropyGain>
+      <Ability_PsyfocusCost>0.10</Ability_PsyfocusCost>
+    </statBases>
+    <verbProperties>
+      <warmupTime>2</warmupTime>
+      <range>24.9</range>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetSelf>false</canTargetSelf>
+        <canTargetAnimals>false</canTargetAnimals>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetItems>false</canTargetItems>
+        <mapObjectTargetsMustBeAutoAttackable>false</mapObjectTargetsMustBeAutoAttackable>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="Binguin.Feature.Psionics.CompProperties_BinguinLiquidNitrogen, Binguin">
+        <squareRadius>5</squareRadius>
+        <durationTicks>5000</durationTicks>
+        <damageIntervalTicks>15</damageIntervalTicks>
+        <damagePerTick>0.2</damagePerTick>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <!-- ==================== 5 级：陨石雨（冷却 3 天） ==================== -->
+  <AbilityDef ParentName="PsycastBase" MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>Binguin_Psycast_MeteorShower</defName>
+    <label>陨石雨</label>
+    <description>在目标点半径 10 的圆内降下 10 颗大小不等（1×1 到 4×4）的随机矿物陨石，落地时会爆炸。\n\n消耗 40% 精神力，增加 20 心灵熵。瞄准 3 秒，冷却 3 天。</description>
+    <level>5</level>
+    <iconPath>UI/Abilities/Binguin_MeteorShower</iconPath>
+    <writeCombatLog>true</writeCombatLog>
+    <showPsycastEffects>false</showPsycastEffects>
+    <canUseAoeToGetTargets>false</canUseAoeToGetTargets>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <statBases>
+      <Ability_EntropyGain>20</Ability_EntropyGain>
+      <Ability_PsyfocusCost>0.40</Ability_PsyfocusCost>
+      <Ability_EffectRadius>10</Ability_EffectRadius>
+    </statBases>
+    <verbProperties>
+      <warmupTime>3</warmupTime>
+      <range>24.9</range>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetSelf>false</canTargetSelf>
+        <canTargetAnimals>false</canTargetAnimals>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetItems>false</canTargetItems>
+        <mapObjectTargetsMustBeAutoAttackable>false</mapObjectTargetsMustBeAutoAttackable>
+      </targetParams>
+    </verbProperties>
+    <cooldownTicksRange>180000~180000</cooldownTicksRange>
+    <comps>
+      <li Class="Binguin.Feature.Psionics.CompProperties_BinguinMeteorShower, Binguin">
+        <meteorCount>10</meteorCount>
+        <radius>10</radius>
+        <minSize>1</minSize>
+        <maxSize>4</maxSize>
+        <placeAttempts>80</placeAttempts>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <!-- ==================== 6 级：绝对零度（提案） ==================== -->
+  <AbilityDef ParentName="PsycastBase" MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>Binguin_Psycast_AbsoluteZero</defName>
+    <label>绝对零度</label>
+    <description>以施法者为中心释放绝对零度：当前地图上所有敌人立即受到 35 点冻伤，并被冻结 8 秒（无法行动）。\n\n消耗 60% 精神力，增加 50 心灵熵。瞄准 2 秒，冷却 3 天。</description>
+    <level>6</level>
+    <iconPath>UI/Abilities/Binguin_AbsoluteZero</iconPath>
+    <writeCombatLog>true</writeCombatLog>
+    <showPsycastEffects>false</showPsycastEffects>
+    <targetRequired>false</targetRequired>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <statBases>
+      <Ability_EntropyGain>50</Ability_EntropyGain>
+      <Ability_PsyfocusCost>0.60</Ability_PsyfocusCost>
+    </statBases>
+    <verbProperties>
+      <warmupTime>2</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+    </verbProperties>
+    <cooldownTicksRange>180000~180000</cooldownTicksRange>
+    <comps>
+      <li Class="Binguin.Feature.Psionics.CompProperties_BinguinAbsoluteZero, Binguin">
+        <stunTicks>480</stunTicks>
+        <damage>35</damage>
+      </li>
+    </comps>
+  </AbilityDef>
+
+</Defs>

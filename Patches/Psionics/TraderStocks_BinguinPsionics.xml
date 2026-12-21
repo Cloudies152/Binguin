@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  冰鹅派系商人出售「冰鹅灵能学习器」（2026-12-21）
+  · 非冰鹅只能通过冰鹅派系购买学习器 → 只挂到冰鹅派系自用的三个 trader kind：
+      Binguin_Settlement_Standard（据点）
+      Binguin_Caravan_BulkGoods（商队·杂货）
+      Binguin_Caravan_CombatSupplier（商队·作战补给）
+    原版共享的 Caravan_Outlander_Exotic 等不动。
+  · 学习器本体是原版自动生成的 Psytrainer_Binguin_Psycast_*；
+    BinguinPsionicsBootstrap 已把它们从原版奖励池 / 帝国商人分类挪走。
+  · MayRequire Royalty：没装皇家DLC时整条跳过（这些学习器本来也不存在）。
+-->
+<Patch>
+
+  <Operation Class="PatchOperationAdd" MayRequire="Ludeon.RimWorld.Royalty">
+    <xpath>Defs/TraderKindDef[defName="Binguin_Settlement_Standard"]/stockGenerators</xpath>
+    <value>
+      <li Class="Binguin.Feature.Psionics.StockGenerator_BinguinPsytrainer, Binguin">
+        <chance>0.75</chance>
+        <countRange>1~3</countRange>
+        <onlyFactionDefName>Binguin</onlyFactionDefName>
+      </li>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd" MayRequire="Ludeon.RimWorld.Royalty">
+    <xpath>Defs/TraderKindDef[defName="Binguin_Caravan_BulkGoods"]/stockGenerators</xpath>
+    <value>
+      <li Class="Binguin.Feature.Psionics.StockGenerator_BinguinPsytrainer, Binguin">
+        <chance>0.6</chance>
+        <countRange>1~2</countRange>
+        <onlyFactionDefName>Binguin</onlyFactionDefName>
+      </li>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd" MayRequire="Ludeon.RimWorld.Royalty">
+    <xpath>Defs/TraderKindDef[defName="Binguin_Caravan_CombatSupplier"]/stockGenerators</xpath>
+    <value>
+      <li Class="Binguin.Feature.Psionics.StockGenerator_BinguinPsytrainer, Binguin">
+        <chance>0.6</chance>
+        <countRange>1~2</countRange>
+        <onlyFactionDefName>Binguin</onlyFactionDefName>
+      </li>
+    </value>
+  </Operation>
+
+</Patch>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Binguin psionics (2026-12-21) -->
+  <Binguin_Hediff_Taiji.label>Taiji</Binguin_Hediff_Taiji.label>
+  <Binguin_Hediff_Taiji.description>In the Taiji state: immune to damage, returning an equal amount to the attacker (or the nearest enemy if there is no attacker).</Binguin_Hediff_Taiji.description>
+  <Binguin_Hediff_TaijiBacklash.label>Taiji backlash</Binguin_Hediff_TaijiBacklash.label>
+  <Binguin_Hediff_TaijiBacklash.description>The damage returned by Taiji resonates inside the body and is quickly dealt back.</Binguin_Hediff_TaijiBacklash.description>
+  <Binguin_Hediff_ForceHugHolder.label>Embracing</Binguin_Hediff_ForceHugHolder.label>
+  <Binguin_Hediff_ForceHugHolder.description>Holding an enemy tightly in your arms. Press 'Put down' to release early (the target is stunned for 5 seconds).</Binguin_Hediff_ForceHugHolder.description>
+  <Binguin_Hediff_ForceHugVictim.label>Forcefully embraced</Binguin_Hediff_ForceHugVictim.label>
+  <Binguin_Hediff_ForceHugVictim.description>Held tightly by the caster and unable to act. Stunned for 5 seconds after being put down.</Binguin_Hediff_ForceHugVictim.description>
+  <Binguin_Hediff_LiquidNitrogenFoe.label>Liquid nitrogen frostbite</Binguin_Hediff_LiquidNitrogenFoe.label>
+  <Binguin_Hediff_LiquidNitrogenFoe.description>Enemies covered by liquid nitrogen have only 15% Moving capacity and suffer continuous frostbite.</Binguin_Hediff_LiquidNitrogenFoe.description>
+</LanguageData>

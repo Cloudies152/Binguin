@@ -30,6 +30,7 @@ using Binguin.Feature.Appearance;
 using Binguin.Feature.Band;
 using Binguin.Feature.Diplomacy;
 using Binguin.Feature.Fishing;
+using Binguin.Feature.Psionics;
 using Binguin.Feature.RaceTraits;
 using Binguin.Feature.Raids;
 
@@ -534,6 +535,22 @@ namespace Binguin.Patch
                 "自办演唱会：Building_CommsConsole.GetFloatMenuOptions（聊天选项里的演唱会邀请）",
                 null, null,
                 typeof(Patch_BinguinConcertInvite), "Postfix");
+
+            // ══════════════════════════════════════════════════════════════════
+            // ★ 冰鹅灵能（Feature/Psionics）—— 2026-12-21
+            // ══════════════════════════════════════════════════════════════════
+            // 升级授予：冰鹅 → 对应等级冰鹅灵能；非冰鹅 → 原版随机（排除冰鹅灵能）
+            MethodInfo psylinkGrant = AccessTools.Method(typeof(Hediff_Psylink), "TryGiveAbilityOfLevel");
+            SafePatch(harmony, psylinkGrant,
+                "冰鹅灵能：Hediff_Psylink.TryGiveAbilityOfLevel（冰鹅升级授予冰鹅灵能）",
+                typeof(Patch_BinguinPsylinkGrant), "Prefix", null, null);
+
+            // 太极：免疫并等量返还受到的伤害
+            MethodInfo preApplyDamage = AccessTools.Method(typeof(Pawn), "PreApplyDamage",
+                new Type[] { typeof(DamageInfo).MakeByRefType(), typeof(bool).MakeByRefType() });
+            SafePatch(harmony, preApplyDamage,
+                "冰鹅灵能：Pawn.PreApplyDamage（太极免疫/返还）",
+                typeof(PsionicsPatches), "TaijiPreApplyDamage", null, null);
 
             // ★ 汇总：以后只要看到「失败/跳过 > 0」就说明有条补丁没挂上（日志上方有具体原因）
             if (patchFail > 0)

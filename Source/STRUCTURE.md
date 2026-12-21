@@ -9,7 +9,7 @@ JobDriver、窗口与工具类；不根据类名前缀把同一功能拆散。
   （外交与母舰）、Fishing（鱼池与捕鱼设施）、Rods（组合鱼竿）、Raids（袭击）、
   Trading（交易）、Sliding（滑行）、IceCombat（冰系战斗）、VoidSword（虚空剑）、
   WillingCannon（自愿炮）、GateShield（护盾）、Production（生产建筑）、Weather
-  （天气控制）、Appearance（外观）和 RaceTraits（种族特性）。
+  （天气控制）、Psionics（灵能）、Appearance（外观）和 RaceTraits（种族特性）。
 - `Util`：跨功能可复用的类型或组件，例如 `DefLookup<T>`。
 - `Helper`：跨功能的辅助函数入口，例如种族与派系判定。
 - `Patch`：跨功能的补丁注册或暂时无法归属单一功能的补丁。
