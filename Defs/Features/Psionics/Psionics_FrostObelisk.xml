@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  6 级灵能「永冻方尖碑」的建筑 + 霜寒 Hediff（2026-12-21）
+  · 方尖碑是技能召唤出来的临时建筑（没有配方/不是可建造项目）。
+  · C# 在 Source/Binguin/Feature/Psionics/Ability_FrostObelisk.cs
+-->
+<Defs>
+
+  <!-- ============ 永冻方尖碑（技能建筑） ============ -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>Binguin_FrostObelisk</defName>
+    <label>永冻方尖碑</label>
+    <description>灵能凝结而成的方尖碑。每秒向周围释放寒霜脉冲，6 小时后自行融化。</description>
+    <thingClass>Building</thingClass>
+    <tickerType>Normal</tickerType>
+    <size>(1,1)</size>
+    <graphicData>
+      <texPath>Things/Building/Binguin/FrostObelisk</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.15,1.45)</drawSize>
+      <shadowData>
+        <volume>(0.8, 0.3, 0.8)</volume>
+      </shadowData>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>1</fillPercent>
+    <blockWind>true</blockWind>
+    <canOverlapZones>false</canOverlapZones>
+    <rotatable>false</rotatable>
+    <statBases>
+      <MaxHitPoints>800</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Mass>30</Mass>
+      <Beauty>8</Beauty>
+    </statBases>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+    <comps>
+      <li Class="Binguin.Feature.Psionics.CompProperties_BinguinFrostObelisk, Binguin">
+        <lifetimeTicks>15000</lifetimeTicks>
+        <pulseIntervalTicks>60</pulseIntervalTicks>
+        <pulseRadius>8</pulseRadius>
+        <damagePerPulse>8</damagePerPulse>
+        <chillTicks>180</chillTicks>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ============ 霜寒：方尖碑脉冲命中后 3 秒内 Moving ×50% ============ -->
+  <HediffDef>
+    <defName>Binguin_Hediff_FrostChill</defName>
+    <label>霜寒</label>
+    <description>被永冻方尖碑的寒霜脉冲击中，行动能力减半。</description>
+    <hediffClass>Binguin.Feature.Psionics.Hediff_BinguinFrostChill, Binguin</hediffClass>
+    <isBad>true</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <tendable>false</tendable>
+    <everCurableByItem>false</everCurableByItem>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <postFactor>0.5</postFactor>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+</Defs>

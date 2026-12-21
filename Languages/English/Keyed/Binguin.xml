@@ -734,4 +734,6 @@ The ultimate creation of the Frostspeaker: an eight-barrel laser gatling. Once i
   <Binguin_ForceHug_Drop>Put down</Binguin_ForceHug_Drop>
   <Binguin_ForceHug_DropDesc>Release the enemy you are holding. They will be stunned for 5 seconds.</Binguin_ForceHug_DropDesc>
   <Binguin_ForceHug_Mote>Embrace!</Binguin_ForceHug_Mote>
+  <Binguin_FrostObelisk_BadCell>An Everfrost Obelisk cannot be placed here.</Binguin_FrostObelisk_BadCell>
+  <Binguin_FrostObelisk_Inspect>Time left: {0} hours</Binguin_FrostObelisk_Inspect>
 </LanguageData>

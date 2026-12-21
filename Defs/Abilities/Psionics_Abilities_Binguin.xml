@@ -7,7 +7,7 @@
   3 级 太极            10 秒免疫伤害并等量返还给攻击者/最近敌人
   4 级 液氮覆盖        11×11 地形覆盖 2 小时：敌人行动能力×15%，地形移速 20%，持续冻伤
   5 级 陨石雨          半径 10 内 10 颗 1×1~4×4 随机矿物陨石（冷却 3 天）
-  6 级 绝对零度        （提案）全地图敌人冻结 8 秒 + 35 冻伤
+  6 级 永冻方尖碑      建筑类大招：召唤永冻方尖碑（每秒寒霜脉冲）
   ────────────────────────────────────────────────────────────────
   数值口径：1 小时 = 2500 tick；1 天 = 60000 tick。
   · 消耗 10% 精神力 → Ability_PsyfocusCost 0.10
@@ -195,31 +195,37 @@
     </comps>
   </AbilityDef>
 
-  <!-- ==================== 6 级：绝对零度（提案） ==================== -->
+  <!-- ==================== 6 级：永冻方尖碑（建筑类） ==================== -->
   <AbilityDef ParentName="PsycastBase" MayRequire="Ludeon.RimWorld.Royalty">
-    <defName>Binguin_Psycast_AbsoluteZero</defName>
-    <label>绝对零度</label>
-    <description>以施法者为中心释放绝对零度：当前地图上所有敌人立即受到 35 点冻伤，并被冻结 8 秒（无法行动）。\n\n消耗 60% 精神力，增加 50 心灵熵。瞄准 2 秒，冷却 3 天。</description>
+    <defName>Binguin_Psycast_FrostObelisk</defName>
+    <label>永冻方尖碑</label>
+    <description>在 31 格内的目标位置召唤一座永冻方尖碑，持续 6 小时：每秒对半径 8 格内的所有敌人释放一次寒霜脉冲，造成 8 点冻伤，并让他们的行动能力减半 3 秒。方尖碑有 800 点耐久，能被敌人摧毁。\n\n消耗 50% 精神力，增加 50 心灵熵。瞄准 3 秒，冷却 3 天。</description>
     <level>6</level>
-    <iconPath>UI/Abilities/Binguin_AbsoluteZero</iconPath>
+    <iconPath>UI/Abilities/Binguin_FrostObelisk</iconPath>
     <writeCombatLog>true</writeCombatLog>
     <showPsycastEffects>false</showPsycastEffects>
-    <targetRequired>false</targetRequired>
-    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <statBases>
       <Ability_EntropyGain>50</Ability_EntropyGain>
-      <Ability_PsyfocusCost>0.60</Ability_PsyfocusCost>
+      <Ability_PsyfocusCost>0.50</Ability_PsyfocusCost>
     </statBases>
     <verbProperties>
-      <warmupTime>2</warmupTime>
-      <range>0.9</range>
-      <requireLineOfSight>false</requireLineOfSight>
+      <warmupTime>3</warmupTime>
+      <range>31.9</range>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetSelf>false</canTargetSelf>
+        <canTargetAnimals>false</canTargetAnimals>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetItems>false</canTargetItems>
+        <mapObjectTargetsMustBeAutoAttackable>false</mapObjectTargetsMustBeAutoAttackable>
+      </targetParams>
     </verbProperties>
     <cooldownTicksRange>180000~180000</cooldownTicksRange>
     <comps>
-      <li Class="Binguin.Feature.Psionics.CompProperties_BinguinAbsoluteZero, Binguin">
-        <stunTicks>480</stunTicks>
-        <damage>35</damage>
+      <li Class="Binguin.Feature.Psionics.CompProperties_BinguinFrostObeliskAbility, Binguin">
+        <buildingDefName>Binguin_FrostObelisk</buildingDefName>
       </li>
     </comps>
   </AbilityDef>

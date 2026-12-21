@@ -6,11 +6,11 @@
 //   3 级 太极           Binguin_Psycast_Taiji
 //   4 级 液氮覆盖       Binguin_Psycast_LiquidNitrogen
 //   5 级 陨石雨         Binguin_Psycast_MeteorShower
-//   6 级 绝对零度       Binguin_Psycast_AbsoluteZero  （第 6 级为提案）
+//   6 级 永冻方尖碑     Binguin_Psycast_FrostObelisk  （建筑类；2026-12-21 替换原绝对零度）
 //
 // ★ 获得方式（用户定）：
 //   · 冰鹅族：灵能等级（灵能链接 Hediff_Psylink 的 level）每次提升时，
-//     直接获得对应等级的冰鹅灵能（不给原版随机 psycast）。
+//     直接获得对应等级的冰鹅灵能（现在同时还会按原版规则拿一个原版 psycast）。
 //   · 非冰鹅：只能从冰鹅派系（Binguin）的商人处购买「学习器」
 //     （原版会给每个 IsPsycast 的 AbilityDef 自动生成 Psytrainer_<defName>，
 //      我们把它从原版奖励池/帝国商人库存里挪走，只放进冰鹅派系商人的库存）。
@@ -38,7 +38,7 @@ namespace Binguin.Feature.Psionics
             "Binguin_Psycast_Taiji",
             "Binguin_Psycast_LiquidNitrogen",
             "Binguin_Psycast_MeteorShower",
-            "Binguin_Psycast_AbsoluteZero"
+            "Binguin_Psycast_FrostObelisk"
         };
 
         public const int MaxLevel = 6;
