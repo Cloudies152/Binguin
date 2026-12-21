@@ -4,7 +4,8 @@
 //   目标点周围 3×3 方格内的所有敌人：被乱序折跃出地图（播放原版 Skip 特效）。
 //   · 折跃：DeSpawn + WorldPawns.PassToWorld（离开地图、不作为尸体，以后可能在
 //     世界事件里再出现）
-//   · 折跃失败（心灵失聪 / skipResistant / 抛异常 → 仍在地图上）时「移出」：
+//   · 参照原版 Skip：不检查心灵敏感度（心灵失聪也照常折跃）
+//   · 折跃失败（skipResistant / 抛异常 → 仍在地图上）时「移出」：
 //     DeSegun + Destroy
 //   · 数值：9% 精神力、15 心灵熵、0.2 秒瞄准、5 秒冷却（XML 里）
 // ============================================================================
@@ -101,7 +102,8 @@ namespace Binguin.Feature.Psionics
             IntVec3 pos = p.Position;
             PlaySkipFx(pos, map, effecterTicks);
 
-            bool canSkip = !p.kindDef.skipResistant && !BinguinPsycastUtility.IsPsychicallyDeaf(p);
+            // 按 2026-12-21 用户要求：和原版 Skip 一样不检查心灵敏感度（心灵失聪也能折跃）
+            bool canSkip = !p.kindDef.skipResistant;
             if (canSkip)
             {
                 try

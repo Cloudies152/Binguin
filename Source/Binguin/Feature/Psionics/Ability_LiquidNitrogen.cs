@@ -7,12 +7,13 @@
 //     · 范围内敌人：Moving 行动能力 ×15%（Hediff Binguin_Hediff_LiquidNitrogenFoe
 //       的 capMods.postFactor=0.15），离开范围即移除。
 //     · 持续冻伤：0.2 伤害 / tick（12 HP/s）。为性能与避免每 tick 生成伤口事件，
-//       实现为「每 15 tick 结算一次 3 点」——平均伤害/秒完全一致。
+//       2026-12-21 用户改为「每秒结算两次」：每 30 tick 结算一次，每次 6 点
+//       （0.2 × 30 = 6）——平均伤害/秒完全一致。
 //
 //   ★ 性能说明（用户问「每帧 0.2 伤害有没有性能问题」）：
 //     每 tick 对每个敌人调用一次 TakeDamage 会产生大量伤口/日志/音效对象。
-//     这里只在每 15 tick 扫一次全部已生成 pawn（通常 < 几百个），每次结算 3 点；
-//     实际伤害条数降到 1/15，数值不变。区域状态存在 MapComponent（随存档保存）。
+//     这里只在每 30 tick 扫一次全部已生成 pawn（通常 < 几百个），每次结算 6 点；
+//     实际伤害条数降到 2 次/秒，数值不变。区域状态存在 MapComponent（随存档保存）。
 //   · 数值：10% 精神力、50 心灵熵、瞄准 2 秒、持续 2 小时、冷却 6 小时（XML）
 // ============================================================================
 
@@ -30,7 +31,7 @@ namespace Binguin.Feature.Psionics
     {
         public int squareRadius = 5;      // 5 → 11×11
         public int durationTicks = 5000;  // 2 小时
-        public int damageIntervalTicks = 15;
+        public int damageIntervalTicks = 30;
         public float damagePerTick = 0.2f;
 
         public CompProperties_BinguinLiquidNitrogen()
@@ -117,7 +118,7 @@ namespace Binguin.Feature.Psionics
         public int expireTick;
         public Faction ownerFaction;
         public int squareRadius = 5;
-        public int damageIntervalTicks = 15;
+        public int damageIntervalTicks = 30;
         public float damagePerTick = 0.2f;
         public List<BinguinNitrogenSavedCell> savedTerrain = new List<BinguinNitrogenSavedCell>();
 
@@ -127,7 +128,7 @@ namespace Binguin.Feature.Psionics
             Scribe_Values.Look<int>(ref expireTick, "expireTick", 0, false);
             Scribe_References.Look<Faction>(ref ownerFaction, "ownerFaction");
             Scribe_Values.Look<int>(ref squareRadius, "squareRadius", 5, false);
-            Scribe_Values.Look<int>(ref damageIntervalTicks, "damageIntervalTicks", 15, false);
+            Scribe_Values.Look<int>(ref damageIntervalTicks, "damageIntervalTicks", 30, false);
             Scribe_Values.Look<float>(ref damagePerTick, "damagePerTick", 0.2f, false);
             Scribe_Collections.Look<BinguinNitrogenSavedCell>(ref savedTerrain, "savedTerrain", LookMode.Deep);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && savedTerrain == null)
@@ -306,8 +307,13 @@ namespace Binguin.Feature.Psionics
             }
 
             tickCounter++;
-            // 每 15 tick 统一处理一次（减速 hediff + 冻伤）
-            if (tickCounter % 15 != 0)
+            // 每 damageIntervalTicks（默认 30 = 每秒两次）统一处理一次（减速 hediff + 冻伤）
+            int interval = zones[0].damageIntervalTicks;
+            if (interval < 1)
+            {
+                interval = 30;
+            }
+            if (tickCounter % interval != 0)
             {
                 return;
             }
@@ -342,8 +348,8 @@ namespace Binguin.Feature.Psionics
                 }
                 if (isEnemy && z != null)
                 {
-                    // 15 tick 一次：0.2 * 15 = 3 点。取该 zones 中任意一个的参数（默认都 0.2）
-                    float amount = z.damagePerTick * 15f;
+                    // 每 interval 一次：0.2 * 30 = 6 点（每秒两次，均值仍是 0.2/tick）
+                    float amount = z.damagePerTick * interval;
                     if (amount > 0f)
                     {
                         DamageInfo dinfo = new DamageInfo(DamageDefOf.Frostbite, amount, 0f, -1f, null, null, null);

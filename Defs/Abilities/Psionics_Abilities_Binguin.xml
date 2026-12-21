@@ -57,7 +57,7 @@
   <AbilityDef ParentName="PsycastBase" MayRequire="Ludeon.RimWorld.Royalty">
     <defName>Binguin_Psycast_ChaoticSkip</defName>
     <label>急乱远距折跃</label>
-    <description>让目标点周围 3×3 内的所有敌人被乱序折跃出地图（播放原版折跃特效）。折跃失败的敌人（如心灵失聪、对折跃免疫）会被直接移出地图。\n\n消耗 9% 精神力，增加 15 心灵熵。瞄准 0.2 秒，冷却 5 秒。</description>
+    <description>让目标点周围 3×3 内的所有敌人被乱序折跃出地图（播放原版折跃特效）。和原版折跃一样，心灵失聪的敌人也能被折跃；折跃失败的敌人（如对折跃免疫）会被直接移出地图。\n\n消耗 9% 精神力，增加 15 心灵熵。瞄准 0.2 秒，冷却 5 秒。</description>
     <level>2</level>
     <iconPath>UI/Abilities/Binguin_ChaoticSkip</iconPath>
     <writeCombatLog>true</writeCombatLog>
@@ -121,7 +121,7 @@
   <AbilityDef ParentName="PsycastBase" MayRequire="Ludeon.RimWorld.Royalty">
     <defName>Binguin_Psycast_LiquidNitrogen</defName>
     <label>液氮覆盖</label>
-    <description>让目标点周围 11×11 的区域被液氮覆盖 2 小时：范围内的敌人行动能力只剩 15%，覆盖的地形移动速度只有 20%，并持续受到冻伤（每秒 12 点）。\n\n消耗 10% 精神力，增加 50 心灵熵。瞄准 2 秒，冷却 6 小时。</description>
+    <description>让 31 格内目标点周围 11×11 的区域被液氮覆盖 2 小时：范围内的敌人行动能力只剩 15%，覆盖的地形移动速度只有 20%，并持续受到冻伤（每秒 12 点，每秒结算 2 次）。\n\n消耗 10% 精神力，增加 50 心灵熵。瞄准 2 秒，冷却 6 小时。</description>
     <level>4</level>
     <iconPath>UI/Abilities/Binguin_LiquidNitrogen</iconPath>
     <writeCombatLog>true</writeCombatLog>
@@ -133,7 +133,7 @@
     </statBases>
     <verbProperties>
       <warmupTime>2</warmupTime>
-      <range>24.9</range>
+      <range>31.9</range>
       <targetParams>
         <canTargetLocations>true</canTargetLocations>
         <canTargetPawns>false</canTargetPawns>
@@ -148,7 +148,7 @@
       <li Class="Binguin.Feature.Psionics.CompProperties_BinguinLiquidNitrogen, Binguin">
         <squareRadius>5</squareRadius>
         <durationTicks>5000</durationTicks>
-        <damageIntervalTicks>15</damageIntervalTicks>
+        <damageIntervalTicks>30</damageIntervalTicks>
         <damagePerTick>0.2</damagePerTick>
       </li>
     </comps>
@@ -158,7 +158,7 @@
   <AbilityDef ParentName="PsycastBase" MayRequire="Ludeon.RimWorld.Royalty">
     <defName>Binguin_Psycast_MeteorShower</defName>
     <label>陨石雨</label>
-    <description>在目标点半径 10 的圆内降下 10 颗大小不等（1×1 到 4×4）的随机矿物陨石，落地时会爆炸。\n\n消耗 40% 精神力，增加 20 心灵熵。瞄准 3 秒，冷却 3 天。</description>
+    <description>在 45 格内指定目标点，在半径 10 的圆内降下 10 颗大小不等（1×1 到 4×4）的随机矿物陨石，落地时会爆炸。\n\n消耗 40% 精神力，增加 20 心灵熵。瞄准 3 秒，冷却 3 天。</description>
     <level>5</level>
     <iconPath>UI/Abilities/Binguin_MeteorShower</iconPath>
     <writeCombatLog>true</writeCombatLog>
@@ -172,7 +172,7 @@
     </statBases>
     <verbProperties>
       <warmupTime>3</warmupTime>
-      <range>24.9</range>
+      <range>45.9</range>
       <targetParams>
         <canTargetLocations>true</canTargetLocations>
         <canTargetPawns>false</canTargetPawns>

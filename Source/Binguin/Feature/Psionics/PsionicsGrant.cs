@@ -2,8 +2,9 @@
 // 冰鹅灵能的获得规则 + 学习器（Psytrainer）整理
 //
 // ★ 获得规则（用户 2026-12-21 定）：
-//   · 冰鹅族：灵能等级提升 → 直接获得对应等级的冰鹅灵能。
-//   · 非冰鹅：灵能等级提升仍按原版随机原版 psycast（排除冰鹅灵能）；
+//   · 冰鹅族：灵能等级提升 → 固定获得对应等级的冰鹅灵能，同时按原版规则
+//     再随机获得一个原版 psycast（2026-12-21 用户确认：两个都要）。
+//   · 非冰鹅：灵能等级提升按原版随机原版 psycast（池里排除冰鹅灵能）；
 //     想学冰鹅灵能，只能去冰鹅派系买学习器。
 //
 //   原版实现：Hediff_Psylink.TryGiveAbilityOfLevel(abilityLevel, sendLetter)
@@ -50,11 +51,11 @@ namespace Binguin.Feature.Psionics
                 }
 
                 bool binguin = BinguinRaceUtility.IsBinguin(pawn);
-                AbilityDef chosen = null;
+                List<AbilityDef> gained = new List<AbilityDef>();
 
                 if (binguin)
                 {
-                    // 冰鹅族：获得自己的灵能（即使已有同级的其他 psycast 也补发）
+                    // 冰鹅族：固定获得对应等级的冰鹅灵能（即使已有同级其他 psycast 也补发）
                     AbilityDef bingDef = BinguinPsycastUtility.GetDefForLevel(abilityLevel);
                     if (bingDef == null)
                     {
@@ -64,53 +65,56 @@ namespace Binguin.Feature.Psionics
                     if (!BinguinPsycastUtility.KnowsBinguinPsycastOfLevel(pawn, abilityLevel))
                     {
                         pawn.abilities.GainAbility(bingDef);
-                        chosen = bingDef;
+                        gained.Add(bingDef);
                     }
                 }
-                else
+
+                // 原版灵能：冰鹅族与非冰鹅都照原版规则随机学一个（只从非冰鹅的池子里抽）。
+                // 2026-12-21 用户确认：升级时「原版灵能 + 固定冰鹅灵能」两个都拿。
+                // 判定「该等级是否已有原版灵能」时只数非冰鹅 psycast —— 否则冰鹅刚拿到的
+                // 冰鹅灵能会让原版逻辑误以为这个等级已经学过了。
+                bool alreadyHasVanillaLevelAbility = false;
+                List<Ability> owned = pawn.abilities.abilities;
+                for (int i = 0; i < owned.Count; i++)
                 {
-                    // 非冰鹅：照原版逻辑（同级还没有 psycast 时随机学一个原版 psycast），但只从原版池里抽
-                    bool alreadyHasLevelAbility = false;
-                    List<Ability> owned = pawn.abilities.abilities;
-                    for (int i = 0; i < owned.Count; i++)
+                    Ability a = owned[i];
+                    if (a != null && a.def != null && a.def.IsPsycast && a.def.level == abilityLevel
+                        && !BinguinPsycastUtility.IsBinguinPsycast(a.def))
                     {
-                        Ability a = owned[i];
-                        if (a != null && a.def != null && a.def.IsPsycast && a.def.level == abilityLevel)
-                        {
-                            alreadyHasLevelAbility = true;
-                            break;
-                        }
+                        alreadyHasVanillaLevelAbility = true;
+                        break;
                     }
-                    if (!alreadyHasLevelAbility)
+                }
+                if (!alreadyHasVanillaLevelAbility)
+                {
+                    List<AbilityDef> pool = new List<AbilityDef>();
+                    List<AbilityDef> all = DefDatabase<AbilityDef>.AllDefsListForReading;
+                    for (int i = 0; i < all.Count; i++)
                     {
-                        List<AbilityDef> pool = new List<AbilityDef>();
-                        List<AbilityDef> all = DefDatabase<AbilityDef>.AllDefsListForReading;
-                        for (int i = 0; i < all.Count; i++)
+                        AbilityDef d = all[i];
+                        if (d == null || !d.IsPsycast || d.level != abilityLevel)
                         {
-                            AbilityDef d = all[i];
-                            if (d == null || !d.IsPsycast || d.level != abilityLevel)
-                            {
-                                continue;
-                            }
-                            if (BinguinPsycastUtility.IsBinguinPsycast(d))
-                            {
-                                continue; // 非冰鹅不能靠升级白嫖冰鹅灵能
-                            }
-                            pool.Add(d);
+                            continue;
                         }
-                        if (pool.Count > 0)
+                        if (BinguinPsycastUtility.IsBinguinPsycast(d))
                         {
-                            chosen = pool.RandomElement();
-                            pawn.abilities.GainAbility(chosen);
+                            continue; // 冰鹅灵能只能靠固定授予 / 学习器；不进随机池
                         }
+                        pool.Add(d);
+                    }
+                    if (pool.Count > 0)
+                    {
+                        AbilityDef vanilla = pool.RandomElement();
+                        pawn.abilities.GainAbility(vanilla);
+                        gained.Add(vanilla);
                     }
                 }
 
                 if (sendLetter && PawnUtility.ShouldSendNotificationAbout(pawn) && !pawn.IsDuplicate)
                 {
                     string letterLabel = "LetterLabelPsylinkLevelGained".Translate() + ": " + pawn.LabelShortCap;
-                    string letterText = chosen != null
-                        ? Hediff_Psylink.MakeLetterTextNewPsylinkLevel(pawn, abilityLevel, Gen.YieldSingle<AbilityDef>(chosen))
+                    string letterText = gained.Count > 0
+                        ? Hediff_Psylink.MakeLetterTextNewPsylinkLevel(pawn, abilityLevel, gained)
                         : Hediff_Psylink.MakeLetterTextNewPsylinkLevel(pawn, abilityLevel);
                     Find.LetterStack.ReceiveLetter(letterLabel, letterText, LetterDefOf.PositiveEvent, pawn);
                 }
