@@ -11,24 +11,32 @@
 //
 //   ★ 避免 A/B 两个太极互弹死循环：反射出去的那一下被另一个太极吸收时只吸收、
 //     不再触发反射（静态标记 reflectingTaijiDamage，在 finally 里复位）。
-//   ★ 2026-12-22 追加：控制技能的负面状态也反射——眩晕（StunHandler.StunFor）和
-//     CompAbilityEffect_GiveHediff 给的 Hediff（减速/致盲/眩晕等）都挂回施法者。
-//     ★ 同日再改：正面 Hediff 也反射（一视同仁），不再过滤 isBad。
-//     眩晕反射用静态标记 reflectingTaijiControl 防互弹。
+//   ★ 2026-12-22 追加：控制技能的状态反射（正负一视同仁）：
+//     · 眩晕 StunHandler.StunFor：按原版先晕自己，再把同 tick 数眩晕挂回施法者。
+//     · CompAbilityEffect_GiveHediff：太极免疫这一次 ApplyInner，并把同一次调用
+//       重定向给施法者（不再「双方都中」）。
+//       施法者一律取 comp.parent.pawn —— ApplyInner 的第二个参数只是
+//       HediffComp_Link.other，在 applyToSelf 类技能里它是被打的目标而非施法者，
+//       拿它当反射对象会把太极者自己的自增益甩给无辜目标（本轮修正的真 bug）。
+//     眩晕反射用 reflectingTaijiControl、Hediff 用 reflectingTaijiHediff 防互转。
 //   ★ 2026-12-22 再追加：任何对太极 Pawn 的 Kill(dinfo, exactCulprit)（如厚岩顶 99999 Crush 后的
 //     直接 Kill）都不再直接死亡，而是把同一个 Kill 调用原样反射给攻击者/最近敌人
 //     （attacker.Kill(dinfo, exactCulprit)，非 Pawn 攻击者也走 Thing.Kill）——
 //     这样 mod 对 Kill 的特定处理也能跟着走。然后自己挂原版灵能过载对应的
 //     PsychicShock（ Consciousness 0.1 → Downed，7500 tick ）。
-//     用 reflectingTaijiKill 标记防两个太极互杀；用 reflectingTaijiDamage 防伤害反射互弹。
+//     用 reflectingTaijiKill 标记防两个太极互杀（标记期间「发起反射的那个 pawn」自己再被
+//     Kill 仍然只吸收不反射，不会被自己反射的余波顺手杀掉）；用 reflectingTaijiDamage 防伤害反射互弹。
 // ============================================================================
 
 using System;
 using System.Collections.Generic;
+using System.Reflection;
+using HarmonyLib;
 using RimWorld;
 using Verse;
 
 using Binguin.Helper;
+using Binguin.Util;
 
 namespace Binguin.Feature.Psionics
 {
@@ -76,11 +84,12 @@ namespace Binguin.Feature.Psionics
             {
                 base.Apply(target, dest);
                 Pawn caster = parent.pawn;
-                if (caster == null || caster.Map == null)
+                if (caster == null || caster.Map == null || caster.health == null)
                 {
                     return;
                 }
-                HediffDef def = DefDatabase<HediffDef>.GetNamedSilentFail(BinguinPsycastUtility.TaijiHediff);
+                // 太极 HediffDef 与反射补丁共用同一份懒加载缓存（见 PsionicsPatches.TaijiDef）
+                HediffDef def = PsionicsPatches.TaijiDef;
                 if (def == null)
                 {
                     BinguinLogUtility.Log("太极 hediff def 缺失", severity: 1, isDebug: false);
@@ -161,27 +170,28 @@ namespace Binguin.Feature.Psionics
     // ==================== 灵能通用 Harmony 补丁方法 ====================
     public static class PsionicsPatches
     {
-        // ★ 性能：PreApplyDamage 是全游戏每一次 pawn 伤害的热路径，def 查一次缓存一次
-        //   （与 Feature/Appearance 滑冰补丁同一口径：bool 标记，不用 null 当哨兵）。
-        private static HediffDef cachedTaijiDef;
-        private static bool taijiDefLookedUp;
+        // ★ 性能：PreApplyDamage 是全游戏每一次 pawn 伤害的热路径，def 只查一次并缓存
+        //   （Binguin.Util.DefLookup，retryIfMissing=false = 原来「查不到也不重试」的口径）。
+        private static readonly DefLookup<HediffDef> taijiDefLookup =
+            new DefLookup<HediffDef>(BinguinPsycastUtility.TaijiHediff, false);
 
         // 防止两个太极互相无限反射：只包住「我们主动 TakeDamage 反射」的那一下
         private static bool reflectingTaijiDamage;
         // 防止两个太极互相 Kill 反射：只包住「我们主动 Kill 反射」的那一下
         private static bool reflectingTaijiKill;
+        // 发起本次 Kill 反射的太极 Pawn：标记期间它自己再被 Kill 也只吸收，不被反射余波顺手杀掉
+        private static Pawn killReflectOrigin;
 
-        private static HediffDef TaijiDef
+        internal static HediffDef TaijiDef
         {
-            get
-            {
-                if (!taijiDefLookedUp)
-                {
-                    taijiDefLookedUp = true;
-                    cachedTaijiDef = DefDatabase<HediffDef>.GetNamedSilentFail(BinguinPsycastUtility.TaijiHediff);
-                }
-                return cachedTaijiDef;
-            }
+            get { return taijiDefLookup.Value; }
+        }
+
+        // 该 Pawn 当前是否处于太极状态（伤害 / 眩晕 / Hediff / Kill 四条反射共用）
+        private static bool HasTaiji(Pawn pawn)
+        {
+            HediffDef def = TaijiDef;
+            return def != null && pawn != null && pawn.health != null && pawn.health.hediffSet.HasHediff(def);
         }
 
         // ---- 太极：免疫伤害，并把同一次攻击直接反射给攻击者 ----
@@ -194,8 +204,7 @@ namespace Binguin.Feature.Psionics
                 {
                     return true;
                 }
-                HediffDef taijiDef = TaijiDef;
-                if (taijiDef == null || !__instance.health.hediffSet.HasHediff(taijiDef))
+                if (!HasTaiji(__instance))
                 {
                     return true;
                 }
@@ -275,15 +284,9 @@ namespace Binguin.Feature.Psionics
         }
 
         // ==================== 控制技能负面状态反射（2026-12-22） ====================
-        // 眩晕反射：StunFor 执行完后，如果被打的是太极，就把同秒数的眩晕也施加给施法者。
+        // 眩晕反射：StunFor 执行完后，如果被打的是太极，就把同样 tick 数的眩晕也施加给施法者。
         // 用静态标记防止两个太极互相无限眩晕。
         private static bool reflectingTaijiControl;
-
-        private static bool HasTaiji(Pawn pawn)
-        {
-            HediffDef def = TaijiDef;
-            return def != null && pawn != null && pawn.health != null && pawn.health.hediffSet.HasHediff(def);
-        }
 
         public static void TaijiStunForPostfix(StunHandler __instance, int ticks, Thing instigator,
             bool addBattleLog = true, bool showMote = true, bool disableRotation = false)
@@ -297,6 +300,11 @@ namespace Binguin.Feature.Psionics
                 Pawn victim = __instance.parent as Pawn;
                 Pawn caster = instigator as Pawn;
                 if (victim == null || caster == null || caster == victim || caster.Dead || !caster.Spawned)
+                {
+                    return;
+                }
+                // 原版自己也按 stances?.stunner 判空（机械体等可能没有），直接解引用会抛异常
+                if (caster.stances == null || caster.stances.stunner == null)
                 {
                     return;
                 }
@@ -316,82 +324,116 @@ namespace Binguin.Feature.Psionics
             }
             catch (Exception e)
             {
-                BinguinLogUtility.Log("太极反射眩晕异常：" + e.Message, severity: 1, isDebug: false);
+                BinguinLogUtility.Log("太极反射眩晕异常：" + DescribeException(e), severity: 1, isDebug: false);
             }
         }
 
-        // Hediff 反射（正负一视同仁）：只处理 CompAbilityEffect_GiveHediff（原版 Stun/Burden/
-        // BlindingPulse/VertigoPulse/Focus 这类技能走的就是它）。
-        // 记录 ApplyInner 之前的同 def Hediff，postfix 发现确实新增了 → 复制给施法者。
-        public static void TaijiGiveHediffPrefix(CompAbilityEffect_GiveHediff __instance, Pawn target, out Hediff __state)
+        // ==================== Hediff 免疫 + 反射（2026-12-22） ====================
+        // 只处理 CompAbilityEffect_GiveHediff（原版 Stun/Burden/BlindingPulse/VertigoPulse/Focus 等，
+        // 含子类 CompAbilityEffect_GiveHediffPsychic）：目标带太极 → 拦下这一次 ApplyInner，
+        // 改为对施法者执行同一次 ApplyInner。正负一视同仁；持续时间、精神抵抗、replaceExisting、
+        // onlyBrain、HediffComp_Disappears 全部沿用原版逻辑，不用自己照抄字段。
+        //
+        // ★ 「施法者」只能取 comp.parent.pawn，不能用 ApplyInner 的第二个参数 other。
+        //   1.7 原版 CompAbilityEffect_GiveHediff.Apply 有两条调用（反编译确认）：
+        //     · applyToTarget                 → ApplyInner(target.Pawn, parent.pawn)
+        //     · applyToSelf / onlyApplyToSelf → ApplyInner(parent.pawn, target.Pawn)
+        //   也就是第二条里 other 是「被打的人」而不是施法者；other 在 ApplyInner 内部也只用来
+        //   填 HediffComp_Link.other。若按 other 反射，太极者自己的自增益会被取消并甩给无辜目标。
+        //
+        // ★ 为什么用反射：ApplyInner 是 protected，本模组既不是它的派生类、也无法从外部拿到
+        //   vanilla 实例的受保护成员（C# protected 访问规则）；调公共的 Apply 又会重复 base.Apply
+        //   的音效/播报/好感度，并且会按 applyToTarget/applyToSelf 重新分叉。所以反射调原方法是
+        //   唯一「行为完全等同原版、只是换个承受者」的写法。找不到方法时只放行、不拦原版。
+        private static bool reflectingTaijiHediff;
+        private static MethodInfo applyInnerMethod;
+        private static bool applyInnerLookedUp;
+
+        // 查一次缓存一次（同 TaijiDef 的口径）；签名变了就报一次警告并永久放弃该功能
+        private static MethodInfo ApplyInnerMethod
         {
-            __state = null;
-            try
+            get
             {
-                if (target == null || target.health == null || __instance == null || __instance.Props == null)
+                if (!applyInnerLookedUp)
                 {
-                    return;
+                    applyInnerLookedUp = true;
+                    applyInnerMethod = AccessTools.Method(typeof(CompAbilityEffect_GiveHediff), "ApplyInner",
+                        new Type[] { typeof(Pawn), typeof(Pawn) });
+                    if (applyInnerMethod == null)
+                    {
+                        BinguinLogUtility.Log("未找到 CompAbilityEffect_GiveHediff.ApplyInner(Pawn, Pawn)，"
+                            + "太极 Hediff 反射不可用（原版方法签名已变）", severity: 1, isDebug: false);
+                    }
                 }
-                HediffDef def = __instance.Props.hediffDef;
-                if (def != null)
-                {
-                    __state = target.health.hediffSet.GetFirstHediffOfDef(def);
-                }
-            }
-            catch (Exception)
-            {
-                __state = null;
+                return applyInnerMethod;
             }
         }
 
-        public static void TaijiGiveHediffPostfix(CompAbilityEffect_GiveHediff __instance, Pawn target, Pawn other, Hediff __state)
+        public static bool TaijiGiveHediffPrefix(CompAbilityEffect_GiveHediff __instance, Pawn target)
         {
             try
             {
-                if (__instance == null || __instance.Props == null || target == null || other == null || other == target)
+                if (__instance == null || __instance.Props == null || __instance.Props.hediffDef == null || target == null)
                 {
-                    return;
+                    return true;
                 }
-                if (other.health == null || other.Dead || !other.Spawned || !HasTaiji(target))
+                // 正在把反射的 Hediff 落回施法者：让它正常生效，防止两个太极互转
+                if (reflectingTaijiHediff || !HasTaiji(target))
                 {
-                    return;
+                    return true;
                 }
-                HediffDef def = __instance.Props.hediffDef;
-                if (def == null)
+                Pawn caster = __instance.parent == null ? null : __instance.parent.pawn;
+                if (caster == null || caster == target)
                 {
-                    return;
+                    // 拿不到施法者，或这本来就是「太极者给自己上状态」→ 完全按原版走
+                    return true;
                 }
-                Hediff applied = target.health.hediffSet.GetFirstHediffOfDef(def);
-                if (applied == null || applied == __state)
+                if (caster.health == null || caster.Dead || !caster.Spawned)
                 {
-                    return; // 被抵抗 / 没真的新增（原本就有同一个 hediff）：不反射
+                    return true; // 施法者接不住 → 不重定向，也不拦原效果
                 }
-                ReflectControlHediff(applied, other);
+                MethodInfo applyInner = ApplyInnerMethod;
+                if (applyInner == null)
+                {
+                    return true;
+                }
+                // 反射已开始：即使这一趟内部出错也不再让原版对太极目标生效（否则会变成「既中招又反射」）
+                reflectingTaijiHediff = true;
+                try
+                {
+                    applyInner.Invoke(__instance, new object[] { caster, target });
+                }
+                catch (Exception e)
+                {
+                    BinguinLogUtility.Log("太极把 Hediff 反射给施法者失败：" + DescribeException(e),
+                        severity: 1, isDebug: false);
+                }
+                finally
+                {
+                    reflectingTaijiHediff = false;
+                }
+                return false; // 太极目标对本次 Hediff 免疫
             }
             catch (Exception e)
             {
-                BinguinLogUtility.Log("太极反射 Hediff 异常：" + e.Message, severity: 1, isDebug: false);
+                BinguinLogUtility.Log("太极反射 Hediff 异常：" + DescribeException(e), severity: 1, isDebug: false);
+                return true; // 前置检查出错时不阻断原效果
             }
         }
 
-        // 把已经施加在目标身上的 Hediff（无论正面/负面）复制一份挂到施法者身上，
-        // 尽量保留 Severity / 消失倒计时（原版技能的持续时间放在 HediffComp_Disappears）。
-        private static void ReflectControlHediff(Hediff source, Pawn to)
+        // 反射调用会把原版异常包在 TargetInvocationException.InnerException 里，日志要打真正的原因
+        private static string DescribeException(Exception e)
         {
-            HediffDef def = source.def;
-            if (def == null || to == null || to.health == null)
+            if (e == null)
             {
-                return;
+                return "null";
             }
-            Hediff copy = HediffMaker.MakeHediff(def, to, null);
-            copy.Severity = source.Severity;
-            HediffComp_Disappears srcDisappears = source.TryGetComp<HediffComp_Disappears>();
-            HediffComp_Disappears dstDisappears = copy.TryGetComp<HediffComp_Disappears>();
-            if (srcDisappears != null && dstDisappears != null)
+            Exception inner = e.InnerException;
+            if (inner == null)
             {
-                dstDisappears.ticksToDisappear = srcDisappears.ticksToDisappear;
+                return e.GetType().Name + ": " + e.Message;
             }
-            to.health.AddHediff(copy);
+            return inner.GetType().Name + ": " + inner.Message;
         }
 
         // ==================== Kill → 原样反射 Kill + 自己晕倒（2026-12-22） ====================
@@ -412,26 +454,45 @@ namespace Binguin.Feature.Psionics
                 {
                     return true;
                 }
-                // 这个 Kill 本身就是被另一个太极反射过来的：不再反射，让对方正常死（防无限互杀）
+                // Kill 反射进行中（reflectingTaijiKill）分两种情况：
+                //   · 来杀的是「发起这次反射的太极」自己（对方死亡流程里的连带伤害，如爆炸/处决链）
+                //     → 仍然吸收 + 心灵冲击。旧实现此时直接放行，等于太极者会被自己反射出去的那一下杀掉。
+                //   · 来杀的是别人（多半是对方太极吃到了我们反射过去的 Kill）
+                //     → 不再反射，让对方正常死，防无限互杀。
                 if (reflectingTaijiKill)
                 {
-                    return true;
+                    if (__instance != killReflectOrigin)
+                    {
+                        return true;
+                    }
+                    ApplyTaijiShock(__instance);
+                    BinguinLogUtility.Log("太极 Kill 反射途中再次被杀：只吸收不反射（" + __instance.LabelShort + "）");
+                    return false;
                 }
                 DamageInfo src = dinfo.HasValue ? dinfo.Value : default(DamageInfo);
                 Thing attacker = ResolveTaijiAttacker(__instance, src);
                 if (attacker != null && attacker != __instance && !attacker.Destroyed)
                 {
                     bool prev = reflectingTaijiKill;
+                    Pawn prevOrigin = killReflectOrigin;
                     reflectingTaijiKill = true;
+                    killReflectOrigin = __instance;
                     try
                     {
                         // 真正反射 Kill 调用本身（不是 TakeDamage）：dinfo 可能为 null，
                         // 原样传给 Thing.Kill(DamageInfo?, Hediff)，exactCulprit 也一并传。
                         attacker.Kill(dinfo, exactCulprit);
                     }
+                    catch (Exception e)
+                    {
+                        // 反射目标那边炸了不该让本方的免死/晕倒流程一起中断
+                        BinguinLogUtility.Log("太极 Kill 反射给攻击者时异常：" + DescribeException(e),
+                            severity: 2, isDebug: false);
+                    }
                     finally
                     {
                         reflectingTaijiKill = prev;
+                        killReflectOrigin = prevOrigin;
                     }
                 }
                 ApplyTaijiShock(__instance);
@@ -440,7 +501,7 @@ namespace Binguin.Feature.Psionics
             }
             catch (Exception e)
             {
-                BinguinLogUtility.Log("太极 Kill 反射异常：" + e.Message, severity: 2, isDebug: false);
+                BinguinLogUtility.Log("太极 Kill 反射异常：" + DescribeException(e), severity: 2, isDebug: false);
                 return true;
             }
         }

@@ -562,9 +562,8 @@ namespace Binguin.Patch
             MethodInfo giveHediffApplyInner = AccessTools.Method(typeof(CompAbilityEffect_GiveHediff), "ApplyInner",
                 new Type[] { typeof(Pawn), typeof(Pawn) });
             SafePatch(harmony, giveHediffApplyInner,
-                "冰鹅灵能：CompAbilityEffect_GiveHediff.ApplyInner（太极反射 Hediff，正负都反射）",
-                typeof(PsionicsPatches), "TaijiGiveHediffPrefix",
-                typeof(PsionicsPatches), "TaijiGiveHediffPostfix");
+                "冰鹅灵能：CompAbilityEffect_GiveHediff.ApplyInner（太极免疫 Hediff 并转给施法者）",
+                typeof(PsionicsPatches), "TaijiGiveHediffPrefix", null, null);
 
             // 太极：任何 Kill → 转为反伤，然后自己虚脱（Downed）15 秒
             MethodInfo pawnKill = AccessTools.Method(typeof(Pawn), "Kill",
