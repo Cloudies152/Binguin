@@ -562,7 +562,7 @@ namespace Binguin.Patch
             MethodInfo giveHediffApplyInner = AccessTools.Method(typeof(CompAbilityEffect_GiveHediff), "ApplyInner",
                 new Type[] { typeof(Pawn), typeof(Pawn) });
             SafePatch(harmony, giveHediffApplyInner,
-                "冰鹅灵能：CompAbilityEffect_GiveHediff.ApplyInner（太极反射负面 Hediff）",
+                "冰鹅灵能：CompAbilityEffect_GiveHediff.ApplyInner（太极反射 Hediff，正负都反射）",
                 typeof(PsionicsPatches), "TaijiGiveHediffPrefix",
                 typeof(PsionicsPatches), "TaijiGiveHediffPostfix");
 

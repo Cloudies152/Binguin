@@ -12,8 +12,9 @@
 //   ★ 避免 A/B 两个太极互弹死循环：反射出去的那一下被另一个太极吸收时只吸收、
 //     不再触发反射（静态标记 reflectingTaijiDamage，在 finally 里复位）。
 //   ★ 2026-12-22 追加：控制技能的负面状态也反射——眩晕（StunHandler.StunFor）和
-//     CompAbilityEffect_GiveHediff 给的 isBad Hediff（减速/致盲/眩晕等）都挂回施法者；
-//     正面 Hediff 不反射。眩晕反射也用静态标记 reflectingTaijiControl 防互弹。
+//     CompAbilityEffect_GiveHediff 给的 Hediff（减速/致盲/眩晕等）都挂回施法者。
+//     ★ 同日再改：正面 Hediff 也反射（一视同仁），不再过滤 isBad。
+//     眩晕反射用静态标记 reflectingTaijiControl 防互弹。
 // ============================================================================
 
 using System;
@@ -311,9 +312,9 @@ namespace Binguin.Feature.Psionics
             }
         }
 
-        // 负面 Hediff 反射：只处理 CompAbilityEffect_GiveHediff（原版 Stun/Burden/
-        // BlindingPulse/VertigoPulse 这类控制技能走的就是它）。
-        // 记录 ApplyInner 之前的同 def Hediff，postfix 发现确实新增了且 isBad → 复制给施法者。
+        // Hediff 反射（正负一视同仁）：只处理 CompAbilityEffect_GiveHediff（原版 Stun/Burden/
+        // BlindingPulse/VertigoPulse/Focus 这类技能走的就是它）。
+        // 记录 ApplyInner 之前的同 def Hediff，postfix 发现确实新增了 → 复制给施法者。
         public static void TaijiGiveHediffPrefix(CompAbilityEffect_GiveHediff __instance, Pawn target, out Hediff __state)
         {
             __state = null;
@@ -348,7 +349,7 @@ namespace Binguin.Feature.Psionics
                     return;
                 }
                 HediffDef def = __instance.Props.hediffDef;
-                if (def == null || !def.isBad)
+                if (def == null)
                 {
                     return;
                 }
@@ -361,16 +362,16 @@ namespace Binguin.Feature.Psionics
             }
             catch (Exception e)
             {
-                BinguinLogUtility.Log("太极反射负面状态异常：" + e.Message, severity: 1, isDebug: false);
+                BinguinLogUtility.Log("太极反射 Hediff 异常：" + e.Message, severity: 1, isDebug: false);
             }
         }
 
-        // 把已经施加在目标身上的负面 Hediff 复制一份挂到施法者身上，
-        // 尽量保留 Severity / 消失倒计时（原版控制技能的持续时间放在 HediffComp_Disappears）。
+        // 把已经施加在目标身上的 Hediff（无论正面/负面）复制一份挂到施法者身上，
+        // 尽量保留 Severity / 消失倒计时（原版技能的持续时间放在 HediffComp_Disappears）。
         private static void ReflectControlHediff(Hediff source, Pawn to)
         {
             HediffDef def = source.def;
-            if (def == null || !def.isBad || to == null || to.health == null)
+            if (def == null || to == null || to.health == null)
             {
                 return;
             }
