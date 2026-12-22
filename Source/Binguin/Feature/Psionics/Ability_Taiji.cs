@@ -19,13 +19,12 @@
 //       HediffComp_Link.other，在 applyToSelf 类技能里它是被打的目标而非施法者，
 //       拿它当反射对象会把太极者自己的自增益甩给无辜目标（本轮修正的真 bug）。
 //     眩晕反射用 reflectingTaijiControl、Hediff 用 reflectingTaijiHediff 防互转。
-//   ★ 2026-12-22 再追加：任何对太极 Pawn 的 Kill(dinfo, exactCulprit)（如厚岩顶 99999 Crush 后的
-//     直接 Kill）都不再直接死亡，而是把同一个 Kill 调用原样反射给攻击者/最近敌人
-//     （attacker.Kill(dinfo, exactCulprit)，非 Pawn 攻击者也走 Thing.Kill）——
-//     这样 mod 对 Kill 的特定处理也能跟着走。然后自己挂原版灵能过载对应的
-//     PsychicShock（ Consciousness 0.1 → Downed，7500 tick ）。
-//     用 reflectingTaijiKill 标记防两个太极互杀（标记期间「发起反射的那个 pawn」自己再被
-//     Kill 仍然只吸收不反射，不会被自己反射的余波顺手杀掉）；用 reflectingTaijiDamage 防伤害反射互弹。
+//   ★ 2026-12-22 再追加（后又按用户要求收窄）：只有厚岩顶塌方那种 Kill
+//     （dinfo.Value.Category == DamageInfo.SourceCategory.Collapse）才不再直接死亡，
+//     而是把同一个 Kill(dinfo, exactCulprit) 原样反射给攻击者/最近敌人；
+//     普通 Kill（其他来源/无 dinfo）照常生效，不再做全量反 Kill。
+//     反射后自己挂原版灵能过载对应的 PsychicShock（Consciousness 0.1 → Downed，7500 tick）。
+//     用 reflectingTaijiKill 标记防两个太极互杀；用 reflectingTaijiDamage 防伤害反射互弹。
 // ============================================================================
 
 using System;
@@ -436,12 +435,12 @@ namespace Binguin.Feature.Psionics
             return inner.GetType().Name + ": " + inner.Message;
         }
 
-        // ==================== Kill → 原样反射 Kill + 自己晕倒（2026-12-22） ====================
-        // Pawn.Kill 的 prefix：带太极的 Pawn 被任何来源 Kill 时，不进入原版死亡流程，
-        // 而是对攻击者/最近敌人调用同一份 Kill(dinfo, exactCulprit)（真正的 Kill 反射，
-        // 让 mod 特化的 Kill 行为也一起生效）。非 Pawn 攻击者也能吃到 Thing.Kill。
-        // 然后给自己挂原版灵能过载对应的 PsychicShock（7500 tick 后自行恢复）。
-        // 返回 false 阻止原版 Kill。
+        // ==================== 厚岩顶塌方 Kill → 原样反射 Kill + 自己晕倒（2026-12-22；之后收窄） ====================
+        // Pawn.Kill 的 prefix：只处理厚岩顶塌方那一类 Kill（DamageInfo.SourceCategory.Collapse）。
+        // 带太极的 Pawn 被这种 Kill 时，不进入原版死亡流程，而是对攻击者/最近敌人调用
+        // 同一份 Kill(dinfo, exactCulprit)（真正 Kill 反射，保留 mod 特定处理）。
+        // 然后给自己挂原版 PsychicShock（7500 tick 后自行恢复）。返回 false 阻止原版 Kill。
+        // 其他普通 Kill 一律 return true，照常死亡——2026-12-22 用户要求删掉全量反 Kill。
         public static bool TaijiKillPrefix(Pawn __instance, DamageInfo? dinfo, Hediff exactCulprit = null)
         {
             try
@@ -451,6 +450,11 @@ namespace Binguin.Feature.Psionics
                     return true;
                 }
                 if (!HasTaiji(__instance))
+                {
+                    return true;
+                }
+                // 只认厚岩顶塌方：原版 RoofCollapserImmediate 的 Kill 带 SourceCategory.Collapse
+                if (!dinfo.HasValue || dinfo.Value.Category != DamageInfo.SourceCategory.Collapse)
                 {
                     return true;
                 }
