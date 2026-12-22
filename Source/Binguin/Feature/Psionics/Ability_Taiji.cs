@@ -15,10 +15,12 @@
 //     CompAbilityEffect_GiveHediff 给的 Hediff（减速/致盲/眩晕等）都挂回施法者。
 //     ★ 同日再改：正面 Hediff 也反射（一视同仁），不再过滤 isBad。
 //     眩晕反射用静态标记 reflectingTaijiControl 防互弹。
-//   ★ 2026-12-22 再追加：任何对太极 Pawn 的 Kill(dinfo)（如厚岩顶 99999 Crush 后的直接 Kill）
-//     不再直接死亡，而是转为同样的伤害反射（无伤害信息时用 99999 Crush），然后自己
-//     直接挂原版「灵能过载」对应的 PsychicShock（psychic shock）Hediff， Consciousness 0.1 → Downed。
-//     用 reflectingTaijiDamage 标记保证反射出去的伤害不再被另一个太极二次反射。
+//   ★ 2026-12-22 再追加：任何对太极 Pawn 的 Kill(dinfo, exactCulprit)（如厚岩顶 99999 Crush 后的
+//     直接 Kill）都不再直接死亡，而是把同一个 Kill 调用原样反射给攻击者/最近敌人
+//     （attacker.Kill(dinfo, exactCulprit)，非 Pawn 攻击者也走 Thing.Kill）——
+//     这样 mod 对 Kill 的特定处理也能跟着走。然后自己挂原版灵能过载对应的
+//     PsychicShock（ Consciousness 0.1 → Downed，7500 tick ）。
+//     用 reflectingTaijiKill 标记防两个太极互杀；用 reflectingTaijiDamage 防伤害反射互弹。
 // ============================================================================
 
 using System;
@@ -166,6 +168,8 @@ namespace Binguin.Feature.Psionics
 
         // 防止两个太极互相无限反射：只包住「我们主动 TakeDamage 反射」的那一下
         private static bool reflectingTaijiDamage;
+        // 防止两个太极互相 Kill 反射：只包住「我们主动 Kill 反射」的那一下
+        private static bool reflectingTaijiKill;
 
         private static HediffDef TaijiDef
         {
@@ -390,12 +394,12 @@ namespace Binguin.Feature.Psionics
             to.health.AddHediff(copy);
         }
 
-        // ==================== Kill → 反伤 + 自己晕倒（2026-12-22） ====================
+        // ==================== Kill → 原样反射 Kill + 自己晕倒（2026-12-22） ====================
         // Pawn.Kill 的 prefix：带太极的 Pawn 被任何来源 Kill 时，不进入原版死亡流程，
-        // 而是把 Kill 携带的 DamageInfo 当成一次伤害反射给攻击者/最近敌人，
+        // 而是对攻击者/最近敌人调用同一份 Kill(dinfo, exactCulprit)（真正的 Kill 反射，
+        // 让 mod 特化的 Kill 行为也一起生效）。非 Pawn 攻击者也能吃到 Thing.Kill。
         // 然后给自己挂原版灵能过载对应的 PsychicShock（7500 tick 后自行恢复）。
         // 返回 false 阻止原版 Kill。
-
         public static bool TaijiKillPrefix(Pawn __instance, DamageInfo? dinfo, Hediff exactCulprit = null)
         {
             try
@@ -408,34 +412,30 @@ namespace Binguin.Feature.Psionics
                 {
                     return true;
                 }
-                // 没有有效伤害信息（例如脚本/调试 Kill()、疾病致死）时，用等价的致死 Crush
-                DamageInfo src;
-                if (dinfo.HasValue && dinfo.Value.Def != null && dinfo.Value.Amount > 0f)
+                // 这个 Kill 本身就是被另一个太极反射过来的：不再反射，让对方正常死（防无限互杀）
+                if (reflectingTaijiKill)
                 {
-                    src = dinfo.Value;
+                    return true;
                 }
-                else
-                {
-                    src = new DamageInfo(DamageDefOf.Crush, 99999f, 999f, -1f, null, null, null);
-                }
+                DamageInfo src = dinfo.HasValue ? dinfo.Value : default(DamageInfo);
                 Thing attacker = ResolveTaijiAttacker(__instance, src);
                 if (attacker != null && attacker != __instance && !attacker.Destroyed)
                 {
-                    DamageInfo reflected = new DamageInfo(src.Def, src.Amount, src.ArmorPenetrationInt,
-                        src.Angle, __instance, null, src.Weapon);
-                    bool prev = reflectingTaijiDamage;
-                    reflectingTaijiDamage = true;
+                    bool prev = reflectingTaijiKill;
+                    reflectingTaijiKill = true;
                     try
                     {
-                        attacker.TakeDamage(reflected);
+                        // 真正反射 Kill 调用本身（不是 TakeDamage）：dinfo 可能为 null，
+                        // 原样传给 Thing.Kill(DamageInfo?, Hediff)，exactCulprit 也一并传。
+                        attacker.Kill(dinfo, exactCulprit);
                     }
                     finally
                     {
-                        reflectingTaijiDamage = prev;
+                        reflectingTaijiKill = prev;
                     }
                 }
                 ApplyTaijiShock(__instance);
-                BinguinLogUtility.Log("太极 Kill 反伤：" + __instance.LabelShort + " 触发虚脱");
+                BinguinLogUtility.Log("太极 Kill 反射：" + __instance.LabelShort + " 触发心灵冲击");
                 return false;
             }
             catch (Exception e)
