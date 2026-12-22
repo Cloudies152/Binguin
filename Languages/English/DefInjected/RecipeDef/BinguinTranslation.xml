@@ -64,6 +64,6 @@
   <Recipe_Binguin_PumpShotgunM870.jobString>Making Binguin pump shotgun...</Recipe_Binguin_PumpShotgunM870.jobString>
   <Recipe_Binguin_LightRifle.jobString>Making Binguin light rifle...</Recipe_Binguin_LightRifle.jobString>
   <Binguin_MakeFrostIron.jobString>Smelting cold iron...</Binguin_MakeFrostIron.jobString>
-  <Recipe_Binguin_BlackDayLance.label>Make Daybreak of the Black Night</Recipe_Binguin_BlackDayLance.label>
-  <Recipe_Binguin_BlackDayLance.jobString>Making Daybreak of the Black Night...</Recipe_Binguin_BlackDayLance.jobString>
+  <Recipe_Binguin_BlackDayLance.label>Make Night of Daylight</Recipe_Binguin_BlackDayLance.label>
+  <Recipe_Binguin_BlackDayLance.jobString>Making Night of Daylight...</Recipe_Binguin_BlackDayLance.jobString>
 </LanguageData>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  黑夜之昼（铳枪）—— 2026-12-22 用户需求（AI 辅助生成）
+  白昼之夜（铳枪）—— 2026-12-22 用户需求（AI 辅助生成）
   · 归属：霰雪无垠（Binguin_ResearchEndlessSnow）终极近战武器
   · 类型：纯近战武器（不加 verbs；主动技能走 Ability 系统，见 BlackDayLance.cs）
   · 常态：枪尖 Poke 36 伤 / 0.95 秒 / 60% 穿甲 + 8 点「白夜」钝击（20% 冰爆）；
@@ -21,11 +21,11 @@
     <workerClass>Binguin.Feature.IceCombat.DamageWorker_BinguinBluntUltra, Binguin</workerClass>
   </DamageDef>
 
-  <!-- ============ 白夜炮击（装备黑夜之昼时授予的主动技能） ============ -->
+  <!-- ============ 白夜炮击（装备白昼之夜时授予的主动技能） ============ -->
   <AbilityDef>
     <defName>Binguin_AbilityBlackDayBombardment</defName>
     <label>白夜炮击</label>
-    <description>将黑夜之昼的炮膛抵向目标：以落点为中心，引爆一发主爆弹与上下左右四发卫星爆弹。中心 32 钝击（半径 3.2，65% 穿甲），卫星各 20 钝击（半径 2.3，45% 穿甲），伤害随近战伤害倍率与武器品质缩放，并按每点面板伤害 2% 累积冰爆。爆炸不会伤到施法者自己，其余单位无差别。</description>
+    <description>将白昼之夜的炮膛抵向目标：以落点为中心，引爆一发主爆弹与上下左右四发卫星爆弹。中心 32 钝击（半径 3.2，65% 穿甲），卫星各 20 钝击（半径 2.3，45% 穿甲），伤害随近战伤害倍率与武器品质缩放，并按每点面板伤害 2% 累积冰爆。爆炸不会伤到施法者自己，其余单位无差别。</description>
     <cooldownTicksRange>1800~1800</cooldownTicksRange>
     <verbProperties>
       <verbClass>Verb_CastAbility</verbClass>
@@ -53,10 +53,10 @@
     </comps>
   </AbilityDef>
 
-  <!-- ============ 黑夜之昼（霰雪无垠终极近战铳枪） ============ -->
+  <!-- ============ 白昼之夜（霰雪无垠终极近战铳枪） ============ -->
   <ThingDef ParentName="BaseWeapon">
     <defName>Binguin_BlackDayLance</defName>
-    <label>黑夜之昼</label>
+    <label>白昼之夜</label>
     <description>霰雪无垠的终极铳枪：枪尖是能刺穿极夜的长刃，枪身里却藏着一整个白昼。握紧它，刺出或挥砸；扣下扳机，五发「白夜」爆弹便会在远处把黑夜炸成白昼。\n\n近战：枪尖 36 刺击（60% 穿甲，附带 8 点白夜钝击与冰爆），枪身 20 钝击。\n技能：白夜炮击（30 秒冷却；落点中心 32 钝击/半径 3.2，四发卫星弹各 20 钝击/半径 2.3；伤害吃近战伤害倍率与品质，按面板伤害 2 倍累积冰爆）。爆炸不伤施法者自己，其余单位无差别。</description>
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponMelee/Binguin/BlackDayLance</texPath>
@@ -132,8 +132,8 @@
 
   <RecipeDef>
     <defName>Recipe_Binguin_BlackDayLance</defName>
-    <label>制作黑夜之昼</label>
-    <jobString>正在制作黑夜之昼……</jobString>
+    <label>制作白昼之夜</label>
+    <jobString>正在制作白昼之夜……</jobString>
     <workAmount>52000</workAmount>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
     <workSkill>Crafting</workSkill>

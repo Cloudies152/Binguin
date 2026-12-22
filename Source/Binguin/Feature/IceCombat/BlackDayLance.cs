@@ -1,9 +1,9 @@
 // ============================================================================
-// 黑夜之昼（铳枪）—— 霰雪无垠终极近战武器 + 「白夜炮击」技能
+// 白昼之夜（铳枪）—— 霰雪无垠终极近战武器 + 「白夜炮击」技能
 // （AI 辅助生成，2026-12-22 用户需求）
 //
 // 用户规格：
-//   · 名字：黑夜之昼，武器类型：铳枪，近战武器（不是远程武器，不加 verbs）
+//   · 名字：白昼之夜，武器类型：铳枪，近战武器（不是远程武器，不加 verbs）
 //   · 归属研究：Binguin_ResearchEndlessSnow（霰雪无垠）
 //   · 数值自定；带一个「炮击」技能
 //
@@ -169,7 +169,7 @@ namespace Binguin.Feature.IceCombat
                 {
                     return;
                 }
-                // 只有还装备着黑夜之昼才能放（防止技能残留/其他途径误触发）
+                // 只有还装备着白昼之夜才能放（防止技能残留/其他途径误触发）
                 if (caster.equipment == null || caster.equipment.Primary == null
                     || caster.equipment.Primary.TryGetComp<CompBinguinBlackDayLance>() == null)
                 {
