@@ -115,7 +115,10 @@
     </verbProperties>
     <!-- 冷却 20 秒（描述口径） -->
     <cooldownTicksRange>1200~1200</cooldownTicksRange>
-    <comps>
+        <modExtensions>
+      <li Class="Binguin.Feature.Psionics.DefModExtension_BinguinTaijiSkill, Binguin" />
+    </modExtensions>
+<comps>
       <li Class="Binguin.Feature.Psionics.CompProperties_BinguinTaiji, Binguin">
         <psychic>true</psychic>
         <durationTicks>600</durationTicks>

@@ -161,5 +161,19 @@ namespace Binguin.Feature.Psionics
             }
             return list;
         }
+
+        /// <summary>
+        /// 该 Def 是否带「太极技能」统一标记（DefModExtension_BinguinTaijiSkill）。
+        /// 2026-12-22：给 AbilityDef 打标后，用这个判断而不是比较 defName 字符串。
+        /// </summary>
+        public static bool IsTaijiSkill(Def def)
+        {
+            return def != null && def.HasModExtension<DefModExtension_BinguinTaijiSkill>();
+        }
+
+        public static bool IsTaijiSkill(Ability ability)
+        {
+            return ability != null && IsTaijiSkill(ability.def);
+        }
     }
 }
