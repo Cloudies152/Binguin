@@ -15,6 +15,10 @@
 //     CompAbilityEffect_GiveHediff 给的 Hediff（减速/致盲/眩晕等）都挂回施法者。
 //     ★ 同日再改：正面 Hediff 也反射（一视同仁），不再过滤 isBad。
 //     眩晕反射用静态标记 reflectingTaijiControl 防互弹。
+//   ★ 2026-12-22 再追加：任何对太极 Pawn 的 Kill(dinfo)（如厚岩顶 99999 Crush 后的直接 Kill）
+//     不再直接死亡，而是转为同样的伤害反射（无伤害信息时用 99999 Crush），然后自己
+//     直接挂原版「灵能过载」对应的 PsychicShock（psychic shock）Hediff， Consciousness 0.1 → Downed。
+//     用 reflectingTaijiDamage 标记保证反射出去的伤害不再被另一个太极二次反射。
 // ============================================================================
 
 using System;
@@ -384,6 +388,79 @@ namespace Binguin.Feature.Psionics
                 dstDisappears.ticksToDisappear = srcDisappears.ticksToDisappear;
             }
             to.health.AddHediff(copy);
+        }
+
+        // ==================== Kill → 反伤 + 自己晕倒（2026-12-22） ====================
+        // Pawn.Kill 的 prefix：带太极的 Pawn 被任何来源 Kill 时，不进入原版死亡流程，
+        // 而是把 Kill 携带的 DamageInfo 当成一次伤害反射给攻击者/最近敌人，
+        // 然后给自己挂原版灵能过载对应的 PsychicShock（7500 tick 后自行恢复）。
+        // 返回 false 阻止原版 Kill。
+
+        public static bool TaijiKillPrefix(Pawn __instance, DamageInfo? dinfo, Hediff exactCulprit = null)
+        {
+            try
+            {
+                if (__instance == null || __instance.health == null || __instance.Dead)
+                {
+                    return true;
+                }
+                if (!HasTaiji(__instance))
+                {
+                    return true;
+                }
+                // 没有有效伤害信息（例如脚本/调试 Kill()、疾病致死）时，用等价的致死 Crush
+                DamageInfo src;
+                if (dinfo.HasValue && dinfo.Value.Def != null && dinfo.Value.Amount > 0f)
+                {
+                    src = dinfo.Value;
+                }
+                else
+                {
+                    src = new DamageInfo(DamageDefOf.Crush, 99999f, 999f, -1f, null, null, null);
+                }
+                Thing attacker = ResolveTaijiAttacker(__instance, src);
+                if (attacker != null && attacker != __instance && !attacker.Destroyed)
+                {
+                    DamageInfo reflected = new DamageInfo(src.Def, src.Amount, src.ArmorPenetrationInt,
+                        src.Angle, __instance, null, src.Weapon);
+                    bool prev = reflectingTaijiDamage;
+                    reflectingTaijiDamage = true;
+                    try
+                    {
+                        attacker.TakeDamage(reflected);
+                    }
+                    finally
+                    {
+                        reflectingTaijiDamage = prev;
+                    }
+                }
+                ApplyTaijiShock(__instance);
+                BinguinLogUtility.Log("太极 Kill 反伤：" + __instance.LabelShort + " 触发虚脱");
+                return false;
+            }
+            catch (Exception e)
+            {
+                BinguinLogUtility.Log("太极 Kill 反射异常：" + e.Message, severity: 2, isDebug: false);
+                return true;
+            }
+        }
+
+        // 2026-12-22 用户指定：晕倒直接用原版灵能过载（PsychicShock），不再自己写 HediffDef。
+        // 原版 PsychicShock 的 Consciousness setMax 0.1 → Downed，7500 tick 后自行消失。
+        private static void ApplyTaijiShock(Pawn p)
+        {
+            Hediff existing = p.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.PsychicShock);
+            if (existing != null)
+            {
+                HediffComp_Disappears d = existing.TryGetComp<HediffComp_Disappears>();
+                if (d != null)
+                {
+                    d.ticksToDisappear = 7500;
+                }
+                return;
+            }
+            Hediff shock = HediffMaker.MakeHediff(HediffDefOf.PsychicShock, p, null);
+            p.health.AddHediff(shock);
         }
     }
 }

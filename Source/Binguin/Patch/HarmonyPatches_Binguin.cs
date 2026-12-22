@@ -566,6 +566,13 @@ namespace Binguin.Patch
                 typeof(PsionicsPatches), "TaijiGiveHediffPrefix",
                 typeof(PsionicsPatches), "TaijiGiveHediffPostfix");
 
+            // 太极：任何 Kill → 转为反伤，然后自己虚脱（Downed）15 秒
+            MethodInfo pawnKill = AccessTools.Method(typeof(Pawn), "Kill",
+                new Type[] { typeof(DamageInfo?), typeof(Hediff) });
+            SafePatch(harmony, pawnKill,
+                "冰鹅灵能：Pawn.Kill（太极 Kill 反伤 + 自己晕倒）",
+                typeof(PsionicsPatches), "TaijiKillPrefix", null, null);
+
             // ★ 汇总：以后只要看到「失败/跳过 > 0」就说明有条补丁没挂上（日志上方有具体原因）
             if (patchFail > 0)
             {
