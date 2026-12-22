@@ -5,8 +5,8 @@
 //   · 施放 Binguin_Psycast_Taiji 时，在施法者位置生成 Binguin_TaijiShieldField；
 //     它跟着施法者走，10 秒 Taiji 状态结束后自动消失（靠 CompBinguinTaijiShieldField 的 tick 校验）。
 //   · 盾本身是没有耐久（useHitPoints=false）的视觉 + 拦截罩：
-//     CompProjectileInterceptor（半径 5，参考原版机械族高低角护盾：不设 hitPoints → 没有可消耗预算，
-//     只有 EMP 会暂时断电）。
+//     CompProjectileInterceptor（半径 5；不设 hitPoints、不设 charge*、不设 disarmedByEmpForTicks →
+//     无耐久预算、无充能、不会被 EMP 缴械，存在期间一直有效）。
 //   · 所有打进太极状态的伤害仍走 Taiji 的反射（Pawn.PreApplyDamage）。
 //     外层拦截罩在弹道到位前就挡下子弹、不会走 PreApplyDamage → 由 TaijiShieldPatches
 //     的 postfix 拿 Projectile 伤害信息调同一个 TaijiPreApplyDamage 入口，反射给射手。

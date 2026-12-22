@@ -5,15 +5,15 @@
     CompBinguinTaijiShieldField.EnsureFieldFor(caster) 生成此实体。
   · 实体是太极图案盾（BinguinTaijiShieldVisual），跟随施法者；
     太极状态结束 / 施法者死亡时由 CompTick 自动销毁。
-  · 自带原版 CompProjectileInterceptor（半径 5），参考机械族高低角护盾不设 hitPoints（无消耗预算，
-    只受 EMP 暂时断电）。挡下的弹道由 TaijiShieldPatches.InterceptPostfix 触发太极反射。
+  · 自带原版 CompProjectileInterceptor（半径 5），不设 hitPoints / 充能 / EMP 缴械（无消耗预算，
+    存在期间一直有效）。挡下的弹道由 TaijiShieldPatches.InterceptPostfix 触发太极反射。
 -->
 <Defs>
 
   <ThingDef>
     <defName>Binguin_TaijiShieldField</defName>
     <label>太极盾</label>
-    <description>开启太极时展开的太极盾。拦截罩参考原版机械族高低角护盾：不设可消耗的护盾值，只受 EMP 暂时断电影响；被它拦下的弹道会触发太极反击。</description>
+    <description>开启太极时展开的太极盾。拦截罩没有可消耗的护盾值，也不需要充能，不会被 EMP 缴械；被它拦下的弹道会触发太极反击。</description>
     <thingClass>Binguin.Feature.TaijiShield.BinguinTaijiShieldVisual, Binguin</thingClass>
     <graphicData>
       <texPath>Things/Apparel/Binguin/TaijiShield/TaijiShield_south</texPath>
@@ -28,19 +28,18 @@
     <passability>Standable</passability>
     <fillPercent>0</fillPercent>
     <comps>
-      <!-- 寒门盾同型拦截罩；参考机械族高低角护盾，不设 hitPoints → 无耐久预算（只受 EMP 影响）；颜色偏金白 -->
+      <!-- 寒门盾同型拦截罩；不设 hitPoints → 无耐久预算，也不设充能/EMP 缴械；颜色偏金白 -->
       <li Class="CompProperties_ProjectileInterceptor">
         <radius>5</radius>
         <interceptGroundProjectiles>true</interceptGroundProjectiles>
         <color>(0.95, 0.86, 0.62)</color>
         <reactivateEffect>BulletShieldGenerator_Reactivate</reactivateEffect>
         <activeSound>BulletShield_Ambience</activeSound>
-        <!-- 参考原版机械族低角/高角护盾（ShieldGeneratorBullets / ShieldGeneratorMortar）：
-             不设 hitPoints / startWithMaxHitPoints，没有可被消耗的护盾值预算 → 不靠数字堆「无限耐久」；
-             只有 EMP 会暂时断电（disarmedByEmpForTicks）。 -->
-        <disarmedByEmpForTicks>1080</disarmedByEmpForTicks>
-        <chargeIntervalTicks>600000</chargeIntervalTicks>
-        <chargeDurationTicks>60000</chargeDurationTicks>
+        <!-- 无耐久预算、无充能、无 EMP 缴械：
+             不设 hitPoints（currentHitPoints 保持 -1，CheckIntercept 不会扣），
+             不设 chargeIntervalTicks / chargeDurationTicks（startedChargingTick 一直 -1，不进入 Charging），
+             不设 disarmedByEmpForTicks（EMP 不会让非机械族的太极盾断电）。
+             太极状态结束 → Entity 本身被 CompBinguinTaijiShieldField 销毁。 -->
         <minIdleAlpha>0.2</minIdleAlpha>
         <drawWithNoSelection>True</drawWithNoSelection>
         <alwaysShowHitpointsGizmo>false</alwaysShowHitpointsGizmo>
