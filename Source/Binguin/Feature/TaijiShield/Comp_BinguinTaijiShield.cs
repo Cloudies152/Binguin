@@ -1,11 +1,12 @@
 // ============================================================================
 // 太极盾（2026-12-22 用户需求）
-//   「不是穿在身上的盾——是开 3 级太极技能的时候，展开的一面太极图案高低脚盾。」
+//   「不是穿在身上的盾——是开 3 级太极技能的时候，展开的一面太极图案盾。」
 //
 //   · 施放 Binguin_Psycast_Taiji 时，在施法者位置生成 Binguin_TaijiShieldField；
 //     它跟着施法者走，10 秒 Taiji 状态结束后自动消失（靠 CompBinguinTaijiShieldField 的 tick 校验）。
 //   · 盾本身是没有耐久（useHitPoints=false）的视觉 + 拦截罩：
-//     CompProjectileInterceptor（半径 5、hitPoints 100 万 → 等效无限耐久）。
+//     CompProjectileInterceptor（半径 5，参考原版机械族高低角护盾：不设 hitPoints → 没有可消耗预算，
+//     只有 EMP 会暂时断电）。
 //   · 所有打进太极状态的伤害仍走 Taiji 的反射（Pawn.PreApplyDamage）。
 //     外层拦截罩在弹道到位前就挡下子弹、不会走 PreApplyDamage → 由 TaijiShieldPatches
 //     的 postfix 拿 Projectile 伤害信息调同一个 TaijiPreApplyDamage 入口，反射给射手。

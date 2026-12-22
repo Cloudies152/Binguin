@@ -264,5 +264,5 @@
   <Binguin_FieldCombatBionicEye.label>Field combat bionic eye</Binguin_FieldCombatBionicEye.label>
   <Binguin_FieldCombatBionicEye.description>A bionic eye custom-built for field combat on the frozen plains. Its lens is coated with a frostproof crystal film, and a weather compensation array is fitted at the light intake: rain, snow, sandstorms and dense fog no longer blur the image, and the shooter's accuracy in bad weather is the same as on a clear day. The extra optical gain also raises the wearer's shooting accuracy by another tier.</Binguin_FieldCombatBionicEye.description>
   <Binguin_TaijiShieldField.label>Taiji shield field</Binguin_TaijiShieldField.label>
-  <Binguin_TaijiShieldField.description>The high-low-foot shield of Taiji, unfolded when the Taiji ability is cast. Attacks against it are absorbed and reflected.</Binguin_TaijiShieldField.description>
+  <Binguin_TaijiShieldField.description>The shield unfolded when the Taiji ability is cast. Its interceptor follows the vanilla mech low/high-angle shields: no consumable hit-point budget, only EMP can temporarily disable it. Projectiles it stops trigger the Taiji counter.</Binguin_TaijiShieldField.description>
 </LanguageData>
