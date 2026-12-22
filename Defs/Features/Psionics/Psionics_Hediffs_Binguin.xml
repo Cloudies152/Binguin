@@ -10,7 +10,7 @@
   <HediffDef>
     <defName>Binguin_Hediff_Taiji</defName>
     <label>太极</label>
-    <description>进入太极状态：免疫受到的伤害，并把伤害等量返还给攻击者（没有攻击者时返还给最近的敌人）。</description>
+    <description>太极在体内震荡，会迅速返还伤害。</description>
     <hediffClass>Binguin.Feature.Psionics.Hediff_BinguinTaiji, Binguin</hediffClass>
     <isBad>false</isBad>
     <initialSeverity>1</initialSeverity>
@@ -24,7 +24,6 @@
   <HediffDef>
     <defName>Binguin_Hediff_TaijiBacklash</defName>
     <label>太极反震</label>
-    <description>太极在体内震荡，会迅速返还伤害。</description>
     <hediffClass>Binguin.Feature.Psionics.Hediff_BinguinTaijiBacklash, Binguin</hediffClass>
     <isBad>true</isBad>
     <initialSeverity>1</initialSeverity>
