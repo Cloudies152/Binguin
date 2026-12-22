@@ -49,8 +49,6 @@ namespace Binguin.Feature.Psionics
 
         // Hediff / DamageDef 的 defName 常量
         public const string TaijiHediff = "Binguin_Hediff_Taiji";
-        public const string TaijiBacklashHediff = "Binguin_Hediff_TaijiBacklash";
-        public const string TaijiReturnDamage = "Binguin_TaijiReturnDamage";
         public const string ForceHugHolderHediff = "Binguin_Hediff_ForceHugHolder";
         public const string ForceHugVictimHediff = "Binguin_Hediff_ForceHugVictim";
         public const string NitrogenEnemyHediff = "Binguin_Hediff_LiquidNitrogenFoe";

@@ -3,14 +3,14 @@
 //
 //   进入太极状态（持续 10 秒 = 600 tick）：
 //     · 免疫受到的伤害（Pawn.PreApplyDamage 前缀 → absorbed=true，跳过原版伤害结算）
-//     · 把将要受到的伤害等量「返还」给攻击者（以 hediff 形式挂在攻击者身上，
-//       每 tick 结算 1 点，直到还完）
-//     · 没有指向的攻击者（Instigator 不是 pawn）时，找施法者最近的敌人；
+//     · 把这次伤害「直接反射」给攻击者：立即用原伤害的 DamageDef、数值、穿甲、
+//       角度、武器把同样的伤害打回去（原伤害附带的燃烧/冻伤/流血等也随之生效）
+//     · 攻击者可以是任何 Thing（炮塔、建筑等）；无效的攻击者才退回找最近的敌对 Pawn；
 //       场上没有敌人 → 不返还
+//     · 2026-12-22 用户要求：去掉延时「太极反震」Hediff / 固定伤害类型，改为直接反射
 //
-//   ★ 避免 A/B 两个太极互弹死循环：太极返还的伤害类型是 Binguin_TaijiReturnDamage，
-//     该伤害仍然被太极吸收，但不再触发返还。
-//   ★ 返还伤害用独立 Hediff Binguin_Hediff_TaijiBacklash（Severity = 待结算伤害）。
+//   ★ 避免 A/B 两个太极互弹死循环：反射出去的那一下被另一个太极吸收时只吸收、
+//     不再触发反射（静态标记 reflectingTaijiDamage，在 finally 里复位）。
 // ============================================================================
 
 using System;
@@ -148,45 +148,6 @@ namespace Binguin.Feature.Psionics
         }
     }
 
-    // ==================== 返还伤害 Hediff：挂在攻击者身上 ====================
-    public class Hediff_BinguinTaijiBacklash : HediffWithComps
-    {
-        // 每 tick 最多返还 1 点，直到还完（Severity 就是剩余待结算伤害）
-        public const float DamagePerTick = 1f;
-
-        public override void Tick()
-        {
-            base.Tick();
-            float remaining = Severity;
-            if (remaining <= 0f || pawn == null || pawn.Dead)
-            {
-                return;
-            }
-            float dose = remaining < DamagePerTick ? remaining : DamagePerTick;
-            Severity = remaining - dose;
-            DamageDef dmgDef = DefDatabase<DamageDef>.GetNamedSilentFail(BinguinPsycastUtility.TaijiReturnDamage);
-            if (dmgDef == null)
-            {
-                Severity = 0f;
-                return;
-            }
-            try
-            {
-                pawn.TakeDamage(new DamageInfo(dmgDef, dose, 0f, -1f, null, null, null));
-            }
-            catch (Exception e)
-            {
-                Severity = 0f;
-                BinguinLogUtility.Log("太极返还伤害异常：" + e.Message, severity: 1, isDebug: false);
-            }
-        }
-
-        public override string SeverityLabel
-        {
-            get { return Severity.ToString("0"); }
-        }
-    }
-
     // ==================== 灵能通用 Harmony 补丁方法 ====================
     public static class PsionicsPatches
     {
@@ -194,8 +155,9 @@ namespace Binguin.Feature.Psionics
         //   （与 Feature/Appearance 滑冰补丁同一口径：bool 标记，不用 null 当哨兵）。
         private static HediffDef cachedTaijiDef;
         private static bool taijiDefLookedUp;
-        private static DamageDef cachedTaijiReturnDamage;
-        private static bool taijiReturnLookedUp;
+
+        // 防止两个太极互相无限反射：只包住「我们主动 TakeDamage 反射」的那一下
+        private static bool reflectingTaijiDamage;
 
         private static HediffDef TaijiDef
         {
@@ -210,26 +172,13 @@ namespace Binguin.Feature.Psionics
             }
         }
 
-        private static DamageDef TaijiReturnDamageDef
-        {
-            get
-            {
-                if (!taijiReturnLookedUp)
-                {
-                    taijiReturnLookedUp = true;
-                    cachedTaijiReturnDamage = DefDatabase<DamageDef>.GetNamedSilentFail(BinguinPsycastUtility.TaijiReturnDamage);
-                }
-                return cachedTaijiReturnDamage;
-            }
-        }
-
-        // ---- 太极：免疫伤害并把伤害返还 ----
+        // ---- 太极：免疫伤害，并把同一次攻击直接反射给攻击者 ----
         public static bool TaijiPreApplyDamage(Pawn __instance, ref DamageInfo dinfo, out bool absorbed)
         {
             absorbed = false;
             try
             {
-                if (__instance == null || __instance.health == null || dinfo.Amount <= 0f)
+                if (__instance == null || __instance.health == null || dinfo.Amount <= 0f || dinfo.Def == null)
                 {
                     return true;
                 }
@@ -240,36 +189,54 @@ namespace Binguin.Feature.Psionics
                 }
                 // 处于太极状态：完全吸收这次伤害
                 absorbed = true;
-                DamageDef def = dinfo.Def;
-                if (def != null && def == TaijiReturnDamageDef)
+                // 正在被反射的伤害又打到另一个太极：只吸收，不再反射（防互弹死循环）
+                if (reflectingTaijiDamage)
                 {
-                    // 返还伤害本身不再被返还，防止两个太极之间无限弹
                     return false;
                 }
-                float amount = dinfo.Amount;
-                Pawn attacker = ResolveTaijiAttacker(__instance, dinfo);
-                if (attacker != null)
+                Thing attacker = ResolveTaijiAttacker(__instance, dinfo);
+                if (attacker == null || attacker == __instance || attacker.Destroyed)
                 {
-                    AddTaijiBacklash(attacker, amount);
+                    return false;
+                }
+                // 直接反射原攻击：同 DamageDef、同数值、同穿甲、同角度、同武器。
+                // 不继承原受害者的 HitPart（不同种族身体部件可能对不上）——让原版
+                // DamageWorker 按攻击者的身体重新选部位，附带的状态（火/冻伤等）也随之生效。
+                DamageInfo reflected = new DamageInfo(dinfo.Def, dinfo.Amount, dinfo.ArmorPenetrationInt,
+                    dinfo.Angle, __instance, null, dinfo.Weapon);
+                reflectingTaijiDamage = true;
+                try
+                {
+                    attacker.TakeDamage(reflected);
+                }
+                finally
+                {
+                    reflectingTaijiDamage = false;
                 }
                 return false;
             }
             catch (Exception e)
             {
-                BinguinLogUtility.Log("太极免疫补丁异常：" + e.Message, severity: 1, isDebug: false);
+                BinguinLogUtility.Log("太极反射补丁异常：" + e.Message, severity: 1, isDebug: false);
                 absorbed = false;
                 return true;
             }
         }
 
-        private static Pawn ResolveTaijiAttacker(Pawn victim, DamageInfo dinfo)
+        // 攻击者：优先直接伤害来源 Thing（Pawn / 炮塔 / 建筑……），
+        // 无效（null、已死、已摧毁、不在图上）才退回到最近的敌对 Pawn。
+        private static Thing ResolveTaijiAttacker(Pawn victim, DamageInfo dinfo)
         {
-            Pawn instigator = dinfo.Instigator as Pawn;
-            if (instigator != null && instigator != victim && instigator.Spawned && !instigator.Dead)
+            Thing instigator = dinfo.Instigator;
+            if (instigator != null && instigator != victim && !instigator.Destroyed
+                && (instigator.Spawned || instigator.SpawnedOrAnyParentSpawned))
             {
-                return instigator;
+                Pawn instigatorPawn = instigator as Pawn;
+                if (instigatorPawn == null || !instigatorPawn.Dead)
+                {
+                    return instigator;
+                }
             }
-            // 没有指向的攻击者 → 最近的敌人
             Map map = victim.Map;
             if (map == null)
             {
@@ -293,30 +260,6 @@ namespace Binguin.Feature.Psionics
                 }
             }
             return best;
-        }
-
-        private static void AddTaijiBacklash(Pawn attacker, float amount)
-        {
-            if (attacker == null || attacker.health == null || amount <= 0f)
-            {
-                return;
-            }
-            HediffDef def = DefDatabase<HediffDef>.GetNamedSilentFail(BinguinPsycastUtility.TaijiBacklashHediff);
-            if (def == null)
-            {
-                return;
-            }
-            Hediff existing = attacker.health.hediffSet.GetFirstHediffOfDef(def);
-            if (existing == null)
-            {
-                existing = HediffMaker.MakeHediff(def, attacker, null);
-                existing.Severity = amount;
-                attacker.health.AddHediff(existing);
-            }
-            else
-            {
-                existing.Severity = existing.Severity + amount;
-            }
         }
     }
 }

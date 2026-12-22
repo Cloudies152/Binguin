@@ -20,27 +20,6 @@
     <scenarioCanAdd>false</scenarioCanAdd>
   </HediffDef>
 
-  <!-- 太极返还：挂在攻击者身上，Severity = 还需返还的伤害 -->
-  <HediffDef>
-    <defName>Binguin_Hediff_TaijiBacklash</defName>
-    <label>太极反震</label>
-    <hediffClass>Binguin.Feature.Psionics.Hediff_BinguinTaijiBacklash, Binguin</hediffClass>
-    <isBad>true</isBad>
-    <initialSeverity>1</initialSeverity>
-    <maxSeverity>100000</maxSeverity>
-    <tendable>false</tendable>
-    <everCurableByItem>false</everCurableByItem>
-    <scenarioCanAdd>false</scenarioCanAdd>
-  </HediffDef>
-
-  <!-- 太极反震伤害类型（会被太极吸收但不再反弹，防止互弹死循环） -->
-  <DamageDef ParentName="BluntBase">
-    <defName>Binguin_TaijiReturnDamage</defName>
-    <label>太极反震</label>
-    <workerClass>DamageWorker_Blunt</workerClass>
-    <deathMessage>{0} 被太极反震震死了。</deathMessage>
-  </DamageDef>
-
   <!-- ============ 1 级「强制拥抱」 ============ -->
   <HediffDef>
     <defName>Binguin_Hediff_ForceHugHolder</defName>
