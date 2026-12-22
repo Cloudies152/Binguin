@@ -4,6 +4,9 @@
   · 施放 Binguin_Psycast_Taiji → CompAbilityEffect_BinguinTaiji.Apply 调
     CompBinguinTaijiShieldField.EnsureFieldFor(caster) 生成此实体。
   · 实体是太极图案盾（BinguinTaijiShieldVisual），跟随施法者；
+    拦截罩的敌我过滤由 TaijiShieldPatches.InterceptFilterPrefix 实现
+    （实体本身不设派系——1.7 的 Thing.SetFaction 拒绝非 Pawn/Building 类别；
+    友军弹直接穿盾，不会被拦下反射给自己人）；
     太极状态结束 / 施法者死亡时由 CompTick 自动销毁。
   · 自带原版 CompProjectileInterceptor（半径 5），不设 hitPoints / 充能 / EMP 缴械（无消耗预算，
     存在期间一直有效）。挡下的弹道由 TaijiShieldPatches.InterceptPostfix 触发太极反射。
@@ -16,13 +19,17 @@
     <description>开启太极时展开的太极盾。拦截罩没有可消耗的护盾值，也不需要充能，不会被 EMP 缴械；被它拦下的弹道会触发太极反击。</description>
     <thingClass>Binguin.Feature.TaijiShield.BinguinTaijiShieldVisual, Binguin</thingClass>
     <graphicData>
+      <!-- ★ 1.7 反编译核对：Graphic_Single.Init 直接加载 req.path（不追加 "_south"，
+           与 Graphic_Multi 不同）。所以这里必须写完整贴图名 ..._south
+           （对应 Textures/Things/Apparel/Binguin/TaijiShield/TaijiShield_south.png）。 -->
       <texPath>Things/Apparel/Binguin/TaijiShield/TaijiShield_south</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(1.6,1.6)</drawSize>
     </graphicData>
     <altitudeLayer>MoteOverhead</altitudeLayer>
     <tickerType>Normal</tickerType>
-    <drawerType>MapMeshAndRealTime</drawerType>
+    <!-- 实时绘制（同原版 MechShield）：拦截罩泡泡逐帧变透明度，不能烘焙进地图块 -->
+    <drawerType>RealtimeOnly</drawerType>
     <drawOffscreen>true</drawOffscreen>
     <useHitPoints>false</useHitPoints>
     <passability>Standable</passability>

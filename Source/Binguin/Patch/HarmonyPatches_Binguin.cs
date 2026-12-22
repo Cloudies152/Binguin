@@ -572,12 +572,14 @@ namespace Binguin.Patch
                 "冰鹅灵能：Pawn.Kill（仅厚岩顶塌方：太极 Kill 反伤 + 自己晕倒）",
                 typeof(PsionicsPatches), "TaijiKillPrefix", null, null);
 
-            // 太极盾：外层拦截罩挡下弹道时，用同一套太极伤害反射回射手
+            // 太极盾：外层拦截罩挡下弹道时，用同一套太极伤害反射回射手；
+            // prefix 负责敌我过滤（射手对施法者无敌意 → 放行穿盾，防止误拦友军并反射回自己人）
             MethodInfo taijiShieldIntercept = AccessTools.Method(typeof(CompProjectileInterceptor), "CheckIntercept",
                 new Type[] { typeof(Projectile), typeof(UnityEngine.Vector3), typeof(UnityEngine.Vector3) });
             SafePatch(harmony, taijiShieldIntercept,
-                "太极盾：CompProjectileInterceptor.CheckIntercept（拦截弹道 → 太极反射）",
-                null, null, typeof(Binguin.Feature.TaijiShield.TaijiShieldPatches), "InterceptPostfix");
+                "太极盾：CompProjectileInterceptor.CheckIntercept（友军放行 + 拦截弹道 → 太极反射）",
+                typeof(Binguin.Feature.TaijiShield.TaijiShieldPatches), "InterceptFilterPrefix",
+                typeof(Binguin.Feature.TaijiShield.TaijiShieldPatches), "InterceptPostfix");
 
             // ★ 汇总：以后只要看到「失败/跳过 > 0」就说明有条补丁没挂上（日志上方有具体原因）
             if (patchFail > 0)

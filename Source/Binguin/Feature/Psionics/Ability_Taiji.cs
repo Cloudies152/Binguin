@@ -188,8 +188,9 @@ namespace Binguin.Feature.Psionics
             get { return taijiDefLookup.Value; }
         }
 
-        // 该 Pawn 当前是否处于太极状态（伤害 / 眩晕 / Hediff / Kill 四条反射共用）
-        private static bool HasTaiji(Pawn pawn)
+        // 该 Pawn 当前是否处于太极状态（伤害 / 眩晕 / Hediff / Kill 四条反射、
+        // 以及太极盾的生命周期校验共用）
+        internal static bool HasTaiji(Pawn pawn)
         {
             HediffDef def = TaijiDef;
             return def != null && pawn != null && pawn.health != null && pawn.health.hediffSet.HasHediff(def);
