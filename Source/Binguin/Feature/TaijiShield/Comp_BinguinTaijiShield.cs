@@ -1,26 +1,64 @@
 // ============================================================================
 // 太极盾（2026-12-22 用户需求）
+//   「不是穿在身上的盾——是开 3 级太极技能的时候，展开的一面太极图案高低脚盾。」
 //
-//   · 跟寒门盾差不多：Belt 层、双层护盾（外层 Binguin_TaijiShieldField
-//     拦截罩 + 内层原版 CompShield 个人盾）
-//   · 无限耐久：盾体 MaxHitPoints / 内层 EnergyShieldEnergyMax /
-//     外层拦截罩 hitPoints 都设成 1,000,000（等效无限，正常游戏打不空）
-//   · 穿戴时给穿戴者续上「太极」Hediff（每 30 tick 刷到 600）→
-//     所有打到穿戴者的攻击走太极的伤害/眩晕/Hediff 反射；
-//     外层拦截罩挡下的弹道由下面的 Harmony postfix 手动触发同一套太极反射。
-//   · 脱下后太极 Hediff 不再续命，会在 600 tick 内自然消失。
+//   · 施放 Binguin_Psycast_Taiji 时，在施法者位置生成 Binguin_TaijiShieldField；
+//     它跟着施法者走，10 秒 Taiji 状态结束后自动消失（靠 CompBinguinTaijiShieldField 的 tick 校验）。
+//   · 盾本身是没有耐久（useHitPoints=false）的视觉 + 拦截罩：
+//     CompProjectileInterceptor（半径 5、hitPoints 100 万 → 等效无限耐久）。
+//   · 所有打进太极状态的伤害仍走 Taiji 的反射（Pawn.PreApplyDamage）。
+//     外层拦截罩在弹道到位前就挡下子弹、不会走 PreApplyDamage → 由 TaijiShieldPatches
+//     的 postfix 拿 Projectile 伤害信息调同一个 TaijiPreApplyDamage 入口，反射给射手。
 // ============================================================================
 
 using System;
 using System.Collections.Generic;
 using RimWorld;
+using UnityEngine;
 using Verse;
 using Binguin.Helper;
 using Binguin.Feature.Psionics;
 
 namespace Binguin.Feature.TaijiShield
 {
-    // ==================== 太极盾外层护盾场 ====================
+    // ==================== 展开的太极盾（视觉实体，跟随施法者） ====================
+    public class BinguinTaijiShieldVisual : ThingWithComps
+    {
+        private Thing target;
+
+        public override Vector3 DrawPos
+        {
+            get { return target == null ? base.DrawPos : target.DrawPos; }
+        }
+
+        public void SetTarget(Thing t)
+        {
+            target = t;
+        }
+
+        protected override void Tick()
+        {
+            base.Tick();
+            if (target != null)
+            {
+                Position = target.Position;
+            }
+        }
+
+        protected override void DrawAt(Vector3 drawLoc, bool flip = false)
+        {
+            base.DrawAt(drawLoc, flip);
+            Comps_PostDraw(); // CompProjectileInterceptor 的拦截罩气泡
+        }
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_References.Look<Thing>(ref target, "target", false);
+        }
+    }
+
+    // ==================== 太极盾的定位/生命周期 comp ====================
     public class CompProperties_BinguinTaijiShieldField : CompProperties
     {
         public CompProperties_BinguinTaijiShieldField()
@@ -36,8 +74,6 @@ namespace Binguin.Feature.TaijiShield
 
         private static ThingDef cachedFieldDef;
         private static bool fieldDefLookedUp;
-        private static ThingDef cachedShieldDef;
-        private static bool shieldDefLookedUp;
 
         public static ThingDef FieldDef
         {
@@ -52,17 +88,10 @@ namespace Binguin.Feature.TaijiShield
             }
         }
 
-        public static ThingDef ShieldDef
+        private static bool HasTaiji(Pawn p)
         {
-            get
-            {
-                if (!shieldDefLookedUp)
-                {
-                    shieldDefLookedUp = true;
-                    cachedShieldDef = DefDatabase<ThingDef>.GetNamedSilentFail("Binguin_TaijiShield");
-                }
-                return cachedShieldDef;
-            }
+            HediffDef def = PsionicsPatches.TaijiDef;
+            return def != null && p != null && p.health != null && p.health.hediffSet.HasHediff(def);
         }
 
         public static CompBinguinTaijiShieldField FindFieldFor(Pawn wearer)
@@ -108,22 +137,21 @@ namespace Binguin.Feature.TaijiShield
                 }
                 Thing field = ThingMaker.MakeThing(def);
                 GenSpawn.Spawn(field, wearer.Position, wearer.Map);
-                MechShield ms = field as MechShield;
-                if (ms != null)
+                BinguinTaijiShieldVisual visual = field as BinguinTaijiShieldVisual;
+                if (visual != null)
                 {
-                    ms.SetTarget(wearer);
+                    visual.SetTarget(wearer);
                 }
                 CompBinguinTaijiShieldField cc = field.TryGetComp<CompBinguinTaijiShieldField>();
                 if (cc != null)
                 {
                     cc.wearer = wearer;
                 }
-                BinguinLogUtility.Log("太极盾场已生成，跟随 " + wearer.LabelShort);
                 return cc;
             }
             catch (Exception e)
             {
-                BinguinLogUtility.Log("太极盾场生成异常：" + e.Message, severity: 1, isDebug: false);
+                BinguinLogUtility.Log("太极盾展开异常：" + e.Message, severity: 1, isDebug: false);
                 return null;
             }
         }
@@ -158,7 +186,7 @@ namespace Binguin.Feature.TaijiShield
             }
             catch (Exception e)
             {
-                BinguinLogUtility.Log("太极盾场销毁异常：" + e.Message, severity: 1, isDebug: false);
+                BinguinLogUtility.Log("太极盾收起异常：" + e.Message, severity: 1, isDebug: false);
             }
         }
 
@@ -183,149 +211,19 @@ namespace Binguin.Feature.TaijiShield
                     return;
                 }
                 nextProcessTick = GenTicks.TicksGame + 15;
+                // 施法者没了 / 太极状态结束 → 收起盾
                 if (wearer == null || wearer.Destroyed || !wearer.Spawned
-                    || wearer.Map == null || wearer.apparel == null)
+                    || wearer.Map == null || wearer.health == null || !HasTaiji(wearer))
                 {
                     if (!p.Destroyed)
                     {
                         p.Destroy();
                     }
-                    return;
-                }
-                ThingDef shieldDef = ShieldDef;
-                bool stillWearing = false;
-                List<Apparel> worn = wearer.apparel.WornApparel;
-                for (int i = 0; i < worn.Count; i++)
-                {
-                    if (worn[i] != null && worn[i].def == shieldDef)
-                    {
-                        stillWearing = true;
-                        break;
-                    }
-                }
-                if (!stillWearing)
-                {
-                    if (!p.Destroyed)
-                    {
-                        p.Destroy();
-                    }
-                    return;
-                }
-                if (!(p is MechShield) && p.Spawned && p.Map == wearer.Map && p.Position != wearer.Position)
-                {
-                    IntVec3 dest = wearer.Position;
-                    p.DeSpawn();
-                    GenSpawn.Spawn(p, dest, wearer.Map);
                 }
             }
             catch (Exception e)
             {
-                BinguinLogUtility.Log("太极盾场跟随异常：" + e.Message, severity: 1, isDebug: false);
-            }
-        }
-    }
-
-    // ==================== 太极盾 Apparel 承载 comp ====================
-    public class CompProperties_BinguinTaijiShieldBearer : CompProperties
-    {
-        public CompProperties_BinguinTaijiShieldBearer()
-        {
-            compClass = typeof(CompBinguinTaijiShieldBearer);
-        }
-    }
-
-    public class CompBinguinTaijiShieldBearer : ThingComp
-    {
-        private int nextRefreshTick = -1;
-
-        private Pawn Wearer
-        {
-            get
-            {
-                Apparel a = parent as Apparel;
-                return a == null ? null : a.Wearer;
-            }
-        }
-
-        public override void Notify_Equipped(Pawn pawn)
-        {
-            base.Notify_Equipped(pawn);
-            CompBinguinTaijiShieldField.EnsureFieldFor(pawn);
-            RefreshTaiji(pawn);
-        }
-
-        public override void Notify_Unequipped(Pawn pawn)
-        {
-            base.Notify_Unequipped(pawn);
-            CompBinguinTaijiShieldField.DeleteFieldFor(pawn);
-        }
-
-        public override void Notify_WearerDied()
-        {
-            base.Notify_WearerDied();
-            Pawn wearer = Wearer;
-            if (wearer == null && parent != null && parent.ParentHolder is Pawn_ApparelTracker)
-            {
-                Pawn_ApparelTracker tr = (Pawn_ApparelTracker)parent.ParentHolder;
-                if (tr != null)
-                {
-                    wearer = tr.pawn;
-                }
-            }
-            CompBinguinTaijiShieldField.DeleteFieldFor(wearer);
-        }
-
-        public override void CompTick()
-        {
-            base.CompTick();
-            try
-            {
-                if (GenTicks.TicksGame < nextRefreshTick)
-                {
-                    return;
-                }
-                nextRefreshTick = GenTicks.TicksGame + 30;
-                Pawn w = Wearer;
-                if (w == null || w.Dead || w.Destroyed || !w.Spawned || w.health == null)
-                {
-                    return;
-                }
-                // 残血/丢失后重建外层盾场
-                CompBinguinTaijiShieldField.EnsureFieldFor(w);
-                // 续上太极（每 30 tick 刷一次；Hediff 原本 600 tick）
-                RefreshTaiji(w);
-            }
-            catch (Exception e)
-            {
-                BinguinLogUtility.Log("太极盾刷新异常：" + e.Message, severity: 1, isDebug: false);
-            }
-        }
-
-        private static void RefreshTaiji(Pawn w)
-        {
-            if (w == null || w.health == null)
-            {
-                return;
-            }
-            HediffDef def = PsionicsPatches.TaijiDef;
-            if (def == null)
-            {
-                return;
-            }
-            Hediff_BinguinTaiji h = w.health.hediffSet.GetFirstHediffOfDef(def) as Hediff_BinguinTaiji;
-            if (h == null)
-            {
-                if (w.health.hediffSet.HasHediff(def))
-                {
-                    return; // 已有同名 Hediff 但不是我们类：不重复添加
-                }
-                h = (Hediff_BinguinTaiji)HediffMaker.MakeHediff(def, w, null);
-                h.SetTicksLeft(600);
-                w.health.AddHediff(h);
-            }
-            else
-            {
-                h.SetTicksLeft(600);
+                BinguinLogUtility.Log("太极盾存活校验异常：" + e.Message, severity: 1, isDebug: false);
             }
         }
     }
@@ -348,7 +246,7 @@ namespace Binguin.Feature.TaijiShield
                 CompBinguinTaijiShieldField field = __instance.parent.TryGetComp<CompBinguinTaijiShieldField>();
                 if (field == null)
                 {
-                    return; // 不是太极盾的拦截罩（例如寒门盾的）→ 不处理
+                    return; // 不是太极盾的拦截罩
                 }
                 Pawn wearer = field.wearer;
                 if (wearer == null || wearer.Dead || wearer.Destroyed || !wearer.Spawned

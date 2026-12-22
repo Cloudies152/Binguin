@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  太极盾（2026-12-22 用户澄清：不是可穿戴装备，是「开 3 级太极技能时展开」的护盾）。
+  · 施放 Binguin_Psycast_Taiji → CompAbilityEffect_BinguinTaiji.Apply 调
+    CompBinguinTaijiShieldField.EnsureFieldFor(caster) 生成此实体。
+  · 实体是白色太极图案的高低脚盾（BinguinTaijiShieldVisual），跟随施法者；
+    太极状态结束 / 施法者死亡时由 CompTick 自动销毁。
+  · 自带原版 CompProjectileInterceptor（半径 5、hitPoints 100 万 = 等效无限耐久）。
+    挡下的弹道由 TaijiShieldPatches.InterceptPostfix 触发太极反射。
+-->
+<Defs>
+
+  <ThingDef>
+    <defName>Binguin_TaijiShieldField</defName>
+    <label>太极盾</label>
+    <description>开启太极时展开的太极图案高低脚盾。所有攻击都会被太极吸收并反击。</description>
+    <thingClass>Binguin.Feature.TaijiShield.BinguinTaijiShieldVisual, Binguin</thingClass>
+    <graphicData>
+      <texPath>Things/Apparel/Binguin/TaijiShield/TaijiShield_south</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <tickerType>Normal</tickerType>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <drawOffscreen>true</drawOffscreen>
+    <useHitPoints>false</useHitPoints>
+    <passability>Standable</passability>
+    <fillPercent>0</fillPercent>
+    <comps>
+      <!-- 寒门盾同型拦截罩，但 hitPoints 100 万（等效无限耐久）；颜色偏金白，配太极盾 -->
+      <li Class="CompProperties_ProjectileInterceptor">
+        <radius>5</radius>
+        <interceptGroundProjectiles>true</interceptGroundProjectiles>
+        <color>(0.95, 0.86, 0.62)</color>
+        <reactivateEffect>BulletShieldGenerator_Reactivate</reactivateEffect>
+        <activeSound>BulletShield_Ambience</activeSound>
+        <hitPoints>1000000</hitPoints>
+        <startWithMaxHitPoints>true</startWithMaxHitPoints>
+        <hitPointsRestoreInstantlyAfterCharge>true</hitPointsRestoreInstantlyAfterCharge>
+        <chargeDurationTicks>1800</chargeDurationTicks>
+        <rechargeHitPointsIntervalTicks>120</rechargeHitPointsIntervalTicks>
+        <minIdleAlpha>0.2</minIdleAlpha>
+        <drawWithNoSelection>True</drawWithNoSelection>
+        <disarmedByEmpForTicks>1500</disarmedByEmpForTicks>
+        <alwaysShowHitpointsGizmo>false</alwaysShowHitpointsGizmo>
+        <gizmoTipKey>ProjectileInterceptorTip</gizmoTipKey>
+      </li>
+      <li Class="Binguin.Feature.TaijiShield.CompProperties_BinguinTaijiShieldField, Binguin" />
+    </comps>
+  </ThingDef>
+
+</Defs>

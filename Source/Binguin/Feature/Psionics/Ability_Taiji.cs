@@ -105,6 +105,8 @@ namespace Binguin.Feature.Psionics
                     h.SetTicksLeft(Props.durationTicks);
                     caster.health.AddHediff(h);
                 }
+                // 2026-12-22 用户：不是穿在身上的太极盾——开太极技能时展开，太极结束后自动收起
+                Binguin.Feature.TaijiShield.CompBinguinTaijiShieldField.EnsureFieldFor(caster);
                 FleckDef fleck = DefDatabase<FleckDef>.GetNamedSilentFail("Binguin_IceDust");
                 if (fleck != null)
                 {
