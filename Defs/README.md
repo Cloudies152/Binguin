@@ -68,6 +68,7 @@
 - [Weapons_Advanced.xml](Features/IceCombat/Weapons_Advanced.xml)：突击步枪、精确步枪。本文件 8 个定义。
 - [Weapons_LaserGatling.xml](Features/IceCombat/Weapons_LaserGatling.xml)：冰鹅级极激急击机枪（**英文名 GGGGGG**）。本文件 5 个定义。
 - [Weapons_PenguinKick.xml](Features/IceCombat/Weapons_PenguinKick.xml)：企鹅飞踢！！（含音效定义）。本文件 5 个定义。
+- [Weapons_BlackDayLance.xml](Features/IceCombat/Weapons_BlackDayLance.xml)：黑夜之昼（铳枪）+ 白夜炮击技能（AI 辅助生成）。本文件 4 个定义。
 
 ### Features/Production
 

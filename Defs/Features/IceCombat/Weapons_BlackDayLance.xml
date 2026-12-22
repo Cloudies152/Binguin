@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  黑夜之昼（铳枪）—— 2026-12-22 用户需求（AI 辅助生成）
+  · 归属：霰雪无垠（Binguin_ResearchEndlessSnow）终极近战武器
+  · 类型：纯近战武器（不加 verbs；主动技能走 Ability 系统，见 BlackDayLance.cs）
+  · 常态：枪尖 Poke 36 伤 / 0.95 秒 / 60% 穿甲 + 8 点「白夜」钝击（20% 冰爆）；
+          枪身 Blunt 20 伤 / 1.8 秒 / 20% 穿甲
+  · 技能「白夜炮击」：射程 26，瞄准 1.8 秒，冷却 30 秒；落点中心 32 伤/半径 3.2/65% 穿甲，
+          上下左右 4 发卫星弹各 20 伤/半径 2.3/45% 穿甲；
+          每点面板伤害按终极冰爆 ×2 累积（32 → 64%，20 → 40%）。
+          施法者自身免疫本次爆炸，其余单位无差别伤害。
+  · 配方：6 高级零部件 + 60 冰霜铁 + 150 钢铁，工作量 52000，手工 8，冰鹅族机工台。
+  · 数值全部可在下面 CompProperties_BinguinBlackDayBombardment 里调。
+-->
+<Defs>
+
+  <!-- ============ 白夜炮击的伤害（继承原版钝击，附带终极冰爆 ×2） ============ -->
+  <DamageDef ParentName="BluntBase">
+    <defName>Binguin_BlackDayBluntDamage</defName>
+    <label>白夜爆轰</label>
+    <workerClass>Binguin.Feature.IceCombat.DamageWorker_BinguinBluntUltra, Binguin</workerClass>
+  </DamageDef>
+
+  <!-- ============ 白夜炮击（装备黑夜之昼时授予的主动技能） ============ -->
+  <AbilityDef>
+    <defName>Binguin_AbilityBlackDayBombardment</defName>
+    <label>白夜炮击</label>
+    <description>将黑夜之昼的炮膛抵向目标：以落点为中心，引爆一发主爆弹与上下左右四发卫星爆弹。中心 32 钝击（半径 3.2，65% 穿甲），卫星各 20 钝击（半径 2.3，45% 穿甲），伤害随近战伤害倍率与武器品质缩放，并按每点面板伤害 2% 累积冰爆。爆炸不会伤到施法者自己，其余单位无差别。</description>
+    <cooldownTicksRange>1800~1800</cooldownTicksRange>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>26</range>
+      <warmupTime>1.8</warmupTime>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetItems>false</canTargetItems>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="Binguin.Feature.IceCombat.CompProperties_BinguinBlackDayBombardment, Binguin">
+        <damageDefName>Binguin_BlackDayBluntDamage</damageDefName>
+        <explosionSoundName>Explosion_Rocket</explosionSoundName>
+        <centerDamage>32</centerDamage>
+        <centerRadius>3.2</centerRadius>
+        <centerArmorPenetration>0.65</centerArmorPenetration>
+        <satelliteDamage>20</satelliteDamage>
+        <satelliteRadius>2.3</satelliteRadius>
+        <satelliteArmorPenetration>0.45</satelliteArmorPenetration>
+        <satelliteOffset>2.4</satelliteOffset>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <!-- ============ 黑夜之昼（霰雪无垠终极近战铳枪） ============ -->
+  <ThingDef ParentName="BaseWeapon">
+    <defName>Binguin_BlackDayLance</defName>
+    <label>黑夜之昼</label>
+    <description>霰雪无垠的终极铳枪：枪尖是能刺穿极夜的长刃，枪身里却藏着一整个白昼。握紧它，刺出或挥砸；扣下扳机，五发「白夜」爆弹便会在远处把黑夜炸成白昼。\n\n近战：枪尖 36 刺击（60% 穿甲，附带 8 点白夜钝击与冰爆），枪身 20 钝击。\n技能：白夜炮击（30 秒冷却；落点中心 32 钝击/半径 3.2，四发卫星弹各 20 钝击/半径 2.3；伤害吃近战伤害倍率与品质，按面板伤害 2 倍累积冰爆）。爆炸不伤施法者自己，其余单位无差别。</description>
+    <graphicData>
+      <texPath>Things/Item/Equipment/WeaponMelee/Binguin/BlackDayLance</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <uiIconScale>1.15</uiIconScale>
+    <techLevel>Spacer</techLevel>
+    <smeltable>true</smeltable>
+    <thingCategories>
+      <li>WeaponsMelee</li>
+    </thingCategories>
+    <weaponClasses>
+      <li>Melee</li>
+    </weaponClasses>
+    <weaponTags>
+      <li>SpacerMeleeAdvanced</li>
+    </weaponTags>
+    <tradeTags>
+      <li>WeaponMelee</li>
+    </tradeTags>
+    <statBases>
+      <WorkToMake>52000</WorkToMake>
+      <Mass>8.5</Mass>
+      <MeleeWeapon_DamageMultiplier>1</MeleeWeapon_DamageMultiplier>
+    </statBases>
+    <tools>
+      <li>
+        <label>枪尖</label>
+        <capacities>
+          <li>Poke</li>
+        </capacities>
+        <power>36</power>
+        <cooldownTime>0.95</cooldownTime>
+        <armorPenetration>0.60</armorPenetration>
+        <extraMeleeDamages>
+          <li>
+            <def>Binguin_BlackDayBluntDamage</def>
+            <amount>8</amount>
+            <armorPenetration>0.20</armorPenetration>
+            <chance>1</chance>
+          </li>
+        </extraMeleeDamages>
+      </li>
+      <li>
+        <label>枪身</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>20</power>
+        <cooldownTime>1.8</cooldownTime>
+        <armorPenetration>0.20</armorPenetration>
+      </li>
+    </tools>
+    <costList>
+      <ComponentSpacer>6</ComponentSpacer>
+      <Binguin_FrostIron>60</Binguin_FrostIron>
+      <Steel>150</Steel>
+    </costList>
+    <comps Inherit="false">
+      <!-- 同 VoidSword：用自定义 CompEquippable 替换原版装备组件，才能授予白夜炮击 -->
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="Binguin.Feature.IceCombat.CompProperties_BinguinBlackDayLance, Binguin" />
+      <li Class="CompProperties_Styleable" />
+      <li>
+        <compClass>CompQuality</compClass>
+      </li>
+      <li Class="CompProperties_Biocodable" />
+    </comps>
+    <researchPrerequisites>
+      <li>Binguin_ResearchEndlessSnow</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>Recipe_Binguin_BlackDayLance</defName>
+    <label>制作黑夜之昼</label>
+    <jobString>正在制作黑夜之昼……</jobString>
+    <workAmount>52000</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <unfinishedThingDef>UnfinishedWeapon</unfinishedThingDef>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentSpacer</li>
+          </thingDefs>
+        </filter>
+        <count>6</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Binguin_FrostIron</li>
+          </thingDefs>
+        </filter>
+        <count>60</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>150</count>
+      </li>
+    </ingredients>
+    <products>
+      <Binguin_BlackDayLance>1</Binguin_BlackDayLance>
+    </products>
+    <recipeUsers>
+      <li>Binguin_MachiningTable</li>
+    </recipeUsers>
+    <skillRequirements>
+      <Crafting>8</Crafting>
+    </skillRequirements>
+    <researchPrerequisite>Binguin_ResearchEndlessSnow</researchPrerequisite>
+  </RecipeDef>
+
+</Defs>

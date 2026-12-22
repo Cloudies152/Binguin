@@ -9,4 +9,6 @@
   <Binguin_AbilityVoidStrike.description>The phantom shapes of the fourteen fish fall one after another from the zenith, dealing area damage to all enemies within an oval area. Each slash deals 10 blunt damage, applies ice burst, and has 100% blunt penetration; all 14 slashes are resolved at once.\n\n(Test feature: must be enabled in Options -> Mod Settings -> Binguin; off by default.)</Binguin_AbilityVoidStrike.description>
   <Binguin_AbilityThrowIce.label>Throw ice</Binguin_AbilityThrowIce.label>
   <Binguin_AbilityThrowIce.description>Hurl 5 spirit ice rocks at the target location. 3 charges.</Binguin_AbilityThrowIce.description>
+  <Binguin_AbilityBlackDayBombardment.label>White Night Bombardment</Binguin_AbilityBlackDayBombardment.label>
+  <Binguin_AbilityBlackDayBombardment.description>Point the barrel of Daybreak of the Black Night at a target. A main shell explodes at the impact point and four satellite shells burst up, down, left and right of it. The center deals 32 blunt damage (radius 3.2, 65% AP); satellites deal 20 blunt each (radius 2.3, 45% AP). Damage scales with melee damage factor and weapon quality, and adds ice burst equal to 2% per point of panel damage. The explosions spare the caster but hurt everything else.</Binguin_AbilityBlackDayBombardment.description>
 </LanguageData>
