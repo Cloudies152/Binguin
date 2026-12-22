@@ -11,6 +11,9 @@
 //
 //   ★ 避免 A/B 两个太极互弹死循环：反射出去的那一下被另一个太极吸收时只吸收、
 //     不再触发反射（静态标记 reflectingTaijiDamage，在 finally 里复位）。
+//   ★ 2026-12-22 追加：控制技能的负面状态也反射——眩晕（StunHandler.StunFor）和
+//     CompAbilityEffect_GiveHediff 给的 isBad Hediff（减速/致盲/眩晕等）都挂回施法者；
+//     正面 Hediff 不反射。眩晕反射也用静态标记 reflectingTaijiControl 防互弹。
 // ============================================================================
 
 using System;
@@ -260,6 +263,126 @@ namespace Binguin.Feature.Psionics
                 }
             }
             return best;
+        }
+
+        // ==================== 控制技能负面状态反射（2026-12-22） ====================
+        // 眩晕反射：StunFor 执行完后，如果被打的是太极，就把同秒数的眩晕也施加给施法者。
+        // 用静态标记防止两个太极互相无限眩晕。
+        private static bool reflectingTaijiControl;
+
+        private static bool HasTaiji(Pawn pawn)
+        {
+            HediffDef def = TaijiDef;
+            return def != null && pawn != null && pawn.health != null && pawn.health.hediffSet.HasHediff(def);
+        }
+
+        public static void TaijiStunForPostfix(StunHandler __instance, int ticks, Thing instigator,
+            bool addBattleLog = true, bool showMote = true, bool disableRotation = false)
+        {
+            try
+            {
+                if (__instance == null || ticks <= 0 || instigator == null || reflectingTaijiControl)
+                {
+                    return;
+                }
+                Pawn victim = __instance.parent as Pawn;
+                Pawn caster = instigator as Pawn;
+                if (victim == null || caster == null || caster == victim || caster.Dead || !caster.Spawned)
+                {
+                    return;
+                }
+                if (!HasTaiji(victim))
+                {
+                    return;
+                }
+                reflectingTaijiControl = true;
+                try
+                {
+                    caster.stances.stunner.StunFor(ticks, victim, false, false, disableRotation);
+                }
+                finally
+                {
+                    reflectingTaijiControl = false;
+                }
+            }
+            catch (Exception e)
+            {
+                BinguinLogUtility.Log("太极反射眩晕异常：" + e.Message, severity: 1, isDebug: false);
+            }
+        }
+
+        // 负面 Hediff 反射：只处理 CompAbilityEffect_GiveHediff（原版 Stun/Burden/
+        // BlindingPulse/VertigoPulse 这类控制技能走的就是它）。
+        // 记录 ApplyInner 之前的同 def Hediff，postfix 发现确实新增了且 isBad → 复制给施法者。
+        public static void TaijiGiveHediffPrefix(CompAbilityEffect_GiveHediff __instance, Pawn target, out Hediff __state)
+        {
+            __state = null;
+            try
+            {
+                if (target == null || target.health == null || __instance == null || __instance.Props == null)
+                {
+                    return;
+                }
+                HediffDef def = __instance.Props.hediffDef;
+                if (def != null)
+                {
+                    __state = target.health.hediffSet.GetFirstHediffOfDef(def);
+                }
+            }
+            catch (Exception)
+            {
+                __state = null;
+            }
+        }
+
+        public static void TaijiGiveHediffPostfix(CompAbilityEffect_GiveHediff __instance, Pawn target, Pawn other, Hediff __state)
+        {
+            try
+            {
+                if (__instance == null || __instance.Props == null || target == null || other == null || other == target)
+                {
+                    return;
+                }
+                if (other.health == null || other.Dead || !other.Spawned || !HasTaiji(target))
+                {
+                    return;
+                }
+                HediffDef def = __instance.Props.hediffDef;
+                if (def == null || !def.isBad)
+                {
+                    return;
+                }
+                Hediff applied = target.health.hediffSet.GetFirstHediffOfDef(def);
+                if (applied == null || applied == __state)
+                {
+                    return; // 被抵抗 / 没真的新增（原本就有同一个 hediff）：不反射
+                }
+                ReflectControlHediff(applied, other);
+            }
+            catch (Exception e)
+            {
+                BinguinLogUtility.Log("太极反射负面状态异常：" + e.Message, severity: 1, isDebug: false);
+            }
+        }
+
+        // 把已经施加在目标身上的负面 Hediff 复制一份挂到施法者身上，
+        // 尽量保留 Severity / 消失倒计时（原版控制技能的持续时间放在 HediffComp_Disappears）。
+        private static void ReflectControlHediff(Hediff source, Pawn to)
+        {
+            HediffDef def = source.def;
+            if (def == null || !def.isBad || to == null || to.health == null)
+            {
+                return;
+            }
+            Hediff copy = HediffMaker.MakeHediff(def, to, null);
+            copy.Severity = source.Severity;
+            HediffComp_Disappears srcDisappears = source.TryGetComp<HediffComp_Disappears>();
+            HediffComp_Disappears dstDisappears = copy.TryGetComp<HediffComp_Disappears>();
+            if (srcDisappears != null && dstDisappears != null)
+            {
+                dstDisappears.ticksToDisappear = srcDisappears.ticksToDisappear;
+            }
+            to.health.AddHediff(copy);
         }
     }
 }

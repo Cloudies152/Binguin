@@ -552,6 +552,20 @@ namespace Binguin.Patch
                 "冰鹅灵能：Pawn.PreApplyDamage（太极免疫/返还）",
                 typeof(PsionicsPatches), "TaijiPreApplyDamage", null, null);
 
+            // 太极：反射控制技能的负面状态（眩晕 / 减速 / 致盲 / 眩晕等）
+            MethodInfo stunFor = AccessTools.Method(typeof(StunHandler), "StunFor",
+                new Type[] { typeof(int), typeof(Thing), typeof(bool), typeof(bool), typeof(bool) });
+            SafePatch(harmony, stunFor,
+                "冰鹅灵能：StunHandler.StunFor（太极反射眩晕）",
+                null, null, typeof(PsionicsPatches), "TaijiStunForPostfix");
+
+            MethodInfo giveHediffApplyInner = AccessTools.Method(typeof(CompAbilityEffect_GiveHediff), "ApplyInner",
+                new Type[] { typeof(Pawn), typeof(Pawn) });
+            SafePatch(harmony, giveHediffApplyInner,
+                "冰鹅灵能：CompAbilityEffect_GiveHediff.ApplyInner（太极反射负面 Hediff）",
+                typeof(PsionicsPatches), "TaijiGiveHediffPrefix",
+                typeof(PsionicsPatches), "TaijiGiveHediffPostfix");
+
             // ★ 汇总：以后只要看到「失败/跳过 > 0」就说明有条补丁没挂上（日志上方有具体原因）
             if (patchFail > 0)
             {
