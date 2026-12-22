@@ -307,7 +307,7 @@ namespace Binguin.Feature.Psionics
         }
     }
 
-    // ==================== 霜寒 Hediff：被冰冻龙卷风命中后 Moving ×50% ====================
+    // ==================== 霜寒 Hediff：被冰冻龙卷风命中后 Moving ×30% ====================
     public class Hediff_BinguinFrostChill : HediffWithComps
     {
         private int ticksLeft = 180;

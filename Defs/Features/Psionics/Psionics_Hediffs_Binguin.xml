@@ -24,7 +24,7 @@
   <HediffDef>
     <defName>Binguin_Hediff_TaijiBacklash</defName>
     <label>太极反震</label>
-    <description>太极返还的伤害在体内震荡，会迅速把这份伤害还回来。</description>
+    <description>太极在体内震荡，会迅速返还伤害。</description>
     <hediffClass>Binguin.Feature.Psionics.Hediff_BinguinTaijiBacklash, Binguin</hediffClass>
     <isBad>true</isBad>
     <initialSeverity>1</initialSeverity>
@@ -46,7 +46,7 @@
   <HediffDef>
     <defName>Binguin_Hediff_ForceHugHolder</defName>
     <label>拥抱中</label>
-    <description>正把一个敌人紧紧抱在怀里；点「放下」可提前松手（对方会眩晕 5 秒）。</description>
+    <description>正把一个敌人紧紧抱在怀里。</description>
     <hediffClass>Binguin.Feature.Psionics.Hediff_BinguinForceHugHolder, Binguin</hediffClass>
     <isBad>false</isBad>
     <initialSeverity>1</initialSeverity>
@@ -59,7 +59,7 @@
   <HediffDef>
     <defName>Binguin_Hediff_ForceHugVictim</defName>
     <label>被强制拥抱</label>
-    <description>被施法者紧紧抱在怀里，无法行动。放下后会眩晕 5 秒。</description>
+    <description>被施法者紧紧抱在怀里。</description>
     <hediffClass>Binguin.Feature.Psionics.Hediff_BinguinForceHugVictim, Binguin</hediffClass>
     <isBad>true</isBad>
     <initialSeverity>1</initialSeverity>
@@ -73,7 +73,7 @@
   <HediffDef>
     <defName>Binguin_Hediff_LiquidNitrogenFoe</defName>
     <label>液氮冻伤</label>
-    <description>被液氮覆盖的敌人行动能力只剩 15%，并持续受到冻伤。</description>
+    <description>被液氮覆盖的敌人行动能力降低，持续冻伤。</description>
     <hediffClass>HediffWithComps</hediffClass>
     <isBad>true</isBad>
     <initialSeverity>1</initialSeverity>
@@ -97,7 +97,7 @@
   <TerrainDef ParentName="NaturalTerrainBase">
     <defName>Binguin_LiquidNitrogenTerrain</defName>
     <label>液氮覆盖</label>
-    <description>地面上铺了一层沸腾的液氮。地形移动速度只有正常的 20%。</description>
+    <description>地面上铺了一层沸腾的液氮。地形移动速度大幅降低。</description>
     <texturePath>Terrain/Surfaces/BinguinLiquidNitrogen</texturePath>
     <edgeType>FadeRough</edgeType>
     <renderPrecedence>340</renderPrecedence>

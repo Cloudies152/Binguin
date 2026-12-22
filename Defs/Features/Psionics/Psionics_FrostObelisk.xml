@@ -10,7 +10,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>Binguin_FrostObelisk</defName>
     <label>永冻方尖碑</label>
-    <description>灵能凝结而成的方尖碑。落地时立即释放一次冰冻龙卷风，之后每小时一次，共 3 次；3 小时后自行融化。</description>
+    <description>灵能凝结而成的方尖碑，每小时释放冰冻龙卷风。</description>
     <thingClass>Building</thingClass>
     <tickerType>Normal</tickerType>
     <size>(2,2)</size>
@@ -47,11 +47,11 @@
     </comps>
   </ThingDef>
 
-  <!-- ============ 霜寒：被冰冻龙卷风命中后 2 秒内 Moving ×50% ============ -->
+  <!-- ============ 霜寒：被冰冻龙卷风命中后 2 秒内 Moving ×30% ============ -->
   <HediffDef>
     <defName>Binguin_Hediff_FrostChill</defName>
     <label>霜寒</label>
-    <description>被永冻方尖碑的冰冻龙卷风命中，短时间内行动能力减半。</description>
+    <description>被永冻方尖碑的冰冻龙卷风命中，行动能力下降。</description>
     <hediffClass>Binguin.Feature.Psionics.Hediff_BinguinFrostChill, Binguin</hediffClass>
     <isBad>true</isBad>
     <initialSeverity>1</initialSeverity>
@@ -64,7 +64,7 @@
         <capMods>
           <li>
             <capacity>Moving</capacity>
-            <postFactor>0.5</postFactor>
+            <postFactor>0.3</postFactor>
           </li>
         </capMods>
       </li>

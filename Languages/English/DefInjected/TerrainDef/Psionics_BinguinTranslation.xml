@@ -2,5 +2,5 @@
 <LanguageData>
   <!-- Binguin psionics (2026-12-21) -->
   <Binguin_LiquidNitrogenTerrain.label>liquid nitrogen cover</Binguin_LiquidNitrogenTerrain.label>
-  <Binguin_LiquidNitrogenTerrain.description>A layer of boiling liquid nitrogen covers the ground. Movement speed on this terrain is only 20% of normal.</Binguin_LiquidNitrogenTerrain.description>
+  <Binguin_LiquidNitrogenTerrain.description>A layer of boiling liquid nitrogen covers the ground. Movement speed on this terrain is greatly reduced.</Binguin_LiquidNitrogenTerrain.description>
 </LanguageData>

@@ -23,7 +23,7 @@
   <AbilityDef ParentName="PsycastBase" MayRequire="Ludeon.RimWorld.Royalty">
     <defName>Binguin_Psycast_ForceHug</defName>
     <label>强制拥抱</label>
-    <description>把 5 格内的一个敌人强行抱在怀里，使其无法行动。最多抱住 15 秒；放下时对方会眩晕 5 秒。可随时点「放下」提前松手。\n\n消耗 10% 精神力，增加 15 心灵熵。瞄准 1 秒，冷却 1 小时。</description>
+    <description>把范围内的敌人抱在怀里，使其无法行动，最多 15 秒。可点击「放下」提前松手。\n\n消耗 10% 精神力，增加 15 心灵熵。瞄准 1 秒，冷却 1 小时。</description>
     <level>1</level>
     <iconPath>UI/Abilities/Binguin_ForceHug</iconPath>
     <writeCombatLog>true</writeCombatLog>
@@ -59,7 +59,7 @@
   <AbilityDef ParentName="PsycastBase" MayRequire="Ludeon.RimWorld.Royalty">
     <defName>Binguin_Psycast_ChaoticSkip</defName>
     <label>急乱远距折跃</label>
-    <description>让目标点周围 3×3 内的所有敌人被乱序折跃出地图（播放原版折跃特效）。和原版折跃一样，心灵失聪的敌人也能被折跃；折跃失败的敌人（如对折跃免疫）会被直接移出地图。\n\n消耗 9% 精神力，增加 15 心灵熵。瞄准 0.2 秒，冷却 5 秒。</description>
+    <description>让目标点周围 3×3 内的所有敌人被乱序折跃出地图。\n\n消耗 9% 精神力，增加 15 心灵熵。瞄准 0.2 秒，冷却 5 秒。</description>
     <level>2</level>
     <iconPath>UI/Abilities/Binguin_ChaoticSkip</iconPath>
     <writeCombatLog>true</writeCombatLog>
@@ -96,7 +96,7 @@
   <AbilityDef ParentName="PsycastBase" MayRequire="Ludeon.RimWorld.Royalty">
     <defName>Binguin_Psycast_Taiji</defName>
     <label>太极</label>
-    <description>进入太极状态 10 秒：免疫受到的所有伤害，并把等量伤害以「太极反震」的形式返还给攻击者。若伤害没有指向的敌人，则返还给最近的敌人；没有敌人则不返还。\n\n消耗 8% 精神力，增加 30 心灵熵。瞄准时间 0 秒，冷却 20 秒。</description>
+    <description>进入太极状态 10 秒：免疫受到的所有伤害，并把伤害返还给攻击者。若伤害没有指向的敌人，则返还给最近的敌人；没有敌人则不返还。\n\n消耗 8% 精神力，增加 30 心灵熵。瞄准时间 0 秒，冷却 20 秒。</description>
     <level>3</level>
     <iconPath>UI/Abilities/Binguin_Taiji</iconPath>
     <writeCombatLog>true</writeCombatLog>
@@ -127,7 +127,7 @@
   <AbilityDef ParentName="PsycastBase" MayRequire="Ludeon.RimWorld.Royalty">
     <defName>Binguin_Psycast_LiquidNitrogen</defName>
     <label>液氮覆盖</label>
-    <description>让 31 格内目标点周围 11×11 的区域被液氮覆盖 2 小时：范围内的敌人行动能力只剩 15%，覆盖的地形移动速度只有 20%，并持续受到冻伤（每秒 12 点，每秒结算 2 次）。\n\n消耗 10% 精神力，增加 50 心灵熵。瞄准 2 秒，冷却 6 小时。</description>
+    <description>让目标点周围 11×11 的区域被液氮覆盖 2 小时：范围内的敌人行动能力大幅下降，覆盖的地形移动速度大幅下降，并持续受到冻伤。\n\n消耗 10% 精神力，增加 50 心灵熵。瞄准 2 秒，冷却 6 小时。</description>
     <level>4</level>
     <iconPath>UI/Abilities/Binguin_LiquidNitrogen</iconPath>
     <writeCombatLog>true</writeCombatLog>
@@ -166,7 +166,7 @@
   <AbilityDef ParentName="PsycastBase" MayRequire="Ludeon.RimWorld.Royalty">
     <defName>Binguin_Psycast_MeteorShower</defName>
     <label>陨石雨</label>
-    <description>在 45 格内指定目标点，在半径 10 的圆内降下 10 颗大小不等（1×1 到 4×4）的随机矿物陨石，落地时会爆炸。\n\n消耗 40% 精神力，增加 20 心灵熵。瞄准 3 秒，冷却 3 天。</description>
+    <description>降下 10 颗大小不等的随机矿物陨石。\n\n消耗 40% 精神力，增加 20 心灵熵。瞄准 3 秒，冷却 3 天。</description>
     <level>5</level>
     <iconPath>UI/Abilities/Binguin_MeteorShower</iconPath>
     <writeCombatLog>true</writeCombatLog>
@@ -207,7 +207,7 @@
   <AbilityDef ParentName="PsycastBase" MayRequire="Ludeon.RimWorld.Royalty">
     <defName>Binguin_Psycast_FrostObelisk</defName>
     <label>永冻方尖碑</label>
-    <description>在 31 格内的目标位置降下一座 2×2 的永冻方尖碑（落地时摧毁下方建筑），持续 3 小时。落地立即释放一次冰冻龙卷风，之后每小时一次，共 3 次；龙卷风会朝敌人方向移动，卷击沿途单位并造成冻伤与霜寒。方尖碑有 900 点耐久，可被敌人摧毁。\n\n消耗 40% 精神力，增加 50 心灵熵。瞄准 3 秒，冷却 1 天。</description>
+    <description>降下一座永冻方尖碑，持续 3 小时，每小时释放冰冻龙卷风。\n冰冻龙卷风造成减速和持续冻伤效果。\n\n消耗 40% 精神力，增加 50 心灵熵。瞄准 3 秒，冷却 1 天。</description>
     <level>6</level>
     <iconPath>UI/Abilities/Binguin_FrostObelisk</iconPath>
     <writeCombatLog>true</writeCombatLog>
