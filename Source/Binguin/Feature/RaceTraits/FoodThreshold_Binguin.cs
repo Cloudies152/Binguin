@@ -30,13 +30,12 @@
 // ★ 安全性：
 //   · 只对【冰鹅族】生效（复用 BinguinRaceUtility，全项目唯一种族判据）；
 //     Har 其它种族、原版人类、动物一律不受影响。
-//   · 整段 try/catch；反射拿不到 pawn 时原值放行，绝不干扰吃饭逻辑。
-//   · Need.pawn 是 protected 字段（Mono.Cecil 实证 IsPublic=False）⇒ 反射需 NonPublic。
+//   · 整段 try/catch；拿不到 pawn 时原值放行，绝不干扰吃饭逻辑。
+//   · Need.pawn 是 protected 字段（Mono.Cecil 实证 IsPublic=False）⇒ 用 Harmony
+//     的 `___pawn` 私有字段注入（包装器直接 ldfld，不再每次调用做反射 GetValue）。
 // ============================================================================
 
 using System;
-using System.Reflection;
-using HarmonyLib;
 using RimWorld;
 using Verse;
 
@@ -52,39 +51,20 @@ namespace Binguin.Feature.RaceTraits
         /// </summary>
         private const float TargetWantEat = 0.375f;
 
-        // Need.pawn 是 protected 字段，反射读一次后缓存（不要每次调用都 GetField）
-        private static FieldInfo pawnField;
-        private static bool pawnFieldLookedUp;
-
-        private static Pawn PawnOf(Need need)
-        {
-            try
-            {
-                if (!pawnFieldLookedUp)
-                {
-                    pawnFieldLookedUp = true;
-                    pawnField = typeof(Need).GetField("pawn",
-                        BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
-                }
-                if (pawnField == null || need == null) return null;
-                return pawnField.GetValue(need) as Pawn;
-            }
-            catch (Exception)
-            {
-                return null;
-            }
-        }
-
-        /// <summary>后置补丁：把冰鹅的可吃系数改成 0.375 ⇒ 两个阈值回到改版前的绝对值。</summary>
-        public static void Postfix(Need_Food __instance, ref float __result)
+        /// <summary>
+        /// 后置补丁：把冰鹅的可吃系数改成 0.375 ⇒ 两个阈值回到改版前的绝对值。
+        /// ★ 性能：PercentageThreshHungry 被 CurCategory / 食物需求逻辑 / UI 频繁读取；
+        ///   `Pawn ___pawn` 由 Harmony 直接注入基类 Need.pawn 字段（AccessTools.Field
+        ///   会沿基类查找），省掉原来每次调用的 FieldInfo.GetValue 反射。
+        /// </summary>
+        public static void Postfix(Need_Food __instance, Pawn ___pawn, ref float __result)
         {
             try
             {
                 if (__instance == null) return;
                 if (Math.Abs(__result - TargetWantEat) < 0.0001f) return;
 
-                Pawn pawn = PawnOf(__instance);
-                if (!BinguinRaceUtility.IsBinguin(pawn)) return;
+                if (!BinguinRaceUtility.IsBinguin(___pawn)) return;
 
                 __result = TargetWantEat;
                 // 说明：本方法【不用】 __runOriginal —— 它只能注入到 Prefix，

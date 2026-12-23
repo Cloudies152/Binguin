@@ -969,11 +969,17 @@ namespace Binguin.Feature.Raids
 #endif
                 LordJob_BinguinCryoSiege siege = (LordJob_BinguinCryoSiege)lord.LordJob;
                 if (siege.assaulted) return;
+                // ★ 性能：LordToilTick 每个 game tick 都会被 MapPostTick → LordManagerTick 调一次
+                //   （原版自身的统计也只在 % 500 时做）。冲锋判定每秒（60 tick）查一次足够，
+                //   避免整场围攻期间每 tick 遍历全队。
+                if (GenTicks.TicksGame % 60 != 0) return;
                 List<Pawn> pawns = lord.ownedPawns;
                 if (pawns == null || pawns.Count == 0)
                 {
                     return;
                 }
+                // ★ 性能：工兵用缓存的 PawnKindDef 引用比较，不再每 pawn 比 defName 字符串。
+                PawnKindDef sapperKind = BinguinRaidKinds.Get(BinguinRaidKinds.SapperName);
                 int alive = 0;
                 int sappersAlive = 0;
                 for (int i = 0; i < pawns.Count; i++)
@@ -988,7 +994,7 @@ namespace Binguin.Feature.Raids
                     {
                         alive++;
                     }
-                    if (p.kindDef != null && p.kindDef.defName == BinguinRaidKinds.SapperName && ok)
+                    if (p.kindDef != null && p.kindDef == sapperKind && ok)
                     {
                         sappersAlive++;
                     }

@@ -17,6 +17,7 @@ using RimWorld;
 using Verse;
 
 using Binguin.Helper;
+using Binguin.Util;
 
 namespace Binguin.Feature.Psionics
 {
@@ -37,6 +38,23 @@ namespace Binguin.Feature.Psionics
         public new CompProperties_BinguinForceHug Props
         {
             get { return (CompProperties_BinguinForceHug)props; }
+        }
+
+        // ★ 性能：Valid 在瞄准期间每帧被调用（Verb_CastAbility.OnGUI → ValidateTarget），
+        //   def 名是常量 → 懒加载缓存（缺失时保留原来的重试语义）。
+        private static readonly DefLookup<HediffDef> holderDefLookup =
+            new DefLookup<HediffDef>(BinguinPsycastUtility.ForceHugHolderHediff, true);
+        private static readonly DefLookup<HediffDef> victimDefLookup =
+            new DefLookup<HediffDef>(BinguinPsycastUtility.ForceHugVictimHediff, true);
+
+        private static HediffDef HolderDef
+        {
+            get { return holderDefLookup.Value; }
+        }
+
+        private static HediffDef VictimDef
+        {
+            get { return victimDefLookup.Value; }
         }
 
         public override bool Valid(LocalTargetInfo target, bool throwMessages = false)
@@ -63,8 +81,10 @@ namespace Binguin.Feature.Psionics
                 }
                 return false;
             }
-            if (caster.health.hediffSet.HasHediff(DefDatabase<HediffDef>.GetNamedSilentFail(BinguinPsycastUtility.ForceHugHolderHediff))
-                || victim.health.hediffSet.HasHediff(DefDatabase<HediffDef>.GetNamedSilentFail(BinguinPsycastUtility.ForceHugVictimHediff)))
+            HediffDef holderDef = HolderDef;
+            HediffDef victimDef = VictimDef;
+            if ((holderDef != null && caster.health.hediffSet.HasHediff(holderDef))
+                || (victimDef != null && victim.health.hediffSet.HasHediff(victimDef)))
             {
                 return false;
             }
@@ -87,8 +107,8 @@ namespace Binguin.Feature.Psionics
                 {
                     return;
                 }
-                HediffDef holderDef = DefDatabase<HediffDef>.GetNamedSilentFail(BinguinPsycastUtility.ForceHugHolderHediff);
-                HediffDef victimDef = DefDatabase<HediffDef>.GetNamedSilentFail(BinguinPsycastUtility.ForceHugVictimHediff);
+                HediffDef holderDef = HolderDef;
+                HediffDef victimDef = VictimDef;
                 if (holderDef == null || victimDef == null)
                 {
                     BinguinLogUtility.Log("强制拥抱 hediff def 缺失", severity: 1, isDebug: false);

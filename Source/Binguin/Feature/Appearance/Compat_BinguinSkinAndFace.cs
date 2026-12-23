@@ -157,16 +157,18 @@ namespace Binguin.Feature.Appearance
             }
         }
 
-        /// <summary>冰鹅族：肤色恒纯白（无视黑色素基因 / 异种基因 / 随机肤色）。</summary>
-        public static void Postfix_SkinColor(Pawn_StoryTracker __instance, ref Color __result)
+        /// <summary>
+        /// 冰鹅族：肤色恒纯白（无视黑色素基因 / 异种基因 / 随机肤色）。
+        /// ★ 性能：SkinColor 是渲染/UI 高频读取的属性（每帧多次）。原来每次调用都做
+        ///   两次 AccessTools.Field 查找 + FieldInfo.GetValue 反射取 pawn；改为 Harmony
+        ///   的 `___pawn` 私有字段注入（包装器直接 ldfld，零反射、零分配）。
+        /// </summary>
+        public static void Postfix_SkinColor(Pawn_StoryTracker __instance, Pawn ___pawn, ref Color __result)
         {
             try
             {
                 if (__instance == null) return;
-                Pawn p = AccessTools.Field(typeof(Pawn_StoryTracker), "pawn") != null
-                    ? AccessTools.Field(typeof(Pawn_StoryTracker), "pawn").GetValue(__instance) as Pawn
-                    : null;
-                if (BinguinRaceUtility.IsBinguin(p))
+                if (BinguinRaceUtility.IsBinguin(___pawn))
                 {
                     __result = Color.white;
                 }

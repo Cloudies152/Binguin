@@ -264,7 +264,9 @@ namespace Binguin.Feature.Diplomacy
                     {
                         continue;
                     }
-                    List<Thing> caps = new List<Thing>(map.listerThings.ThingsOfDef(capDef));
+                    // ★ 性能：本方法被发射仓命令栏每帧调用，直接读列表器内部列表，
+                    //   不再每次拷贝一份 List<Thing>。
+                    List<Thing> caps = map.listerThings.ThingsOfDef(capDef);
                     for (int i = 0; i < caps.Count; i++)
                     {
                         Building_Casket c = caps[i] as Building_Casket;

@@ -16,6 +16,24 @@ namespace Binguin.Feature.Rods
 {
     public class JobDriver_BinguinWorkOnUnfinishedRod : JobDriver
     {
+        // ★ 性能：装配台 def 懒加载缓存（FindNearestTable 在 WorkGiver 的
+        //   HasJobOnThing 高频路径上被调用；原来遍历全图 BuildingArtificial）。
+        private static ThingDef cachedTableDef;
+        private static bool tableDefLookedUp;
+
+        private static ThingDef RodAssemblyTableDef
+        {
+            get
+            {
+                if (!tableDefLookedUp)
+                {
+                    tableDefLookedUp = true;
+                    cachedTableDef = DefDatabase<ThingDef>.GetNamedSilentFail("Binguin_RodAssemblyTable");
+                }
+                return cachedTableDef;
+            }
+        }
+
         private CompBinguinUnfinishedRod RodComp
         {
             get
@@ -240,7 +258,12 @@ namespace Binguin.Feature.Rods
             Map map = rod.Map;
             Thing best = null;
             float bestDist = float.MaxValue;
-            List<Thing> all = map.listerThings.ThingsInGroup(ThingRequestGroup.BuildingArtificial);
+            // ★ 性能：优先按装配台 def 取列表（O(装配台数)）；def 缺失时退回原版
+            //   全建筑列表，保持原有兜底行为。
+            ThingDef tableDef = RodAssemblyTableDef;
+            List<Thing> all = tableDef != null
+                ? map.listerThings.ThingsOfDef(tableDef)
+                : map.listerThings.ThingsInGroup(ThingRequestGroup.BuildingArtificial);
             for (int i = 0; i < all.Count; i++)
             {
                 Thing t = all[i];

@@ -27,6 +27,9 @@ namespace Binguin.Feature.Sliding
     {
         private Graphic cachedGroundGraphic;
 
+        // ★ 性能：CompDrawWornExtras 每帧绘制，异常时不要每帧刷日志
+        private static int lastErrorLogTick = -100000;
+
         // 穿戴时每帧：在人物脚下地面画滑板
         public override void CompDrawWornExtras()
         {
@@ -59,7 +62,12 @@ namespace Binguin.Feature.Sliding
             }
             catch (System.Exception e)
             {
-                BinguinLogUtility.Log("脚下滑板绘制失败: " + e.Message, severity: 1, isDebug: false);
+                int now = GenTicks.TicksGame;
+                if (now - lastErrorLogTick >= 600)
+                {
+                    lastErrorLogTick = now;
+                    BinguinLogUtility.Log("脚下滑板绘制失败: " + e.Message, severity: 1, isDebug: false);
+                }
             }
         }
     }

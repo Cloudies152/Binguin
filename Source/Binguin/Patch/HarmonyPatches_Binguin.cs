@@ -715,9 +715,6 @@ namespace Binguin.Patch
     // 伤害清零 + 显示小字号 "miss" 浮字 + 取消受击动画/击退
     public static class Patch_SlideImmunity
     {
-        private static readonly System.Reflection.FieldInfo DrawTrackerPawnField =
-            AccessTools.Field(typeof(Pawn_DrawTracker), "pawn");
-
         private static HediffDef cachedImmunity;
         private static bool immunityDefLookedUp;
 
@@ -777,14 +774,16 @@ namespace Binguin.Patch
         }
 
         // 2) 受击动画（Pawn_DrawTracker.Notify_DamageApplied）：免疫中跳过
-        public static bool DrawNotifyPrefix(Pawn_DrawTracker __instance)
+        // ★ 性能：pawn 是 private 字段 → 用 Harmony `___pawn` 注入（包装器直接 ldfld），
+        //   不再每次受击都做 FieldInfo.GetValue 反射。
+        //   原方法本身只在 !Destroyed && Spawned 时才有效果 → 这里先短路，省掉 hediff 扫描。
+        public static bool DrawNotifyPrefix(Pawn_DrawTracker __instance, Pawn ___pawn)
         {
-            Pawn pawn = null;
-            if (__instance != null && DrawTrackerPawnField != null)
+            if (__instance == null || ___pawn == null || ___pawn.Destroyed || !___pawn.Spawned)
             {
-                pawn = (Pawn)DrawTrackerPawnField.GetValue(__instance);
+                return true;
             }
-            return !HasImmunity(pawn);
+            return !HasImmunity(___pawn);
         }
 
         // 3) 击退（Pawn_StanceTracker.Notify_DamageTaken）：免疫中跳过
@@ -794,17 +793,31 @@ namespace Binguin.Patch
             return !HasImmunity(pawn);
         }
 
-        // 4) 贴地滑行飞行器双保险：RecomputePosition 计算完成后压平高度。
-        //    ★ 2026-08-19 终极方案：主要靠自定义 worker（GetHeight=0）根治，
-        //      此 postfix 仅作双保险。判定改用 __instance.def.defName
-        //      （不再依赖飞行中 pawn 的 apparel 状态——那是 v9.2 postfix
-        //      可能静默失效的疑点）。
-        private static readonly FieldInfo EffectivePosField =
-            AccessTools.Field(typeof(PawnFlyer), "effectivePos");
-        private static readonly FieldInfo EffectiveHeightField =
-            AccessTools.Field(typeof(PawnFlyer), "effectiveHeight");
+        // ★ 性能：BoardFlyer def 懒加载缓存（原来每帧对每个 PawnFlyer 都比 defName 字符串）。
+        private static ThingDef cachedBoardFlyerDef;
+        private static bool boardFlyerDefLookedUp;
 
-        public static void RecomputePositionPostfix(PawnFlyer __instance)
+        private static ThingDef BoardFlyerDef
+        {
+            get
+            {
+                if (!boardFlyerDefLookedUp)
+                {
+                    boardFlyerDefLookedUp = true;
+                    cachedBoardFlyerDef = DefDatabase<ThingDef>.GetNamedSilentFail("Binguin_BoardFlyer");
+                }
+                return cachedBoardFlyerDef;
+            }
+        }
+
+        // 4) 贴地滑行飞行器双保险：RecomputePosition 计算完成后压平高度。
+        //    ★ 性能：effectivePos / effectiveHeight 是 private 字段 → 用 Harmony
+        //      `ref ___字段` 注入（包装器直接传字段地址读写），不再每帧
+        //      FieldInfo.GetValue/SetValue 反射（GetValue 还会装箱返回值）。
+        //    ★ 2026-08-19 终极方案：主要靠自定义 worker（GetHeight=0）根治，
+        //      此 postfix 仅作双保险。
+        public static void RecomputePositionPostfix(PawnFlyer __instance,
+            ref UnityEngine.Vector3 ___effectivePos, ref float ___effectiveHeight)
         {
             try
             {
@@ -812,19 +825,12 @@ namespace Binguin.Patch
                 {
                     return;
                 }
-                if (__instance.def.defName != "Binguin_BoardFlyer")
+                if (__instance.def != BoardFlyerDef)
                 {
                     return;
                 }
-                if (EffectivePosField != null)
-                {
-                    UnityEngine.Vector3 ep = (UnityEngine.Vector3)EffectivePosField.GetValue(__instance);
-                    EffectivePosField.SetValue(__instance, new UnityEngine.Vector3(ep.x, 0f, ep.z));
-                }
-                if (EffectiveHeightField != null)
-                {
-                    EffectiveHeightField.SetValue(__instance, 0f);
-                }
+                ___effectivePos = new UnityEngine.Vector3(___effectivePos.x, 0f, ___effectivePos.z);
+                ___effectiveHeight = 0f;
             }
             catch (System.Exception e)
             {

@@ -123,12 +123,13 @@ namespace Binguin.Feature.Rods
     // ---- 扭曲肉饵：征召时不会崩溃 ----
     public static class Patch_BinguinRod_MentalState
     {
-        public static bool Prefix(MentalStateHandler __instance, MentalStateDef stateDef, bool causedByMood, bool causedByDamage, bool causedByPsycast, Pawn otherPawn)
+        // ★ 性能：MentalStateHandler.pawn 是 private 字段 → 用 Harmony 的 `___pawn`
+        //   字段注入（直接 ldfld），不再每次调用 TryStartMentalState 都做一次反射 GetValue。
+        public static bool Prefix(MentalStateHandler __instance, Pawn ___pawn, MentalStateDef stateDef, bool causedByMood, bool causedByDamage, bool causedByPsycast, Pawn otherPawn)
         {
             try
             {
-                // ★ MentalStateHandler.pawn 是 private 字段，用 AccessTools 反射读取
-                Pawn pawn = (Pawn)AccessTools.Field(typeof(MentalStateHandler), "pawn").GetValue(__instance);
+                Pawn pawn = ___pawn;
                 if (pawn == null || pawn.equipment == null || pawn.equipment.Primary == null)
                 {
                     return true;

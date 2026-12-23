@@ -257,6 +257,14 @@ namespace Binguin.Feature.TaijiShield
                 {
                     return true;
                 }
+                // ★ 性能：CheckIntercept 对地图上每个拦截罩、每发炮弹飞行期间反复调用
+                //   （见 Projectile.TickInterval → ThingsInGroup(ProjectileInterceptor)）。
+                //   先做一次类型判断，非太极盾（机械盾/其它 mod 护盾）直接放行，
+                //   不再为它们做 TryGetComp 组件扫描。
+                if (!(__instance.parent is BinguinTaijiShieldVisual))
+                {
+                    return true; // 不是太极盾的拦截罩
+                }
                 CompBinguinTaijiShieldField field = __instance.parent.TryGetComp<CompBinguinTaijiShieldField>();
                 if (field == null)
                 {
@@ -295,6 +303,11 @@ namespace Binguin.Feature.TaijiShield
                 if (projectile.DamageDef == null || projectile.DamageAmount <= 0f)
                 {
                     return;
+                }
+                // ★ 性能：先类型判断再取 comp，其它拦截罩没有命中后立刻返回。
+                if (!(__instance.parent is BinguinTaijiShieldVisual))
+                {
+                    return; // 不是太极盾的拦截罩
                 }
                 CompBinguinTaijiShieldField field = __instance.parent.TryGetComp<CompBinguinTaijiShieldField>();
                 if (field == null)

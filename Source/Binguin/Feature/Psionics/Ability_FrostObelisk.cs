@@ -22,6 +22,7 @@ using Verse;
 using Verse.Sound;
 
 using Binguin.Helper;
+using Binguin.Util;
 
 namespace Binguin.Feature.Psionics
 {
@@ -77,10 +78,26 @@ namespace Binguin.Feature.Psionics
             return base.Valid(target, throwMessages);
         }
 
+        // ★ 性能：Valid 在瞄准期间每帧被调用（Verb_CastAbility.OnGUI → ValidateTarget），
+        //   而 buildingDefName 不会变 → 懒加载缓存（缺失时保留原来的重试语义）。
+        private DefLookup<ThingDef> buildingDefLookup;
+
+        private ThingDef BuildingDef
+        {
+            get
+            {
+                if (buildingDefLookup == null)
+                {
+                    buildingDefLookup = new DefLookup<ThingDef>(Props.buildingDefName, true);
+                }
+                return buildingDefLookup.Value;
+            }
+        }
+
         /// <summary>方尖碑占地矩形：目标格为左下角，尺寸取建筑 ThingDef.size（缺省按 2×2）。</summary>
         private CellRect FootprintRect(IntVec3 origin)
         {
-            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(Props.buildingDefName);
+            ThingDef def = BuildingDef;
             IntVec2 size = (def != null && def.size.x > 0 && def.size.z > 0)
                 ? def.size
                 : new IntVec2(2, 2);
@@ -103,7 +120,7 @@ namespace Binguin.Feature.Psionics
                     return;
                 }
                 Map map = caster.Map;
-                ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(Props.buildingDefName);
+                ThingDef def = BuildingDef;
                 if (def == null)
                 {
                     BinguinLogUtility.Log("永冻方尖碑：找不到建筑 ThingDef " + Props.buildingDefName, severity: 1, isDebug: false);
@@ -354,6 +371,35 @@ namespace Binguin.Feature.Psionics
         private int ticksLeftToDisappear = -1;
         private Sustainer sustainer;
 
+        // ★ 性能：龙卷风 tickerType=Normal（每 tick 跑），原来每 tick 都遍历
+        //   map.mapPawns.AllPawnsSpawned 找最近敌人。改为缓存追击目标、每
+        //   TargetSearchIntervalTicks 才重扫一次全图；中间每 tick 仍朝缓存目标
+        //   按原速度转向（轨迹几乎不变）。目标失效时立即重扫。
+        private const int TargetSearchIntervalTicks = 15;
+        private Pawn chaseTarget;
+        private int nextTargetSearchTick = -1;
+
+        private CompWindSource windComp;
+        private bool windCompLookedUp;
+
+        // ★ 性能：被龙卷风命中的每个目标都会调 ApplyChill → 原来每发都查一次
+        //   DefDatabase；def 名是常量 → 懒加载缓存一次。
+        private static HediffDef cachedFrostChillDef;
+        private static bool frostChillDefLookedUp;
+
+        private static HediffDef FrostChillDef
+        {
+            get
+            {
+                if (!frostChillDefLookedUp)
+                {
+                    frostChillDefLookedUp = true;
+                    cachedFrostChillDef = DefDatabase<HediffDef>.GetNamedSilentFail("Binguin_Hediff_FrostChill");
+                }
+                return cachedFrostChillDef;
+            }
+        }
+
         private static MaterialPropertyBlock matPropertyBlock = new MaterialPropertyBlock();
         private static readonly Material TornadoMaterial = MaterialPool.MatFrom("Things/Ethereal/Tornado",
             ShaderDatabase.Transparent, MapMaterialRenderQueues.Tornado);
@@ -434,10 +480,14 @@ namespace Binguin.Feature.Psionics
                 sustainer.Maintain();
                 sustainer.info.volumeFactor = FadeInOutFactor;
             }
-            CompWindSource wind = GetComp<CompWindSource>();
-            if (wind != null)
+            if (!windCompLookedUp)
             {
-                wind.wind = Wind * FadeInOutFactor;
+                windCompLookedUp = true;
+                windComp = GetComp<CompWindSource>();
+            }
+            if (windComp != null)
+            {
+                windComp.wind = Wind * FadeInOutFactor;
             }
             if (leftFadeOutTicks > 0)
             {
@@ -485,13 +535,34 @@ namespace Binguin.Feature.Psionics
             }
         }
 
-        // 朝最近的敌人转向
+        // 朝最近的敌人转向（目标搜索按 TargetSearchIntervalTicks 节流）
         private void UpdateDirection()
         {
             if (Map == null || Faction == null)
             {
+                chaseTarget = null;
+                nextTargetSearchTick = -1;
                 return;
             }
+            int now = GenTicks.TicksGame;
+            if (now >= nextTargetSearchTick
+                || (chaseTarget != null && (chaseTarget.Dead || !chaseTarget.Spawned || chaseTarget.Map != Map
+                    || chaseTarget.Faction == null || !chaseTarget.HostileTo(Faction))))
+            {
+                chaseTarget = FindNearestHostilePawn();
+                nextTargetSearchTick = now + TargetSearchIntervalTicks;
+            }
+            if (chaseTarget == null)
+            {
+                return;
+            }
+            Vector3 target = chaseTarget.Position.ToVector3Shifted();
+            float targetAngle = Mathf.Atan2(target.x - realPosition.x, target.z - realPosition.y) * Mathf.Rad2Deg;
+            direction = Mathf.MoveTowardsAngle(direction, targetAngle, DirectionTurnDegreesPerTick);
+        }
+
+        private Pawn FindNearestHostilePawn()
+        {
             Pawn best = null;
             float bestDist = float.MaxValue;
             IReadOnlyList<Pawn> all = Map.mapPawns.AllPawnsSpawned;
@@ -513,13 +584,7 @@ namespace Binguin.Feature.Psionics
                     best = p;
                 }
             }
-            if (best == null)
-            {
-                return;
-            }
-            Vector3 target = best.Position.ToVector3Shifted();
-            float targetAngle = Mathf.Atan2(target.x - realPosition.x, target.z - realPosition.y) * Mathf.Rad2Deg;
-            direction = Mathf.MoveTowardsAngle(direction, targetAngle, DirectionTurnDegreesPerTick);
+            return best;
         }
 
         protected override void DrawAt(Vector3 drawLoc, bool flip = false)
@@ -687,7 +752,7 @@ namespace Binguin.Feature.Psionics
 
         private static void ApplyChill(Pawn p)
         {
-            HediffDef def = DefDatabase<HediffDef>.GetNamedSilentFail("Binguin_Hediff_FrostChill");
+            HediffDef def = FrostChillDef;
             if (def == null || p.health == null)
             {
                 return;

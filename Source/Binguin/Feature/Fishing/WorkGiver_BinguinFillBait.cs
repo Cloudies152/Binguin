@@ -63,9 +63,17 @@ namespace Binguin.Feature.Fishing
                 yield break;
             }
             ThingDef baitDef = BaitDef;
-            foreach (Thing t in pawn.Map.listerThings.ThingsInGroup(ThingRequestGroup.BuildingArtificial))
+            if (baitDef == null)
             {
-                if (t.def == baitDef
+                yield break;
+            }
+            // ★ 性能：原来遍历整张地图的 BuildingArtificial（墙/工作台/家具……）
+            //   再按 def 过滤；改为直接取该 def 的列表（O(打窝用具数)）。
+            List<Thing> list = pawn.Map.listerThings.ThingsOfDef(baitDef);
+            for (int i = 0; i < list.Count; i++)
+            {
+                Thing t = list[i];
+                if (t != null
                     && !t.IsForbidden(pawn)
                     && t.TryGetComp<CompBinguinFishingBait>() != null)
                 {

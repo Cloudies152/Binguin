@@ -69,8 +69,9 @@ namespace Binguin.Feature.Rods
             {
                 yield break;
             }
-            // 半成品是可搬运物品 ⇒ 在 HaulableEver 组里
-            List<Thing> all = pawn.Map.listerThings.ThingsInGroup(ThingRequestGroup.HaulableEver);
+            // ★ 性能：原来遍历全图 HaulableEver（所有可搬运物堆）再按 def 过滤；
+            //   改为直接取半成品 def 的列表（O(半成品数)）。
+            List<Thing> all = pawn.Map.listerThings.ThingsOfDef(def);
             for (int i = 0; i < all.Count; i++)
             {
                 Thing t = all[i];

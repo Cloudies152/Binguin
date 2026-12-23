@@ -37,6 +37,9 @@ namespace Binguin.Feature.Appearance
 
         private static Material[] layerMats;
 
+        // ★ 性能：本 Postfix 每个被渲染的小人每帧都会调用，异常时不能每帧刷日志
+        private static int lastErrorLogTick = -100000;
+
         static Patch_BinguinMoodAura()
         {
             try
@@ -102,7 +105,7 @@ namespace Binguin.Feature.Appearance
                 {
                     return;
                 }
-                if (pawn.def == null || pawn.def.defName != "Binguin" || !pawn.RaceProps.Humanlike)
+                if (!BinguinRaceUtility.IsBinguin(pawn) || !pawn.RaceProps.Humanlike)
                 {
                     return;
                 }
@@ -157,7 +160,12 @@ namespace Binguin.Feature.Appearance
             }
             catch (Exception e)
             {
-                BinguinLogUtility.Log("低心情竖线绘制异常：" + e.Message, severity: 1, isDebug: false);
+                int now = GenTicks.TicksGame;
+                if (now - lastErrorLogTick >= 600)
+                {
+                    lastErrorLogTick = now;
+                    BinguinLogUtility.Log("低心情竖线绘制异常：" + e.Message, severity: 1, isDebug: false);
+                }
             }
         }
     }
