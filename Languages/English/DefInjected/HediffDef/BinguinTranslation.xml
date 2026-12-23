@@ -16,7 +16,7 @@
 
 
   <Binguin_IceBurst.label>ice burst</Binguin_IceBurst.label>
-  <Binguin_IceBurst.description>Freezing energy gathering within the body. At 100%, the cold energy abruptly freezes and shatters one body part.</Binguin_IceBurst.description>
+  <Binguin_IceBurst.description>Freezing energy gathering within the body. At 100%, the cold energy abruptly freezes and shatters one body part. Larger targets accumulate ice burst more slowly and smaller targets more quickly (efficiency = 100% / body size).</Binguin_IceBurst.description>
   <Binguin_BoardSpeed.stages.0.label>Board sprint</Binguin_BoardSpeed.stages.0.label>
   <Binguin_FieldCombatBionicEye.labelNoun>a field combat bionic eye</Binguin_FieldCombatBionicEye.labelNoun>
   <Binguin_Hediff_AntennaModule.label>Antenna signal module</Binguin_Hediff_AntennaModule.label>

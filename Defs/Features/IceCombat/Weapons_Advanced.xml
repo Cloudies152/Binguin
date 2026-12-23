@@ -15,6 +15,9 @@
     - 冰爆达到 100% → **纯随机**摧毁目标一个身体部位（含头部/核心，
       抽到致命部位即死亡；用户 v2 明确要求不排除头部），随后重置
       重新积累；**不弹消息**（HediffComp_BinguinIceBurst 挂载，静默）
+    - ★ 2026-12-23 用户补充：冰爆实际累积效率再乘以 100% / 目标体型
+      （体型 3 → 1/3 速度；体型 0.9 → 1/0.9 = 111.1% 速度）。
+      统一在 IceBurstHelper.Add 里缩放，所有冰爆武器/技能共用。
   ★ 属性（用户规格逐项）：
     突击步枪：精度 贴近80/近70/中65/远60；弹伤16 穿甲26% 三连发(间隔10tick)
       瞄准0.9s 冷却1.6s 射程31.9 弹速70；抑止0.5（1.6 无抑止系统，仅注释）
@@ -47,7 +50,7 @@
     <defName>Binguin_IceBurst</defName>
     <hediffClass>Binguin.Feature.IceCombat.Hediff_BinguinIceBurst, Binguin</hediffClass>
     <label>冰爆</label>
-    <description>冰寒能量在体内凝集，寒能会骤然冻结并崩碎一个身体部位。</description>
+    <description>冰寒能量在体内凝集，寒能会骤然冻结并崩碎一个身体部位。目标体型越大，冰爆累积越慢；体型越小越快（效率 = 100% / 体型）。</description>
     <isBad>true</isBad>
     <tendable>false</tendable>
     <makesAlert>false</makesAlert>

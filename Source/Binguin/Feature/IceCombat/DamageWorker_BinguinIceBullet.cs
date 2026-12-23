@@ -18,6 +18,10 @@
 //
 // ★ 自定义类型由对应功能的 XML 声明，使用完整命名空间和程序集名。
 //   BinguinDefPatches 静态构造替换并清 DamageDef.workerInt 缓存。
+//
+// ★ 2026-12-23 用户补充：冰爆累积效率按目标体型反比缩放
+//     效率倍率 = 100% / 目标体型：体型 3 → 1/3 速度；体型 0.9 → 1/0.9 = 111.1%。
+//     统一放在 IceBurstHelper.Add 里，所有冰爆武器/技能/终端伤害都自动生效。
 // ============================================================================
 
 using RimWorld;
@@ -32,6 +36,20 @@ namespace Binguin.Feature.IceCombat
     {
         private static HediffDef cachedIceBurstDef;
 
+        public static float BodySizeMultiplier(Pawn pawn)
+        {
+            if (pawn == null)
+            {
+                return 1f;
+            }
+            float size = pawn.BodySize;
+            if (size < 0.01f)
+            {
+                size = 0.01f; // 防除零；极端小型目标最低按 1% 体型算
+            }
+            return 1f / size;
+        }
+
         public static void Add(Pawn pawn, float icePercent)
         {
             if (pawn == null || pawn.Dead || pawn.health == null || pawn.health.hediffSet == null)
@@ -42,6 +60,8 @@ namespace Binguin.Feature.IceCombat
             {
                 return;
             }
+            // 2026-12-23：体型越大，冰爆累积越慢；体型越小越快（100% / BodySize）
+            icePercent *= BodySizeMultiplier(pawn);
             if (cachedIceBurstDef == null)
             {
                 cachedIceBurstDef = DefDatabase<HediffDef>.GetNamedSilentFail("Binguin_IceBurst");
