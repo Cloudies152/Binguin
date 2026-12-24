@@ -581,6 +581,15 @@ namespace Binguin.Patch
                 typeof(Binguin.Feature.TaijiShield.TaijiShieldPatches), "InterceptFilterPrefix",
                 typeof(Binguin.Feature.TaijiShield.TaijiShieldPatches), "InterceptPostfix");
 
+            // 冰鹅族：致命部位高伤害保护 —— 本来足以致死的部位伤害压到 1 HP 并强制倒地；
+            // 已经倒地时 prefix 直接放行，不重复触发（可以正常补刀）。
+            MethodInfo vitalFinalize = AccessTools.Method(typeof(DamageWorker_AddInjury), "FinalizeAndAddInjury",
+                new Type[] { typeof(Pawn), typeof(Hediff_Injury), typeof(DamageInfo), typeof(DamageWorker.DamageResult) });
+            SafePatch(harmony, vitalFinalize,
+                "冰鹅族：DamageWorker_AddInjury.FinalizeAndAddInjury（致命部位高伤害锁 1 HP + 倒地）",
+                typeof(Binguin.Feature.IceCombat.BinguinVitalProtection), "FinalizeAndAddInjuryPrefix",
+                typeof(Binguin.Feature.IceCombat.BinguinVitalProtection), "FinalizeAndAddInjuryPostfix");
+
             // ★ 汇总：以后只要看到「失败/跳过 > 0」就说明有条补丁没挂上（日志上方有具体原因）
             if (patchFail > 0)
             {
