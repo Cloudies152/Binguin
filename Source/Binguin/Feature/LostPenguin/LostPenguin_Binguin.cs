@@ -877,6 +877,8 @@ namespace Binguin.Feature.LostPenguin
                 ThingDef armorDef = DefDatabase<ThingDef>.GetNamedSilentFail("Binguin_WillingArmor");
                 if (armorDef != null && zhu.apparel != null)
                 {
+                    // 让她这次回来只以要求的装备示人：先清掉原来的衣物，再穿极佳威灵装甲。
+                    zhu.apparel.DestroyAll(DestroyMode.Vanish);
                     Apparel armor = ThingMaker.MakeThing(armorDef, ThingDefOf.Plasteel) as Apparel;
                     if (armor != null)
                     {
@@ -890,6 +892,7 @@ namespace Binguin.Feature.LostPenguin
                 ThingDef rifleDef = DefDatabase<ThingDef>.GetNamedSilentFail("Binguin_AssaultRifle");
                 if (rifleDef != null && zhu.equipment != null)
                 {
+                    zhu.equipment.DestroyAllEquipment(DestroyMode.Vanish);
                     ThingWithComps rifle = ThingMaker.MakeThing(rifleDef) as ThingWithComps;
                     if (rifle != null) zhu.equipment.AddEquipment(rifle);
                 }
