@@ -590,6 +590,18 @@ namespace Binguin.Patch
                 typeof(Binguin.Feature.IceCombat.BinguinVitalProtection), "FinalizeAndAddInjuryPrefix",
                 typeof(Binguin.Feature.IceCombat.BinguinVitalProtection), "FinalizeAndAddInjuryPostfix");
 
+            // 迷途的企鹅：易碎的共鸣 —— 竹松明的所有心情效果 ×1.25（Thought.MoodOffset postfix）。
+            MethodInfo thoughtMoodOffset = AccessTools.Method(typeof(Thought), "MoodOffset");
+            SafePatch(harmony, thoughtMoodOffset,
+                "迷途的企鹅：易碎的共鸣（Thought.MoodOffset 心情效果 ×1.25）",
+                null, null, typeof(Binguin.Feature.LostPenguin.BinguinFragileResonance), "ThoughtMoodOffsetPostfix");
+
+            // 迷途的企鹅：离开后，下一次黑衣人事件由竹松明穿着极佳威灵装甲、手持冰鹅突击步枪归来。
+            MethodInfo wandererTryExecute = AccessTools.Method(typeof(IncidentWorker_WandererJoin), "TryExecuteWorker");
+            SafePatch(harmony, wandererTryExecute,
+                "迷途的企鹅：下一次黑衣人事件替换为竹松明归来",
+                typeof(Binguin.Feature.LostPenguin.BinguinLostPenguinPatch), "WandererJoinTryExecutePrefix", null, null);
+
             // ★ 汇总：以后只要看到「失败/跳过 > 0」就说明有条补丁没挂上（日志上方有具体原因）
             if (patchFail > 0)
             {

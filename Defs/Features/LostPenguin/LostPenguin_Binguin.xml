@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- ======================================================================
+       支线【迷途的企鹅】—— 2026-12-25 用户需求；AI 辅助生成。
+       本文件只有数据壳：任务根（C# 手搓 Quest 实例用）、易碎的共鸣特性、
+       日记信件样式（右上角图标的贴图路径指向透明底日记封面）。
+       ====================================================================== -->
+
+  <QuestScriptDef>
+    <defName>Binguin_LostPenguinQuest</defName>
+    <root Class="QuestNode_Sequence"><nodes /></root>
+  </QuestScriptDef>
+
+  <!-- 竹松明固定特性。心情 ×1.25 由 BinguinFragileResonance.ThoughtMoodOffsetPostfix 实现。 -->
+  <TraitDef>
+    <defName>Binguin_FragileResonance</defName>
+    <commonality>0</commonality>
+    <degreeDatas>
+      <li>
+        <label>易碎的共鸣</label>
+        <description>她的心像薄冰，也像风铃。喜悦与痛苦都会在她这里放大：所有正面和负面心情效果 ×1.25。</description>
+        <degree>1</degree>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <!-- 日记本通知：右上角的日记图标（透明背景封面）。 -->
+  <LetterDef>
+    <defName>Binguin_DiaryLetter</defName>
+    <letterClass>StandardLetter</letterClass>
+    <icon>UI/Diary/BinguinDiaryCover</icon>
+    <color>(185, 160, 200)</color>
+    <flashColor>(215, 190, 230)</flashColor>
+    <pauseMode>Never</pauseMode>
+  </LetterDef>
+</Defs>

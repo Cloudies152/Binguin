@@ -48,6 +48,9 @@ namespace Binguin.Core
         /// </summary>
         public bool enableMainThreadPreDraw = false;
 
+        /// <summary>右上角竹松明的日记本悬浮窗。第一次完成『留下/离开』后自动关闭并写盘，可在 Mod 选项重新打开。</summary>
+        public bool showDiaryBook = true;
+
         /// <summary>音游 4 个键位（可在 Mod 选项里循环切换）</summary>
         public KeyCode rhythmKey0 = KeyCode.D;
         public KeyCode rhythmKey1 = KeyCode.F;
@@ -68,6 +71,7 @@ namespace Binguin.Core
             base.ExposeData();
             Scribe_Values.Look<bool>(ref enableVoidStrike, "enableVoidStrike", false, false);
             Scribe_Values.Look<bool>(ref enableMainThreadPreDraw, "enableMainThreadPreDraw", false, false);
+            Scribe_Values.Look<bool>(ref showDiaryBook, "showDiaryBook", true, false);
             Scribe_Values.Look<KeyCode>(ref rhythmKey0, "rhythmKey0", KeyCode.D, false);
             Scribe_Values.Look<KeyCode>(ref rhythmKey1, "rhythmKey1", KeyCode.F, false);
             Scribe_Values.Look<KeyCode>(ref rhythmKey2, "rhythmKey2", KeyCode.J, false);
@@ -163,6 +167,10 @@ namespace Binguin.Core
                 BinguinLogUtility.Log("主线程预绘制兼容补丁 = "
                     + (Settings.enableMainThreadPreDraw ? "开" : "关"));
             }
+            ls.GapLine();
+            ls.Gap(6f);
+            ls.CheckboxLabeled("显示竹松明的日记本悬浮窗（右上角）", ref Settings.showDiaryBook,
+                "关闭后右上角不再显示日记本。第一次完成竹松明的去留选择后会自动关闭；想再看可以在 Mod 选项重新打开。");
             ls.GapLine();
             ls.Gap(6f);
             ls.Label("Binguin_Interface_011".Translate().ToString());
