@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  冰鹅建筑：Architect 菜单新增顶级类别「冰鹅建筑」，内含三种冰雪地板。
+  冰鹅建筑：Architect 菜单新增顶级类别「冰鹅建筑」，内含四种冰雪地板。
+  2026-12-26：新增「极光地板」——使用涅瓦莲（Nivarian）1.7 的极光琉璃贴图/数值；作者允许取用一块新地板。
   ★ 结构依据（对照原版 Core\Defs\TerrainDefs\Terrain_Floors.xml）：
     - 地板是 TerrainDef（非 FloorDef），ParentName="FloorBase" 继承
       affordances/tags/drawStyleCategory/fertility/污染处理等
@@ -88,6 +89,44 @@
       <Steel>8</Steel>
     </costList>
     <uiOrder>120</uiOrder>
+  </TerrainDef>
+
+
+
+  <!-- ============ 极光地板（2026-12-26） ============
+       来源：Nivarian 1.7 的 Nivarian_AuroraVeil（涅瓦莲极光琉璃），
+       作者允许取用一块新地板；这里改成冰鹅建筑分类，成本里的涅瓦莲龙晶换为冰鹅寒铁。
+       外观：256×256 极光贴图（Textures/Things/Floor/Binguin/AuroraVeilFloor.png）。
+       原版数值照搬：美观 3 / 清洁度 0.25 / 清洁时间 ×0.6 / 工作量 800 / 建造技能 3。
+       备注：目前只移植了静态贴图和 TerrainDef；涅瓦莲的动态材质与脚步光带属于其专属运行时，未一并搬入。 -->
+  <TerrainDef ParentName="FloorBase">
+    <defName>Binguin_AuroraVeilFloor</defName>
+    <label>极光地板</label>
+    <description>轻纱般的极光在澄澈琉璃中悠然飘荡，步履所至，尽是如梦似幻的流动虹彩。</description>
+    <texturePath>Things/Floor/Binguin/AuroraVeilFloor</texturePath>
+    <edgeType>Hard</edgeType>
+    <renderPrecedence>243</renderPrecedence>
+    <pathCost>1</pathCost>
+    <designationCategory>BinguinBuilding</designationCategory>
+    <constructEffect>ConstructMetal</constructEffect>
+    <constructionSkillPrerequisite>3</constructionSkillPrerequisite>
+    <isPaintable>true</isPaintable>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <statBases>
+      <Beauty>3</Beauty>
+      <Cleanliness>0.25</Cleanliness>
+      <CleaningTimeFactor>0.6</CleaningTimeFactor>
+      <WorkToBuild>800</WorkToBuild>
+    </statBases>
+    <costList>
+      <Steel>2</Steel>
+      <Binguin_FrostIron>3</Binguin_FrostIron>
+    </costList>
+    <tags>
+      <li>Floor</li>
+      <li>FineFloor</li>
+    </tags>
+    <uiOrder>130</uiOrder>
   </TerrainDef>
 
 </Defs>
