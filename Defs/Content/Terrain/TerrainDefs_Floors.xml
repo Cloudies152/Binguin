@@ -119,8 +119,8 @@
       <WorkToBuild>800</WorkToBuild>
     </statBases>
     <costList>
-      <Steel>2</Steel>
-      <Binguin_FrostIron>3</Binguin_FrostIron>
+      <Steel>3</Steel>
+      <Binguin_FrostIron>1</Binguin_FrostIron>
     </costList>
     <tags>
       <li>Floor</li>
