@@ -98,7 +98,8 @@
        作者允许取用一块新地板；这里改成冰鹅建筑分类，成本里的涅瓦莲龙晶换为冰鹅寒铁。
        外观：256×256 极光贴图（Textures/Things/Floor/Binguin/AuroraVeilFloor.png）。
        原版数值照搬：美观 3 / 清洁度 0.25 / 清洁时间 ×0.6 / 工作量 800 / 建造技能 3。
-       备注：目前只移植了静态贴图和 TerrainDef；涅瓦莲的动态材质与脚步光带属于其专属运行时，未一并搬入。 -->
+       动态：GameComponent_BinguinAuroraFloorFx 每 15 tick 切换一次 12 帧循环贴图（缓缓流动）；
+       未搬涅瓦莲专属 shader 与脚步光带。 -->
   <TerrainDef ParentName="FloorBase">
     <defName>Binguin_AuroraVeilFloor</defName>
     <label>极光地板</label>
