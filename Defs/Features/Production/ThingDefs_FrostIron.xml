@@ -17,7 +17,7 @@
     <description>从坠落陨石中开采出的深蓝色金属，摸上去像握住一块未化的冰。它能在被打磨时缓慢释放冷冻的灵能，是冰鹅族武器与护甲的根本材料。</description>
     <graphicData>
       <texPath>Things/Item/Resource/Binguin_FrostIron</texPath>
-      <graphicClass>Graphic_StackCount</graphicClass>
+      <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <useHitPoints>false</useHitPoints>
     <healthAffectsPrice>false</healthAffectsPrice>

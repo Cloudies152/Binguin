@@ -47,7 +47,7 @@
     <graphicData>
       <!-- 专用鱼剑贴图尚未制作，临时使用 Odyssey 鲑鱼贴图及其堆叠图形加载方式。 -->
       <texPath>Things/Item/Equipment/WeaponMelee/Binguin/VoidSwordFish</texPath>
-      <graphicClass>Graphic_StackCount</graphicClass>
+      <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <uiIconScale>1.15</uiIconScale>
     <techLevel>Spacer</techLevel>

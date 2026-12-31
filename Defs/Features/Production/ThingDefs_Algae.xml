@@ -17,7 +17,7 @@
     <description>从冰层下捞上来的黏滑藻团，是冰鹅族母星海洋里最常见的东西。能吃，但味道实在谈不上好。</description>
     <graphicData>
       <texPath>Things/Item/Resource/Binguin_Algae</texPath>
-      <graphicClass>Graphic_StackCount</graphicClass>
+      <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <statBases>
       <MarketValue>0.6</MarketValue>

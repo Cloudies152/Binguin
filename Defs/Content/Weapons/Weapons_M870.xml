@@ -14,11 +14,11 @@
          · 冷却：原版 **1.25** → 这里 **1.00**（缩短 20%）
        ============================================================================ -->
   <ThingDef ParentName="BaseGunWithQuality">
-    <defName>Binguin_PumpShotgunM870</defName>
+    <defName>Binguin_PumpShotgun</defName>
     <label>冰鹅泵动霰弹枪</label>
     <description>冰鹅族照着过去图纸做的泵动霰弹枪，射速比常见泵动更快一些。</description>
     <graphicData>
-      <texPath>Things/Item/Equipment/WeaponRanged/Binguin/M870</texPath>
+      <texPath>Things/Item/Equipment/WeaponRanged/Binguin/PumpShotgun</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <soundInteract>Interact_Shotgun</soundInteract>
@@ -38,6 +38,16 @@
       <!-- ★ 原版泵动霰弹枪是 1.25，这里缩短到 1.00 -->
       <RangedWeapon_Cooldown>1.00</RangedWeapon_Cooldown>
     </statBases>
+    <recipeMaker>
+      <researchPrerequisite>Binguin_ResearchIcyPeaks</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>5</Crafting>
+      </skillRequirements>
+      <displayPriority>60</displayPriority>
+      <recipeUsers Inherit="false">
+        <li>Binguin_MachiningTable</li>
+      </recipeUsers>
+    </recipeMaker>
     <costList>
       <Steel>70</Steel>
       <ComponentIndustrial>2</ComponentIndustrial>
@@ -87,45 +97,5 @@
       <li>Binguin_ResearchIcyPeaks</li>
     </researchPrerequisites>
   </ThingDef>
-
-  <RecipeDef>
-    <defName>Recipe_Binguin_PumpShotgunM870</defName>
-    <label>制作冰鹅泵动霰弹枪</label>
-    <jobString>正在制作冰鹅泵动霰弹枪……</jobString>
-    <workAmount>12000</workAmount>
-    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
-    <workSkill>Crafting</workSkill>
-    <effectWorking>Smith</effectWorking>
-    <soundWorking>Recipe_Machining</soundWorking>
-    <unfinishedThingDef>UnfinishedGun</unfinishedThingDef>
-    <ingredients>
-      <li>
-        <filter>
-          <thingDefs>
-            <li>Steel</li>
-          </thingDefs>
-        </filter>
-        <count>70</count>
-      </li>
-      <li>
-        <filter>
-          <thingDefs>
-            <li>ComponentIndustrial</li>
-          </thingDefs>
-        </filter>
-        <count>2</count>
-      </li>
-    </ingredients>
-    <products>
-      <Binguin_PumpShotgunM870>1</Binguin_PumpShotgunM870>
-    </products>
-    <recipeUsers>
-      <li>Binguin_MachiningTable</li>
-    </recipeUsers>
-    <skillRequirements>
-      <Crafting>4</Crafting>
-    </skillRequirements>
-    <researchPrerequisite>Binguin_ResearchIcyPeaks</researchPrerequisite>
-  </RecipeDef>
 
 </Defs>

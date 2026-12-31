@@ -102,7 +102,9 @@
       <bodyPartGroups>
         <li>FullHead</li>
       </bodyPartGroups>
-      <layer>Overhead</layer>
+      <layers>
+        <li>Overhead</li>
+      </layers>
       <coverage>0.90</coverage>
       <wornGraphicPath>Things/Pawn/Humanlike/Apparel/BinguinMech/Helmet</wornGraphicPath>
       <countsAsClothingForNudity>false</countsAsClothingForNudity>
@@ -160,7 +162,9 @@
         <li>Torso</li>
         <li>Legs</li>
       </bodyPartGroups>
-      <layer>Shell</layer>
+      <layers>
+        <li>Shell</li>
+      </layers>
       <coverage>0.85</coverage>
       <wornGraphicPath>Things/Pawn/Humanlike/Apparel/BinguinMech/Armor</wornGraphicPath>
       <countsAsClothingForNudity>false</countsAsClothingForNudity>

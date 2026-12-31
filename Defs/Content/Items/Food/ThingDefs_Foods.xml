@@ -25,7 +25,7 @@
     </statBases>
     <ingestible>
       <foodType>Meal</foodType>
-            <preferability>MealSimple</preferability>
+      <preferability>MealSimple</preferability>
     </ingestible>
     <thingCategories>
       <li>FoodMeals</li>
@@ -84,7 +84,7 @@
     <skillRequirements>
       <Cooking>4</Cooking>
     </skillRequirements>
-      <researchPrerequisite>Binguin_ResearchIcyPeaks</researchPrerequisite>
+    <researchPrerequisite>Binguin_ResearchIcyPeaks</researchPrerequisite>
   </RecipeDef>
 
   <!-- ============ 芝士条 ============ -->
@@ -106,7 +106,7 @@
     </statBases>
     <ingestible>
       <foodType>Meal</foodType>
-            <preferability>MealSimple</preferability>
+      <preferability>MealSimple</preferability>
     </ingestible>
     <thingCategories>
       <li>FoodMeals</li>
@@ -152,7 +152,7 @@
     <skillRequirements>
       <Cooking>4</Cooking>
     </skillRequirements>
-      <researchPrerequisite>Binguin_ResearchIcyPeaks</researchPrerequisite>
+    <researchPrerequisite>Binguin_ResearchIcyPeaks</researchPrerequisite>
   </RecipeDef>
 
 </Defs>

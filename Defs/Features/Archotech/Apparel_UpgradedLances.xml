@@ -271,7 +271,7 @@
     <allowedArchonexusCount>1</allowedArchonexusCount>
   </ThingDef>
   <ThingDef ParentName="ApparelNoQualityBase" MayRequire="Ludeon.RimWorld.Anomaly">
-    <defName>Binguin_Apparel_MutationLanceMk2</defName>
+    <defName>Binguin_Apparel_MutationLanceMkTwo</defName>
     <label>生物突变枪·改</label>
     <description>延长了聚焦距离的生物突变枪。射程与心灵冲击枪、心灵错乱枪一致。</description>
     <graphicData>
@@ -352,4 +352,5 @@
     </comps>
     <allowedArchonexusCount>1</allowedArchonexusCount>
   </ThingDef>
+
 </Defs>

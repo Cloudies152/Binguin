@@ -142,10 +142,10 @@
       </li>
     </ingredients>
     <products>
-      <Binguin_Apparel_MutationLanceMk2>1</Binguin_Apparel_MutationLanceMk2>
+      <Binguin_Apparel_MutationLanceMkTwo>1</Binguin_Apparel_MutationLanceMkTwo>
     </products>
     <descriptionHyperlinks>
-      <ThingDef>Binguin_Apparel_MutationLanceMk2</ThingDef>
+      <ThingDef>Binguin_Apparel_MutationLanceMkTwo</ThingDef>
     </descriptionHyperlinks>
   </RecipeDef>
 </Defs>
